@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -7,19 +7,19 @@ import { ScrollManager } from "@/components/layout/ScrollManager";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Providers } from "@/components/providers";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { organizationJsonLd } from "@/lib/seo/jsonld";
 import { SITE_LOCALE, SITE_NAME, SITE_URL, DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 
-const inter = Inter({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-body",
+  axes: ["opsz"],
+  variable: "--font-head",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -63,22 +63,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en-IN"
-      suppressHydrationWarning
-      className={`dark ${inter.variable} ${spaceGrotesk.variable}`}
-    >
-      <body className="min-h-screen bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] antialiased flex flex-col justify-between selection:bg-[#D5FF40] selection:text-[#050505] transition-colors duration-200">
+    <html lang="en-IN" className={`${bricolage.variable} ${manrope.variable}`}>
+      <body className="dg">
+        <a href="#main" className="sr-only-focusable btn p" style={{ position: "fixed", top: 8, left: 8, zIndex: 100 }}>
+          Skip to content
+        </a>
         <JsonLd data={organizationJsonLd()} />
         <Providers>
           <GoogleAnalytics />
           <ScrollManager />
           <Header />
-          <main className="pt-16 flex-1 bg-[var(--color-bg-primary)] transition-colors duration-200">
-            {children}
-          </main>
+          <main id="main">{children}</main>
           <Footer />
-          <MobileCtaBar />
         </Providers>
       </body>
     </html>

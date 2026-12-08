@@ -1,96 +1,55 @@
 @import "tailwindcss";
+@import "./design.css" layer(components);
 
+/*
+ * Light design tokens. The visual system itself lives in design.css (taken from
+ * the DizitalGrow design canvas). These variables keep older Tailwind classes
+ * that read them (tools, blog blocks) on the same white, ink and lime palette.
+ */
 :root {
-  color-scheme: dark;
-  --radius: 0.25rem;
+  color-scheme: light;
+  --radius: 14px;
 
-  /* Typography System: Space Grotesk for Headings, Inter for Body */
-  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: var(--font-head), "Bricolage Grotesque", system-ui, Arial, sans-serif;
+  --font-mono: var(--font-body), system-ui, Arial, sans-serif;
 
-  /* DizitalGrow Cyber System Color Palette (Dark Default) */
-  --color-bg-primary: #050505;
+  --color-bg-primary: #FFFFFF;
   --color-accent-lime: #D5FF40;
   --color-accent-lime-hover: #c2ea36;
-  --color-surface: #101010;
-  --color-surface-secondary: #181818;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #B0B0B0;
-  --color-border-cyber: rgba(213, 255, 64, 0.15);
-  --color-border-cyber-hover: rgba(213, 255, 64, 0.45);
+  --color-accent-olive: #5C7A00;
+  --color-surface: #F7F7F7;
+  --color-surface-secondary: #F4F4F5;
+  --color-text-primary: #050505;
+  --color-text-secondary: #555555;
+  --color-border-cyber: #E4E4E7;
+  --color-border-cyber-hover: #050505;
 
-  /* Semantic UI Tokens */
-  --background: #050505;
-  --foreground: #FFFFFF;
-  --surface: #101010;
-  --card: #101010;
-  --card-foreground: #FFFFFF;
-  --popover: #101010;
-  --popover-foreground: #FFFFFF;
-  
-  --primary: #D5FF40;
-  --primary-foreground: #050505;
-  
-  --secondary: #181818;
-  --secondary-foreground: #FFFFFF;
-  
-  --muted: #181818;
-  --muted-foreground: #B0B0B0;
-  
+  --background: #FFFFFF;
+  --foreground: #050505;
+  --surface: #F7F7F7;
+  --card: #FFFFFF;
+  --card-foreground: #050505;
+  --popover: #FFFFFF;
+  --popover-foreground: #050505;
+  --primary: #050505;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F4F4F5;
+  --secondary-foreground: #050505;
+  --muted: #F4F4F5;
+  --muted-foreground: #555555;
   --accent: #D5FF40;
   --accent-foreground: #050505;
-  
-  --destructive: #EF4444;
+  --destructive: #A12C2C;
   --destructive-foreground: #FFFFFF;
-  
-  --border: rgba(213, 255, 64, 0.15);
-  --input: rgba(213, 255, 64, 0.2);
-  --ring: #D5FF40;
-}
-
-html.dark {
-  --color-bg-primary: #050505;
-  --color-accent-lime: #D5FF40;
-  --color-accent-lime-hover: #c2ea36;
-  --color-surface: #101010;
-  --color-surface-secondary: #181818;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #B0B0B0;
-  --color-border-cyber: rgba(213, 255, 64, 0.15);
-  --color-border-cyber-hover: rgba(213, 255, 64, 0.45);
-
-  --background: #050505;
-  --foreground: #FFFFFF;
-  --surface: #101010;
-  --card: #101010;
-  --card-foreground: #FFFFFF;
-  --popover: #101010;
-  --popover-foreground: #FFFFFF;
-  
-  --primary: #D5FF40;
-  --primary-foreground: #050505;
-  
-  --secondary: #181818;
-  --secondary-foreground: #FFFFFF;
-  
-  --muted: #181818;
-  --muted-foreground: #B0B0B0;
-  
-  --accent: #D5FF40;
-  --accent-foreground: #050505;
-  
-  --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
-  
-  --border: rgba(213, 255, 64, 0.15);
-  --input: rgba(213, 255, 64, 0.2);
-  --ring: #D5FF40;
+  --border: #E4E4E7;
+  --input: #C4C4C8;
+  --ring: #050505;
 }
 
 @theme {
   --color-bg-primary: var(--color-bg-primary);
   --color-accent-lime: var(--color-accent-lime);
+  --color-accent-olive: var(--color-accent-olive);
   --color-surface: var(--color-surface);
   --color-surface-secondary: var(--color-surface-secondary);
   --color-text-primary: var(--color-text-primary);
@@ -114,230 +73,51 @@ html.dark {
 
   --font-display: var(--font-display);
   --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
-/* Base Styles */
 html {
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  font-family: var(--font-body);
+  background-color: #FFFFFF;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
   text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  font-family: var(--font-body);
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: clip;
-  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-main {
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  width: 100%;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-/* Container Utility */
+/* Kept for older components: same 1280px column as .wrap */
 .container-cyber {
   width: 100%;
   max-width: 1280px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-left: clamp(20px, 4vw, 56px);
+  padding-right: clamp(20px, 4vw, 56px);
 }
 
-@media (min-width: 640px) {
-  .container-cyber {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .container-cyber {
-    padding-left: 3rem;
-    padding-right: 3rem;
-  }
-}
-
-/* Cyber Button Styles */
-.btn-cyber-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: #D5FF40;
-  color: #050505;
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.75rem 1.5rem;
-  border-radius: 2px;
-  border: 1px solid transparent;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.btn-cyber-primary:hover {
-  background-color: #c2ea36;
-}
-
-.btn-cyber-primary:active {
-  transform: translateY(1px);
-}
-
-.btn-cyber-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: transparent;
-  color: #FFFFFF;
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.75rem 1.5rem;
-  border-radius: 2px;
-  border: 1px solid rgba(213, 255, 64, 0.25);
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-}
-
-.btn-cyber-secondary:hover {
-  border-color: #D5FF40;
-  color: #D5FF40;
-  background-color: rgba(213, 255, 64, 0.04);
-}
-
-.pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: #D5FF40;
-  color: #050505;
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.625rem 1.25rem;
-  border-radius: 9999px;
-  transition: background-color 0.15s ease;
-}
-
-.pill-btn:hover {
-  background-color: #c2ea36;
-}
-
-/* Card Utility */
-.cyber-card {
-  background-color: #101010;
-  border: 1px solid rgba(213, 255, 64, 0.15);
-  border-radius: 2px;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.cyber-card:hover {
-  border-color: rgba(213, 255, 64, 0.35);
-}
-
-/* Grid & Matrix Backgrounds */
-.cyber-grid-bg {
-  background-image: 
-    linear-gradient(to right, rgba(213, 255, 64, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(213, 255, 64, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.cyber-dot-matrix {
-  background-image: radial-gradient(rgba(213, 255, 64, 0.15) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Typography Helpers */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #D5FF40;
-}
-
-.technical-data {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
-.hairline-divider {
-  border-top: 1px solid rgba(213, 255, 64, 0.15);
-}
-
-::selection {
-  background-color: #D5FF40;
-  color: #050505;
-}
-
-/* Color Scheme: Strictly Dark Cyber Theme */
-html,
-html.dark {
-  color-scheme: dark;
-}
-
-/* ========================================================================= */
-/* ACCESSIBILITY & FOCUS INTERACTION SYSTEM                                  */
-/* ========================================================================= */
 .focus-cyber {
   outline: none;
 }
 .focus-cyber:focus-visible {
-  outline: 2px solid var(--color-accent-lime);
-  outline-offset: 2px;
+  outline: 3px solid #050505;
+  box-shadow: 0 0 0 6px #D5FF40;
 }
 
-/*
- * Above-the-fold hero reveal in pure CSS: it runs on first paint, so the H1
- * (usually the LCP element) does not wait for JavaScript to hydrate before it
- * becomes visible. Same motion as <Reveal>: 14px up, 0.45s, [0.16, 1, 0.3, 1].
- */
-@keyframes reveal-hero-up {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.reveal-hero {
-  animation: reveal-hero-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal-hero {
-    animation: none;
-  }
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-/* Accessible reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
