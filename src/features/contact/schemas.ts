@@ -1,18 +1,18 @@
 import { z } from "zod";
 
 export const GOAL_OPTIONS = [
-  "Build a website",
-  "Develop an application",
-  "Grow through advertising",
-  "Improve online visibility",
-  "Set up analytics and conversion tracking",
-  "Improve lead generation",
-  "Explore a digital growth strategy",
-  "Something else",
+  "Website development",
+  "Web application",
+  "Mobile app",
+  "Meta Ads",
+  "Google Ads",
+  "Conversion tracking and analytics",
+  "SEO",
+  "Not sure yet",
 ] as const;
 
 export const BUDGET_OPTIONS = [
-  "Flexible / Need recommendation",
+  "Not sure yet",
   "Under ₹25,000",
   "₹25,000 – ₹50,000",
   "₹50,000 – ₹1,00,000",
@@ -23,7 +23,7 @@ export const BUDGET_OPTIONS = [
 export const contactSchema = z.object({
   name: z
     .string()
-    .min(2, { message: "Please enter your name (at least 2 characters)" })
+    .min(2, { message: "Please enter your name." })
     .max(100, { message: "Name cannot exceed 100 characters" }),
   email: z
     .string()
@@ -39,17 +39,16 @@ export const contactSchema = z.object({
   businessOrOrg: z.string().max(120).optional().or(z.literal("")),
   goal: z
     .string()
-    .min(1, { message: "Please select what you are looking to achieve" }),
+    .min(1, { message: "Please choose what you need." }),
   description: z
     .string()
     .min(10, {
-      message:
-        "Please provide a brief description of your requirements (at least 10 characters)",
+      message: "Please tell us a little more (at least 10 characters).",
     })
     .max(3000, { message: "Description cannot exceed 3000 characters" }),
   budget: z.string().optional().or(z.literal("")),
   privacyConsent: z.boolean().refine((val) => val === true, {
-    message: "You must accept our privacy policy to submit",
+    message: "Please tick the box so we can reply.",
   }),
   // Honeypot spam trap
   websiteHoneypot: z.string().max(0, { message: "Spam detected" }).optional(),
