@@ -3,15 +3,17 @@ import { getBlogPosts } from "@/lib/sanity";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { faqPageJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
-import { pageMetadata } from "@/lib/seo/site";
+import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import HomeBody, { faqs } from "@/content/home";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Web Development & Digital Marketing Agency | DizitalGrow",
-  description:
-    "Websites, web apps, Meta Ads, Google Ads, SEO and server-side conversion tracking for growing Indian businesses. Every lead measured, not guessed.",
-  path: "/",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageSeo("/", {
+    title: "Web Development & Digital Marketing Agency | DizitalGrow",
+    description:
+      "Websites, web apps, Meta Ads, Google Ads, SEO and server-side conversion tracking for growing Indian businesses. Every lead measured, not guessed.",
+    path: "/",
+  });
+}
 
 export const revalidate = 60; // Next.js ISR: Revalidate homepage every 60 seconds
 

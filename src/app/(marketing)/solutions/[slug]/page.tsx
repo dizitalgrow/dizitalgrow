@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SOLUTIONS_DATA } from "@/constants/solutions-data";
 import { SOLUTION_BODIES } from "@/content/solutions/registry";
-import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
+import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo/jsonld";
 
@@ -22,22 +22,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Solution Not Found | DizitalGrow" };
   }
 
-  const canonical = `https://dizitalgrow.in/solutions/${slug}`;
-
-  return {
+  return getDynamicPageSeo(`/solutions/${slug}`, {
     title: solution.metaTitle,
     description: solution.metaDescription,
-    alternates: { canonical },
-    openGraph: {
-      images: DEFAULT_OG_IMAGES,
-      title: solution.metaTitle,
-      description: solution.metaDescription,
-      url: canonical,
-      siteName: "DizitalGrow",
-      locale: "en_IN",
-      type: "website",
-    },
-  };
+    path: `/solutions/${slug}`,
+  });
 }
 
 export default async function SolutionDetailPage({ params }: PageProps) {

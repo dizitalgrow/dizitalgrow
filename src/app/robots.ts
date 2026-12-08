@@ -1,20 +1,33 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/seo/site";
+import { getDynamicSeoSettings } from "@/lib/seo/dynamic-seo";
 
-/**
- * Allow everything except API routes. /_next/ is not blocked: crawlers need the
- * CSS and JS there to render pages.
- */
-export default function robots(): MetadataRoute.Robots {
+export const dynamic = "force-dynamic";
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const settings = await getDynamicSeoSettings();
+  const baseUrl = (settings.global.baseUrl || "https://dizitalgrow.in").replace(/\/+$/, "");
+
+  const aiRules = settings.aiSearch.bots.map((bot) => ({
+    userAgent: bot.userAgent,
+    ...(settings.aiSearch.globalIngestionEnabled && bot.allowed
+      ? { allow: "/" }
+      : { disallow: "/" }),
+  }));
+
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/api/"],
+        allow: settings.robots.allowedPaths.length > 0 ? settings.robots.allowedPaths : "/",
+        disallow:
+          settings.robots.disallowedPaths.length > 0
+            ? settings.robots.disallowedPaths
+            : ["/api/", "/admin-seo", "/login", "/admin"],
+        ...(settings.robots.crawlDelay ? { crawlDelay: settings.robots.crawlDelay } : {}),
       },
+      ...aiRules,
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
+    sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }

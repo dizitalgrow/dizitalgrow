@@ -1,33 +1,17 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
+import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo/jsonld";
 import Body, { faqs } from "@/content/services/index";
 
-export const metadata: Metadata = {
-  title: "Web Development, Ads & SEO Services | DizitalGrow",
-  description:
-    "Explore DizitalGrow's 8 core capabilities across modern web development, high-intent Google & Meta advertising, and server-side conversion telemetry.",
-  alternates: {
-    canonical: "https://dizitalgrow.in/services",
-  },
-  openGraph: {
-    images: DEFAULT_OG_IMAGES,
-    locale: "en_IN",
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageSeo("/services", {
     title: "Web Development, Ads & SEO Services | DizitalGrow",
     description:
-      "Modern web engineering, customer acquisition advertising, and server-side conversion telemetry for growing businesses.",
-    url: "https://dizitalgrow.in/services",
-    siteName: "DizitalGrow",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Web Development, Ads & SEO Services | DizitalGrow",
-    description:
-      "Modern web development, customer acquisition advertising, and server-side telemetry.",
-  },
-};
+      "Explore DizitalGrow's 8 core capabilities across modern web development, high-intent Google & Meta advertising, and server-side conversion telemetry.",
+    path: "/services",
+  });
+}
 
 export default function ServicesPage() {
   return (

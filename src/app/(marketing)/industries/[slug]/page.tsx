@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { INDUSTRIES_DATA } from "@/constants/industries-data";
 import { INDUSTRY_BODIES } from "@/content/industries/registry";
-import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
+import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo/jsonld";
 
@@ -22,22 +22,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Industry Not Found | DizitalGrow" };
   }
 
-  const canonical = `https://dizitalgrow.in/industries/${slug}`;
-
-  return {
+  return getDynamicPageSeo(`/industries/${slug}`, {
     title: industry.metaTitle,
     description: industry.metaDescription,
-    alternates: { canonical },
-    openGraph: {
-      images: DEFAULT_OG_IMAGES,
-      title: industry.metaTitle,
-      description: industry.metaDescription,
-      url: canonical,
-      siteName: "DizitalGrow",
-      locale: "en_IN",
-      type: "website",
-    },
-  };
+    path: `/industries/${slug}`,
+  });
 }
 
 export default async function IndustryDetailPage({ params }: PageProps) {

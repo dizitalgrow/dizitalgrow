@@ -4,7 +4,7 @@ import { RelatedReading } from "@/components/blog/RelatedReading";
 import { SERVICE_READING } from "@/constants/blog-categories";
 import { SERVICE_DETAIL_PAGES } from "@/constants/site-data";
 import { SERVICE_BODIES } from "@/content/services/registry";
-import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
+import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/lib/seo/jsonld";
 
@@ -31,31 +31,11 @@ export async function generateMetadata({
   }
 
   // Keyword first, about 60 characters or less
-  const title = `${service.title} in India | DizitalGrow`;
-  const description = service.heroDescription;
-  const canonical = `https://dizitalgrow.in/services/${slug}`;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      images: DEFAULT_OG_IMAGES,
-      locale: "en_IN",
-      title,
-      description,
-      url: canonical,
-      siteName: "DizitalGrow",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
-  };
+  return getDynamicPageSeo(`/services/${slug}`, {
+    title: `${service.title} in India | DizitalGrow`,
+    description: service.heroDescription,
+    path: `/services/${slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
