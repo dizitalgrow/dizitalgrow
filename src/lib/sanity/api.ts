@@ -11,13 +11,19 @@ import {
   AUTHOR_BY_SLUG_QUERY,
   ALL_AUTHORS_QUERY,
   SITE_SETTINGS_QUERY,
+  SITEMAP_POSTS_QUERY,
+  TESTIMONIALS_QUERY,
+  POSTS_IN_CATEGORIES_QUERY,
 } from "./queries";
+import { normalizeBlogCategories } from "@/constants/blog-categories";
 import type {
   SanityPost,
   SanityPostDetail,
   SanityAuthor,
   SanitySiteSettings,
   PostsQueryParams,
+  SitemapPost,
+  SanityTestimonial,
 } from "./types";
 
 // Default editorial author fallback when document does not have a linked author reference
@@ -27,19 +33,14 @@ export const DEFAULT_AUTHOR: SanityAuthor = {
   name: "Dizital Grow Editorial",
   slug: { current: "dizital-grow-editorial" },
   designation: "Digital Growth & Engineering Practice",
-  bio: "The DizitalGrow Editorial & Engineering team authors research-backed frameworks, conversion tracking guides, and technical architectures for growing businesses.",
-  expertise: [
-    "Full-Stack Web Development",
-    "Meta CAPI & Server GTM",
-    "Google Ads Optimization",
-    "High-Conversion UX",
-    "Core Web Vitals",
-  ],
-  experience:
-    "Over 8 years building digital experiences, ad infrastructures, and telemetry pipelines for online businesses.",
+  bio: "Guides from the DizitalGrow team on websites, ads, SEO and conversion tracking for Indian businesses. Every post cites its sources.",
   websiteUrl: "https://dizitalgrow.in",
-  linkedinUrl: "https://linkedin.com/company/dizitalgrow",
 };
+
+/** True when the profile comes from a real Sanity author document (not the fallback). */
+export function isRealAuthor(author?: SanityAuthor | null): author is SanityAuthor {
+  return Boolean(author && author._id !== DEFAULT_AUTHOR._id);
+}
 
 /**
  * Fetch published blog articles with optional category filtering and pagination.
@@ -176,11 +177,26 @@ export async function getAllCategories(): Promise<string[]> {
       {},
       { next: { revalidate: 120, tags: ["sanity-categories"] } }
     );
-    return Array.isArray(categories)
-      ? categories.filter((c): c is string => Boolean(c && typeof c === "string"))
-      : [];
+    return Array.isArray(categories) ? normalizeBlogCategories(categories) : [];
   } catch (err) {
     console.warn("[Sanity API] Error fetching categories:", err);
+    return [];
+  }
+}
+
+/**
+ * Posts for the sitemap: every visible, indexable post with real dates.
+ */
+export async function getSitemapPosts(): Promise<SitemapPost[]> {
+  try {
+    const posts = await sanityClient.fetch<SitemapPost[]>(
+      SITEMAP_POSTS_QUERY,
+      {},
+      { next: { revalidate: 3600, tags: ["sanity-posts"] } }
+    );
+    return Array.isArray(posts) ? posts.filter((p) => Boolean(p?.slug)) : [];
+  } catch (err) {
+    console.warn("[Sanity API] Error fetching sitemap posts:", err);
     return [];
   }
 }
@@ -270,5 +286,60 @@ export async function getSiteSettings(): Promise<SanitySiteSettings | null> {
   } catch (err) {
     console.warn("[Sanity API] Error fetching site settings:", err);
     return null;
+  }
+}
+
+/**
+ * Approved testimonials. Empty array when none exist (the proof section then renders nothing).
+ */
+export async function getTestimonials(): Promise<SanityTestimonial[]> {
+  try {
+    const items = await sanityClient.fetch<SanityTestimonial[]>(
+      TESTIMONIALS_QUERY,
+      {},
+      { next: { revalidate: 3600, tags: ["sanity-testimonials"] } }
+    );
+    return Array.isArray(items) ? items : [];
+  } catch (err) {
+    console.warn("[Sanity API] Error fetching testimonials:", err);
+    return [];
+  }
+}
+
+/**
+ * Real author documents only (no fallback), for the team block on /about.
+ */
+export async function getTeamAuthors(): Promise<SanityAuthor[]> {
+  try {
+    const authors = await sanityClient.fetch<SanityAuthor[]>(
+      ALL_AUTHORS_QUERY,
+      {},
+      { next: { revalidate: 3600, tags: ["sanity-authors"] } }
+    );
+    return Array.isArray(authors) ? authors.filter((a) => a?.name) : [];
+  } catch (err) {
+    console.warn("[Sanity API] Error fetching team authors:", err);
+    return [];
+  }
+}
+
+/**
+ * Latest posts in any of the given categories (for "Related reading" on marketing pages).
+ */
+export async function getPostsInCategories(
+  categories: string[],
+  limit = 2
+): Promise<Pick<SanityPost, "_id" | "title" | "slug" | "excerpt" | "category">[]> {
+  if (categories.length === 0) return [];
+  try {
+    const posts = await sanityClient.fetch<Pick<SanityPost, "_id" | "title" | "slug" | "excerpt" | "category">[]>(
+      POSTS_IN_CATEGORIES_QUERY,
+      { categories: categories.map((c) => c.toLowerCase()), limit },
+      { next: { revalidate: 3600, tags: ["sanity-posts"] } }
+    );
+    return Array.isArray(posts) ? posts.filter((p) => p?.slug?.current) : [];
+  } catch (err) {
+    console.warn("[Sanity API] Error fetching posts in categories:", err);
+    return [];
   }
 }

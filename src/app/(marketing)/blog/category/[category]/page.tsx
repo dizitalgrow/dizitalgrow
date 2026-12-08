@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,6 +24,12 @@ export async function generateStaticParams() {
   }));
 }
 
+/** Keep the title about 60 characters: drop "& Guides" for long category names. */
+function categoryTitle(name: string) {
+  const full = `${name} Articles & Guides | DizitalGrow`;
+  return full.length <= 60 ? full : `${name} Guides | DizitalGrow`;
+}
+
 export async function generateMetadata({
   params,
 }: CategoryPageProps): Promise<Metadata> {
@@ -32,22 +39,24 @@ export async function generateMetadata({
   const canonical = `https://dizitalgrow.in/blog/category/${categorySlug}`;
 
   return {
-    title: `${categoryName} Articles & Guides | DizitalGrow`,
-    description: `Browse comprehensive articles, tactical playbooks, and technical architectures in ${categoryName} from DizitalGrow.`,
+    title: categoryTitle(categoryName),
+    description: `Practical guides on ${categoryName} for Indian small businesses, with sources cited in every post. From the DizitalGrow blog.`,
     alternates: {
       canonical,
     },
     openGraph: {
-      title: `${categoryName} Articles & Guides | DizitalGrow`,
-      description: `Browse comprehensive articles, tactical playbooks, and technical architectures in ${categoryName}.`,
+      images: DEFAULT_OG_IMAGES,
+      locale: "en_IN",
+      title: categoryTitle(categoryName),
+      description: `Practical guides on ${categoryName} for Indian small businesses, with sources cited in every post.`,
       url: canonical,
       type: "website",
       siteName: "DizitalGrow",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${categoryName} Articles & Guides | DizitalGrow`,
-      description: `Browse comprehensive articles, tactical playbooks, and technical architectures in ${categoryName}.`,
+      title: categoryTitle(categoryName),
+      description: `Practical guides on ${categoryName} for Indian small businesses, with sources cited in every post.`,
     },
   };
 }
@@ -103,9 +112,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </h1>
 
           <p className="text-base text-[var(--color-text-secondary)] leading-relaxed font-normal">
-            Authoritative articles, benchmarks, and tactical guides exploring {categoryName}.
+            Practical, sourced guides on {categoryName} for growing Indian businesses.
           </p>
         </div>
+
+        <h2 className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-[#D5FF40]">
+          {`// ${posts.length} ${posts.length === 1 ? "article" : "articles"}`}
+        </h2>
 
         {/* Articles Grid */}
         {posts.length > 0 ? (

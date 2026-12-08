@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { Plus, Minus, ArrowUpRight } from "lucide-react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { FAQItem } from "@/constants/site-data";
 import { Reveal } from "@/components/ui/motion";
 import { useAccordion } from "@/hooks";
@@ -103,39 +103,29 @@ export function FAQAccordion({
                     </span>
                   </button>
 
-                  <AnimatePresence initial={false}>
-                    {isExpanded && (
-                      <motion.div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={buttonId}
-                        initial={
-                          shouldReduceMotion
-                            ? { opacity: 0 }
-                            : { height: 0, opacity: 0 }
-                        }
-                        animate={
-                          shouldReduceMotion
-                            ? { opacity: 1 }
-                            : { height: "auto", opacity: 1 }
-                        }
-                        exit={
-                          shouldReduceMotion
-                            ? { opacity: 0 }
-                            : { height: 0, opacity: 0 }
-                        }
-                        transition={{
-                          duration: shouldReduceMotion ? 0.01 : 0.25,
-                          ease: [0.16, 1, 0.3, 1] as const,
-                        }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pt-3 pr-8 text-sm text-[#B0B0B0] leading-relaxed font-normal">
-                          {item.answer}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Answer stays in the HTML when collapsed so crawlers and FAQPage schema see it */}
+                  <motion.div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    aria-hidden={!isExpanded}
+                    inert={!isExpanded}
+                    initial={false}
+                    animate={
+                      isExpanded
+                        ? { height: "auto", opacity: 1 }
+                        : { height: 0, opacity: 0 }
+                    }
+                    transition={{
+                      duration: shouldReduceMotion ? 0 : 0.25,
+                      ease: [0.16, 1, 0.3, 1] as const,
+                    }}
+                    className="overflow-hidden"
+                  >
+                    <div className="pt-3 pr-8 text-sm text-[#B0B0B0] leading-relaxed font-normal">
+                      {item.answer}
+                    </div>
+                  </motion.div>
                 </div>
               );
             })}

@@ -1,3 +1,5 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
+import { TeamSection } from "@/components/proof/TeamSection";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,19 +11,21 @@ import {
   Target,
   ShieldCheck,
 } from "lucide-react";
-import { Reveal, MotionReveal } from "@/components/ui/motion";
+import { MotionReveal } from "@/components/ui/motion";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { GROWTH_FRAMEWORK_STAGES } from "@/constants/site-data";
 import { PRIMARY_CTA_LABEL, BRAND_TAGLINE } from "@/constants/navigation";
 
 export const metadata: Metadata = {
-  title: "About DizitalGrow — Grow Beyond Offline | Mission, Vision & Philosophy",
+  title: "About Us: Digital Growth for Indian Businesses | DizitalGrow",
   description:
     "Learn why DizitalGrow exists: making digital opportunities accessible and helping businesses grow through technology, marketing, and measurable strategies.",
   alternates: {
     canonical: "https://dizitalgrow.in/about",
   },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
+    locale: "en_IN",
     title: "About DizitalGrow — Digital Growth Platform",
     description:
       "To make digital opportunities more accessible and help people and businesses grow through technology and digital innovation.",
@@ -37,6 +41,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const revalidate = 3600;
+
 export default function AboutPage() {
   const aboutSchema = {
     "@context": "https://schema.org",
@@ -47,6 +53,7 @@ export default function AboutPage() {
     url: "https://dizitalgrow.in/about",
     mainEntity: {
       "@type": "Organization",
+      "@id": "https://dizitalgrow.in/#organization",
       name: "DizitalGrow",
       url: "https://dizitalgrow.in",
       email: "contact@dizitalgrow.in",
@@ -64,7 +71,7 @@ export default function AboutPage() {
       {/* Hero Section */}
       <section className="container-cyber pt-16 pb-14 border-b border-[rgba(213,255,64,0.12)]">
         <Breadcrumb items={[{ name: "About" }]} />
-        <Reveal>
+        <div className="reveal-hero">
           <div className="max-w-3xl space-y-5">
             <div className="inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D5FF40]" />
@@ -82,7 +89,7 @@ export default function AboutPage() {
               DizitalGrow was created with one simple conviction: the digital world is full of opportunities, but most businesses struggle because technology, advertising, and measurement operate in disconnected silos.
             </p>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* Vision & Mission Cards */}
@@ -252,6 +259,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Founder / team (renders only when author profiles exist in Sanity) */}
+      <TeamSection />
 
       {/* Bottom CTA */}
       <section className="container-cyber py-20 bg-[#050505]">

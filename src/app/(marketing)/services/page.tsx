@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -14,18 +15,19 @@ import {
 import { CAPABILITIES_PILLARS } from "@/constants/site-data";
 import { VERIFIED_WHATSAPP_PHONE, PRIMARY_CTA_LABEL } from "@/constants/navigation";
 import { formatWhatsAppUrl } from "@/lib/utils";
-import { Reveal } from "@/components/ui/motion";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "Services & Capabilities — Web Engineering, Acquisition & Telemetry | DizitalGrow",
+  title: "Web Development, Ads & SEO Services | DizitalGrow",
   description:
     "Explore DizitalGrow's 8 core capabilities across modern web development, high-intent Google & Meta advertising, and server-side conversion telemetry.",
   alternates: {
     canonical: "https://dizitalgrow.in/services",
   },
   openGraph: {
-    title: "Services & Capabilities — DizitalGrow",
+    images: DEFAULT_OG_IMAGES,
+    locale: "en_IN",
+    title: "Web Development, Ads & SEO Services | DizitalGrow",
     description:
       "Modern web engineering, customer acquisition advertising, and server-side conversion telemetry for growing businesses.",
     url: "https://dizitalgrow.in/services",
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services & Capabilities — DizitalGrow",
+    title: "Web Development, Ads & SEO Services | DizitalGrow",
     description:
       "Modern web development, customer acquisition advertising, and server-side telemetry.",
   },
@@ -145,7 +147,7 @@ export default function ServicesPage() {
       {/* Hero Section */}
       <section className="container-cyber pt-16 pb-14 border-b border-[rgba(213,255,64,0.12)]">
         <Breadcrumb items={[{ name: "Services" }]} />
-        <Reveal>
+        <div className="reveal-hero">
           <div className="max-w-3xl space-y-5">
             <div className="inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D5FF40]" />
@@ -186,7 +188,7 @@ export default function ServicesPage() {
               </a>
             </div>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* Integrated Growth Architecture Explanation */}

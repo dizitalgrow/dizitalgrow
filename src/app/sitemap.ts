@@ -1,207 +1,98 @@
 import type { MetadataRoute } from "next";
-import { getBlogPosts, getAllCategories } from "@/lib/sanity";
+import { getSitemapPosts } from "@/lib/sanity";
 import { categoryToSlug } from "@/lib/editorial/category-utils";
 import { SERVICE_DETAIL_PAGES } from "@/constants/site-data";
 import { SOLUTIONS_DATA } from "@/constants/solutions-data";
 import { INDUSTRIES_DATA } from "@/constants/industries-data";
 import { TOOL_CATEGORIES, TOOLS_DATA } from "@/constants/tools-data";
+import { SITE_URL } from "@/lib/seo/site";
 
-export const revalidate = 3600; // Revalidate sitemap at most once per hour
+/**
+ * Dynamic sitemap. Static and data-driven routes come from the constants;
+ * blog posts and categories are read from Sanity (ISR, at most 1 hour old,
+ * and refreshed immediately by the Sanity webhook at /api/revalidate).
+ *
+ * lastmod is only set where a real date exists (posts and their categories).
+ * Static pages carry no lastmod rather than a fake "now" date.
+ */
+export const revalidate = 3600;
+
+type Entry = MetadataRoute.Sitemap[number];
+
+const page = (
+  path: string,
+  changeFrequency: Entry["changeFrequency"],
+  priority: number
+): Entry => ({
+  url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
+  changeFrequency,
+  priority,
+});
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://dizitalgrow.in";
-  const currentDate = new Date();
-
-  // 1. Static Core Brand & Marketing Pages
-  const staticCoreRoutes: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/solutions`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/industries`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/tools`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/work`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/process`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: currentDate,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/blog/editorial-policy`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/meta-capi`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: currentDate,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: currentDate,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
+  const staticRoutes: Entry[] = [
+    page("/", "weekly", 1.0),
+    page("/services", "monthly", 0.95),
+    page("/solutions", "monthly", 0.9),
+    page("/industries", "monthly", 0.9),
+    page("/tools", "monthly", 0.9),
+    page("/meta-capi", "monthly", 0.9),
+    page("/blog", "daily", 0.9),
+    page("/about", "monthly", 0.8),
+    page("/work", "monthly", 0.7),
+    page("/process", "monthly", 0.7),
+    page("/contact", "monthly", 0.85),
+    page("/blog/editorial-policy", "yearly", 0.5),
+    page("/privacy-policy", "yearly", 0.3),
+    page("/terms", "yearly", 0.3),
   ];
 
-  // 2. Service Detail Routes (7 core disciplines)
-  const serviceDetailRoutes: MetadataRoute.Sitemap = Object.keys(
-    SERVICE_DETAIL_PAGES
-  ).map((slug) => ({
-    url: `${baseUrl}/services/${slug}`,
-    lastModified: currentDate,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
+  const dataRoutes: Entry[] = [
+    ...Object.keys(SERVICE_DETAIL_PAGES).map((slug) => page(`/services/${slug}`, "monthly", 0.9)),
+    ...Object.keys(SOLUTIONS_DATA).map((slug) => page(`/solutions/${slug}`, "monthly", 0.8)),
+    ...Object.keys(INDUSTRIES_DATA).map((slug) => page(`/industries/${slug}`, "monthly", 0.8)),
+    ...Object.keys(TOOL_CATEGORIES).map((slug) => page(`/tools/${slug}`, "monthly", 0.7)),
+    ...Object.keys(TOOLS_DATA).map((slug) => page(`/tools/${slug}`, "monthly", 0.8)),
+  ];
 
-  // 3. Solutions Detail Routes (9 solutions)
-  const solutionRoutes: MetadataRoute.Sitemap = Object.keys(SOLUTIONS_DATA).map(
-    (slug) => ({
-      url: `${baseUrl}/solutions/${slug}`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    })
-  );
+  const posts = await getSitemapPosts();
 
-  // 4. Industries Detail Routes (6 sectors)
-  const industryRoutes: MetadataRoute.Sitemap = Object.keys(INDUSTRIES_DATA).map(
-    (slug) => ({
-      url: `${baseUrl}/industries/${slug}`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    })
-  );
-
-  // 5. Tool Categories (6 categories)
-  const toolCategoryRoutes: MetadataRoute.Sitemap = Object.keys(
-    TOOL_CATEGORIES
-  ).map((slug) => ({
-    url: `${baseUrl}/tools/${slug}`,
-    lastModified: currentDate,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
-  // 6. Individual Free Tools (24 utilities)
-  const toolRoutes: MetadataRoute.Sitemap = Object.keys(TOOLS_DATA).map(
-    (slug) => ({
-      url: `${baseUrl}/tools/${slug}`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    })
-  );
-
-  // 7. Dynamic Published Blog Articles
-  let postRoutes: MetadataRoute.Sitemap = [];
-  try {
-    const posts = await getBlogPosts({ limit: 100 });
-    postRoutes = posts
-      .filter((post) => Boolean(post?.slug?.current))
-      .map((post) => ({
-        url: `${baseUrl}/blog/${post.slug.current}`,
-        lastModified: post.updatedAt
-          ? new Date(post.updatedAt)
-          : post.publishedAt
-          ? new Date(post.publishedAt)
-          : currentDate,
-        changeFrequency: "weekly",
-        priority: 0.8,
-      }));
-  } catch (err) {
-    console.warn("[Sitemap] Could not retrieve dynamic blog posts from Sanity:", err);
-  }
-
-  // 8. Dynamic Category Topic Cluster Routes
-  let categoryRoutes: MetadataRoute.Sitemap = [];
-  try {
-    const categories = await getAllCategories();
-    categoryRoutes = categories.map((cat) => ({
-      url: `${baseUrl}/blog/category/${categoryToSlug(cat)}`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
+  const postRoutes: Entry[] = posts.map((post) => {
+    const lastModified = post.updatedAt || post._updatedAt || post.publishedAt;
+    return {
+      url: `${SITE_URL}/blog/${post.slug}`,
+      ...(lastModified ? { lastModified: new Date(lastModified) } : {}),
+      changeFrequency: "monthly",
       priority: 0.75,
-    }));
-  } catch (err) {
-    console.warn("[Sitemap] Could not retrieve categories:", err);
+    };
+  });
+
+  // Categories that have posts; lastmod = newest post in the category.
+  // Case variants ("Meta ads…" vs "Meta Ads…") share one slug and are merged here.
+  const categoryLatest = new Map<string, number>();
+  for (const post of posts) {
+    if (!post.category) continue;
+    const slug = categoryToSlug(post.category);
+    const ts = Date.parse(post.updatedAt || post._updatedAt || post.publishedAt || "") || 0;
+    categoryLatest.set(slug, Math.max(categoryLatest.get(slug) ?? 0, ts));
+  }
+  const categoryRoutes: Entry[] = [...categoryLatest.entries()].map(([slug, ts]) => ({
+    url: `${SITE_URL}/blog/category/${slug}`,
+    ...(ts ? { lastModified: new Date(ts) } : {}),
+    changeFrequency: "weekly",
+    priority: 0.6,
+  }));
+
+  // Blog index lastmod = newest post
+  const newest = Math.max(0, ...categoryLatest.values(), ...posts.map((p) => Date.parse(p.updatedAt || p._updatedAt || "") || 0));
+  if (newest) {
+    const blog = staticRoutes.find((r) => r.url === `${SITE_URL}/blog`);
+    if (blog) blog.lastModified = new Date(newest);
   }
 
-  // Combine and deduplicate URLs by location
-  const allEntries: MetadataRoute.Sitemap = [
-    ...staticCoreRoutes,
-    ...serviceDetailRoutes,
-    ...solutionRoutes,
-    ...industryRoutes,
-    ...toolCategoryRoutes,
-    ...toolRoutes,
-    ...postRoutes,
-    ...categoryRoutes,
-  ];
-
-  const uniqueMap = new Map<string, MetadataRoute.Sitemap[number]>();
-  for (const entry of allEntries) {
-    if (!uniqueMap.has(entry.url)) {
-      uniqueMap.set(entry.url, entry);
-    }
+  const unique = new Map<string, Entry>();
+  for (const entry of [...staticRoutes, ...dataRoutes, ...postRoutes, ...categoryRoutes]) {
+    if (!unique.has(entry.url)) unique.set(entry.url, entry);
   }
-
-  return Array.from(uniqueMap.values());
+  return [...unique.values()];
 }

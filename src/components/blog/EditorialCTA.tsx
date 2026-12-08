@@ -59,9 +59,23 @@ const SERVICE_PRESETS: Record<
   "meta-capi": {
     title: "Measure marketing performance accurately with Server-Side Meta CAPI",
     description:
-      "Bypass iOS ad blockers and cookie degradation with first-party server-side telemetry for 15-30% improved event match quality.",
-    buttonText: "Explore Conversion Tracking",
+      "Send conversions from your server as well as the browser, so Meta sees leads that ad blockers and cookie limits would otherwise hide.",
+    buttonText: "Explore Meta CAPI Setup",
     href: "/meta-capi",
+  },
+  "seo-visibility": {
+    title: "Want more customers to find you on Google and Maps?",
+    description:
+      "Technical SEO, local search and content planned around what your customers actually search for.",
+    buttonText: "Explore SEO Services",
+    href: "/services/seo-visibility",
+  },
+  "conversion-tracking": {
+    title: "Not sure which ads and pages bring in your leads?",
+    description:
+      "We set up GA4, Google Ads and Meta conversion tracking for calls, forms and WhatsApp clicks, so every lead is counted once.",
+    buttonText: "Explore Conversion Tracking",
+    href: "/services/conversion-tracking",
   },
 };
 

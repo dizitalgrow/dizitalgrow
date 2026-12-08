@@ -1,8 +1,9 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Compass, FileCheck2, Code2, TestTube2, Rocket } from "lucide-react";
-import { Reveal, MotionReveal } from "@/components/ui/motion";
+import { MotionReveal } from "@/components/ui/motion";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export const metadata: Metadata = {
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
     canonical: "https://dizitalgrow.in/process",
   },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
+    locale: "en_IN",
     title: "Our 5-Stage Process — DizitalGrow",
     description:
       "Simple, transparent project delivery from discovery and architecture to launch and ongoing optimization.",
@@ -119,7 +122,7 @@ export default function ProcessPage() {
       {/* Header */}
       <section className="container-cyber pt-16 pb-12">
         <Breadcrumb items={[{ name: "Process" }]} />
-        <Reveal>
+        <div className="reveal-hero">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 mb-3">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D5FF40]" />
@@ -137,7 +140,7 @@ export default function ProcessPage() {
               Every website, application, and advertising setup follows a disciplined sequence. You always know what is being built, what stage we are in, and when it will be delivered.
             </p>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* Visual Timeline */}

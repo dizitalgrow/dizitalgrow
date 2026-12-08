@@ -6,6 +6,10 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollManager } from "@/components/layout/ScrollManager";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Providers } from "@/components/providers";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
+import { organizationJsonLd } from "@/lib/seo/jsonld";
+import { SITE_LOCALE, SITE_NAME, SITE_URL, DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,26 +24,28 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "DizitalGrow — Grow Beyond Offline | Digital Growth Platform",
+  metadataBase: new URL(SITE_URL),
+  title: "Web Development & Digital Marketing Agency | DizitalGrow",
   description:
-    "We help individuals, creators, entrepreneurs, startups and businesses establish their digital presence, reach the right audience, convert opportunities into customers and generate measurable business growth.",
-  metadataBase: new URL("https://dizitalgrow.in"),
+    "Websites, web apps, Meta Ads, Google Ads, SEO and server-side conversion tracking for growing Indian businesses. Every lead measured, not guessed.",
   alternates: {
-    canonical: "https://dizitalgrow.in",
+    canonical: SITE_URL,
   },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "DizitalGrow — Grow Beyond Offline",
     description:
-      "The Digital World Has Opportunities. Let's Help You Grow With Them. Websites, applications, advertising, and server telemetry.",
+      "Websites, apps, ads, SEO and conversion tracking for growing Indian businesses.",
     type: "website",
-    url: "https://dizitalgrow.in",
-    siteName: "DizitalGrow",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: SITE_LOCALE,
   },
   twitter: {
     card: "summary_large_image",
     title: "DizitalGrow — Grow Beyond Offline",
     description:
-      "From building your digital presence to reaching the right audience and turning visitors into customers, we help you make the most of the digital world.",
+      "Websites, apps, ads, SEO and conversion tracking for growing Indian businesses.",
   },
   icons: {
     icon: [
@@ -58,11 +64,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       suppressHydrationWarning
       className={`dark ${inter.variable} ${spaceGrotesk.variable}`}
     >
       <body className="min-h-screen bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] antialiased flex flex-col justify-between selection:bg-[#D5FF40] selection:text-[#050505] transition-colors duration-200">
+        <JsonLd data={organizationJsonLd()} />
         <Providers>
           <GoogleAnalytics />
           <ScrollManager />
@@ -71,6 +78,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <MobileCtaBar />
         </Providers>
       </body>
     </html>

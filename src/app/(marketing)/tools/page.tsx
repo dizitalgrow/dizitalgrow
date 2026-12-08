@@ -1,19 +1,21 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, Wrench, Sparkles, Calculator, Share2, Code2, UserCheck, Briefcase } from "lucide-react";
 import { TOOL_CATEGORIES, TOOLS_DATA } from "@/constants/tools-data";
-import { Reveal } from "@/components/ui/motion";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "Free Online Tools Directory — Career, Marketing, Developer & Everyday | DizitalGrow",
+  title: "Free Online Tools: GST, SEO, Career & More | DizitalGrow",
   description:
     "Explore 24+ free browser-based tools for freelancers, marketers, creators, and developers. No login, zero ads, no server data collection. 100% free.",
   alternates: {
     canonical: "https://dizitalgrow.in/tools",
   },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
+    locale: "en_IN",
     title: "Free Online Tools Directory | DizitalGrow",
     description:
       "24 free client-side calculators, generators, and developer utilities. Fast, privacy-safe, and 100% free.",
@@ -63,7 +65,7 @@ export default function ToolsDirectoryPage() {
       <section className="container-cyber pt-16 pb-12 border-b border-[rgba(213,255,64,0.12)]">
         <Breadcrumb items={[{ name: "Free Tools" }]} />
 
-        <Reveal>
+        <div className="reveal-hero">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D5FF40]" />
@@ -93,7 +95,7 @@ export default function ToolsDirectoryPage() {
               </span>
             </div>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* Category Quick Jumper */}

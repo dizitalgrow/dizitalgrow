@@ -313,6 +313,30 @@ html.dark {
   outline-offset: 2px;
 }
 
+/*
+ * Above-the-fold hero reveal in pure CSS: it runs on first paint, so the H1
+ * (usually the LCP element) does not wait for JavaScript to hydrate before it
+ * becomes visible. Same motion as <Reveal>: 14px up, 0.45s, [0.16, 1, 0.3, 1].
+ */
+@keyframes reveal-hero-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reveal-hero {
+  animation: reveal-hero-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hero {
+    animation: none;
+  }
+}
+
 /* Accessible reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *,

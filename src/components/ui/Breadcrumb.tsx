@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { serializeJsonLd } from "@/lib/seo/jsonld";
 
 export interface BreadcrumbItem {
   name: string;
@@ -38,7 +39,7 @@ export function Breadcrumb({ items, className = "" }: BreadcrumbProps) {
     <nav aria-label="Breadcrumb" className={`mb-6 ${className}`}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
       <ol className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-mono text-[#B0B0B0]">
         <li className="flex items-center gap-1.5 sm:gap-2">

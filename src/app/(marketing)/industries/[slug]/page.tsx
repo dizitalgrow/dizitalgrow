@@ -1,3 +1,6 @@
+import { RelatedReading } from "@/components/blog/RelatedReading";
+import { INDUSTRY_READING_DEFAULT } from "@/constants/blog-categories";
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -44,11 +47,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: industry.metaDescription,
     alternates: { canonical },
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: industry.metaTitle,
       description: industry.metaDescription,
       url: canonical,
       siteName: "DizitalGrow",
-      locale: "en_IE",
+      locale: "en_IN",
       type: "website",
     },
   };
@@ -339,7 +343,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {industry.consultationFlowSteps.map((step, idx) => (
               <div key={idx} className="p-6 rounded-[2px] bg-[#101010] border border-white/10 relative">
-                <span className="text-2xl font-mono font-bold text-[#D5FF40]/30 block mb-2">
+                <span className="text-2xl font-mono font-bold text-[#D5FF40]/70 block mb-2">
                   {step.stage}
                 </span>
                 <div className="flex items-center gap-2 mb-2">
@@ -480,7 +484,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
               key={idx}
               className="p-6 rounded-[2px] bg-[#101010] border border-white/10 relative"
             >
-              <span className="text-2xl font-mono font-bold text-[#D5FF40]/30 block mb-3">
+              <span className="text-2xl font-mono font-bold text-[#D5FF40]/70 block mb-3">
                 {step.step}
               </span>
               <h3 className="text-base font-display font-bold uppercase tracking-tight text-white mb-2">
@@ -575,6 +579,9 @@ export default async function IndustryDetailPage({ params }: PageProps) {
           ))}
         </div>
       </section>
+
+      {/* Related reading from the blog */}
+      <RelatedReading categories={INDUSTRY_READING_DEFAULT} className="mb-16" />
 
       {/* Final Call to Action */}
       <section className="p-8 sm:p-12 rounded-[2px] bg-[#101010] border border-[#D5FF40]/25 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">

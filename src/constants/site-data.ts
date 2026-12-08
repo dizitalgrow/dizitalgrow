@@ -1569,7 +1569,7 @@ export const CONTACT_METHODS = [
   {
     label: "WhatsApp Channel",
     value: "DizitalGrow Updates",
-    href: "https://whatsapp.com/channel/0029Vb4w2hL0bIdtE14Y8w0s",
+    href: "https://whatsapp.com/channel/0029VbDnyoKFHWq92fKIGj2N",
     iconName: "WhatsAppChannel",
     description: "Follow for growth insights, tool updates, and case studies.",
     badge: "Broadcast",
@@ -1577,7 +1577,7 @@ export const CONTACT_METHODS = [
   {
     label: "Instagram",
     value: "@dizitalgrow",
-    href: "https://instagram.com/dizitalgrow",
+    href: "https://www.instagram.com/dizitalgrow/",
     iconName: "Instagram",
     description: "Visual breakdowns, agency news, and tech insights.",
     badge: "Social",

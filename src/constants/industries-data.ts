@@ -79,9 +79,9 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     title: "Healthcare",
     eyebrow: "HEALTHCARE & CLINICAL PRACTICES",
     h1: "Digital Solutions for Healthcare, Clinics and Diagnostic Centers",
-    metaTitle: "Healthcare Website Development & Digital Marketing | DizitalGrow",
+    metaTitle: "Healthcare Website & Digital Marketing | DizitalGrow",
     metaDescription:
-      "Digital solutions for clinics, diagnostic centers, and healthcare providers. Patient-friendly appointment booking, doctor profiles, local Google SEO, and complaint handling.",
+      "Websites and marketing for clinics, diagnostic centres and healthcare providers: appointment booking, doctor profiles and local SEO.",
     heroDescription:
       "Healthcare decisions start with anxiety and search queries. We engineer patient-centered websites, local search foundations, and appointment booking funnels for clinics, diagnostic labs, and healthcare professionals that build patient confidence and make quality care accessible.",
     industryChallenges: [
@@ -147,7 +147,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     title: "Real Estate",
     eyebrow: "PROPERTY DEVELOPERS & BROKERS",
     h1: "Digital Solutions for Real Estate Developers, Brokers and Architecture Studios",
-    metaTitle: "Real Estate Website Development & Lead Generation | DizitalGrow",
+    metaTitle: "Real Estate Websites & Lead Generation | DizitalGrow",
     metaDescription:
       "High-converting property project landing pages, luxury real estate websites, and Meta lead generation ad campaigns for developers and property brokers.",
     heroDescription:
@@ -211,7 +211,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     title: "Education",
     eyebrow: "ACADEMIES, COLLEGES & ONLINE LEARNING",
     h1: "Digital Solutions for Educational Institutions, Academies and Training Platforms",
-    metaTitle: "Education Website Development & Admission Marketing | DizitalGrow",
+    metaTitle: "Education Websites & Admission Marketing | DizitalGrow",
     metaDescription:
       "Website development and student acquisition marketing for colleges, coaching academies, training platforms, and online course educators.",
     heroDescription:
@@ -339,7 +339,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     title: "Manufacturing",
     eyebrow: "INDUSTRIAL & B2B ENTERPRISES",
     h1: "Digital Solutions for Industrial Manufacturers and B2B Suppliers",
-    metaTitle: "Manufacturing Website Development & B2B Marketing | DizitalGrow",
+    metaTitle: "Manufacturing Websites & B2B Marketing | DizitalGrow",
     metaDescription:
       "Corporate website development, technical machinery catalogs, and B2B inquiry funnels for industrial manufacturers, plants, and export suppliers.",
     heroDescription:
@@ -403,9 +403,9 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     title: "Professional Services",
     eyebrow: "CONSULTING, LEGAL & FINANCIAL ADVISORY",
     h1: "Digital Solutions for Consultancies, Advisory Practices and Legal Firms",
-    metaTitle: "Professional Services Website Development & Digital Growth | DizitalGrow",
+    metaTitle: "Websites for Professional Services Firms | DizitalGrow",
     metaDescription:
-      "High-authority website development, practice-area architecture, and confidential consultation systems for legal practices, chartered accountants, and management consultants.",
+      "Websites for law firms, chartered accountants and consultants: clear practice areas, partner profiles and confidential enquiry forms.",
     heroDescription:
       "In professional services, your firm's reputation and intellectual authority are your product. We engineer dignified, modern digital platforms for consultancies, advocates, and financial advisors that articulate specialized expertise, establish partner credibility, and generate qualified client consultations.",
     targetAudiences: [
@@ -562,11 +562,11 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       },
     ],
     localAndNationalRelevance: {
-      headline: "Bengaluru Advisory Hub with Pan-India Practice Delivery",
+      headline: "Pan-India Delivery for Advisory Practices",
       description:
-        "Headquartered in Bengaluru with robust digital infrastructure supporting legal, accounting, and consulting firms operating across Mumbai, Delhi NCR, Hyderabad, Chennai, and tier-1 commercial centers across India.",
+        "We work remotely with legal, accounting and consulting firms across India, including Mumbai, Delhi NCR, Bengaluru, Hyderabad and Chennai.",
       coverageHighlights: [
-        "Local Search Optimization for Bengaluru Corporate Hubs (CBD, Whitefield, Electronic City, Koramangala)",
+        "Local search setup for each city and office your firm serves",
         "National Organic Visibility for Specialized Practice Searches across India",
         "Encrypted Remote Consultation Workflows for Interstate and Cross-Border Clients",
       ],

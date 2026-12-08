@@ -1,6 +1,6 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import React from "react";
 import type { Metadata } from "next";
-import { Reveal } from "@/components/ui/motion";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export const metadata: Metadata = {
@@ -11,6 +11,8 @@ export const metadata: Metadata = {
     canonical: "https://dizitalgrow.in/terms",
   },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
+    locale: "en_IN",
     title: "Terms of Service | DizitalGrow",
     description: "Terms and conditions governing DizitalGrow digital services.",
     url: "https://dizitalgrow.in/terms",
@@ -29,6 +31,7 @@ export default function TermsPage() {
     url: "https://dizitalgrow.in/terms",
     publisher: {
       "@type": "Organization",
+      "@id": "https://dizitalgrow.in/#organization",
       name: "DizitalGrow",
       url: "https://dizitalgrow.in",
     },
@@ -41,7 +44,7 @@ export default function TermsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
       <article className="container-cyber pt-16 pb-24 max-w-3xl">
-        <Reveal>
+        <div className="reveal-hero">
           <Breadcrumb items={[{ name: "Terms of Service" }]} />
 
           <div className="border-b border-[rgba(213,255,64,0.15)] pb-6">
@@ -142,7 +145,7 @@ export default function TermsPage() {
               </p>
             </section>
           </div>
-        </Reveal>
+        </div>
       </article>
     </div>
   );

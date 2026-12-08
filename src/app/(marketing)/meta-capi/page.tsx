@@ -1,18 +1,21 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, ShieldAlert, Cpu, Globe, Server, Database, ArrowRight } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { Reveal, MotionReveal } from "@/components/ui/motion";
+import { MotionReveal } from "@/components/ui/motion";
 
 export const metadata: Metadata = {
-  title: "Server-Side Meta Conversions API (CAPI) Setup & Audit | DizitalGrow",
+  title: "Meta Conversions API (CAPI) Setup | DizitalGrow",
   description:
     "Learn how Meta Conversions API (CAPI) works alongside browser pixels with event deduplication to provide accurate conversion measurement and protected ad data.",
   alternates: {
     canonical: "https://dizitalgrow.in/meta-capi",
   },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
+    locale: "en_IN",
     title: "Server-Side Meta Conversions API (CAPI) Setup — DizitalGrow",
     description:
       "Visual explanation of browser pixel and server event deduplication for accurate advertising measurement.",
@@ -31,11 +34,13 @@ export default function MetaCapiPage() {
       "How Meta Conversions API works with browser pixels and event deduplication to ensure accurate ad tracking and recovered revenue data.",
     author: {
       "@type": "Organization",
+      "@id": "https://dizitalgrow.in/#organization",
       name: "DizitalGrow",
       url: "https://dizitalgrow.in",
     },
     publisher: {
       "@type": "Organization",
+      "@id": "https://dizitalgrow.in/#organization",
       name: "DizitalGrow",
       url: "https://dizitalgrow.in",
     },
@@ -59,7 +64,7 @@ export default function MetaCapiPage() {
             { name: "Meta Conversions API" },
           ]}
         />
-        <Reveal>
+        <div className="reveal-hero">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 mb-3">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D5FF40]" />
@@ -77,7 +82,7 @@ export default function MetaCapiPage() {
               Standard browser pixels can miss up to 30% of sales and lead events due to iOS privacy controls, network timeouts, and browser ad blockers. Meta CAPI sends verified events directly from your server.
             </p>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* Visual Telemetry Flow Diagram */}

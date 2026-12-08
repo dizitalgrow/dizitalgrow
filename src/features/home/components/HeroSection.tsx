@@ -14,7 +14,7 @@ import {
   CheckCircle2,
   ChevronRight,
 } from "lucide-react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { HERO_CONTENT } from "@/constants/site-data";
 
 interface EcosystemStage {
@@ -37,7 +37,7 @@ const ECOSYSTEM_STAGES: EcosystemStage[] = [
     icon: Layers,
     description:
       "Modern, sub-second web platforms and mobile applications engineered on Next.js. Built for lightning-fast loading, clear proposition hierarchy, and mobile ergonomics.",
-    metric: "< 0.8s LCP · Next.js 16",
+    metric: "Core Web Vitals focus · Next.js 16",
     deliverables: [
       "Sub-second App Router Architecture",
       "Semantic SEO Schemas",
@@ -111,67 +111,38 @@ export function HeroSection() {
   const [activeStageIndex, setActiveStageIndex] = useState(0);
   const activeStage = ECOSYSTEM_STAGES[activeStageIndex];
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.08,
-        delayChildren: shouldReduceMotion ? 0 : 0.05,
-      },
-    },
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 14 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.42,
-        ease: [0.16, 1, 0.3, 1] as const,
-      },
-    },
-  };
-
   return (
     <section className="relative overflow-hidden border-b border-[rgba(213,255,64,0.12)] bg-[#050505] py-14 sm:py-20 lg:py-24">
       <div className="container-cyber">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14 items-center">
           {/* Left Column: Headline, Supporting Text & CTAs */}
-          <motion.div
-            className="lg:col-span-6 space-y-6"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
+          {/* CSS reveal: the H1 is the LCP element, so it must not wait for hydration */}
+          <div className="lg:col-span-6 space-y-6 reveal-hero">
             {/* Eyebrow */}
-            <motion.div variants={itemVariants} className="inline-flex items-center gap-2">
+            <div className="inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D5FF40]" />
               <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#D5FF40]">
                 {HERO_CONTENT.eyebrow}
               </span>
-            </motion.div>
+            </div>
 
             {/* Main Headline */}
-            <motion.h1
-              variants={itemVariants}
+            <h1
               className="font-display text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-extrabold uppercase leading-[1.06] tracking-tight text-white"
             >
               Build Your Digital Presence. <br />
               <span className="text-[#D5FF40]">Reach More People. Grow With Clarity.</span>
-            </motion.h1>
+            </h1>
 
             {/* Supporting Copy */}
-            <motion.p
-              variants={itemVariants}
+            <p
               className="max-w-xl text-base sm:text-lg text-[#B0B0B0] leading-relaxed font-normal"
             >
               {HERO_CONTENT.supportingText}
-            </motion.p>
+            </p>
 
             {/* CTAs */}
-            <motion.div variants={itemVariants} className="pt-2 flex flex-wrap items-center gap-3.5">
+            <div className="pt-2 flex flex-wrap items-center gap-3.5">
               <Link
                 href={HERO_CONTENT.primaryCTA.href}
                 className="inline-flex items-center gap-2 bg-[#D5FF40] text-[#050505] px-6 py-3.5 text-xs font-display font-extrabold uppercase tracking-wider rounded-[2px] transition-colors duration-150 hover:bg-[#c2ea36] active:translate-y-[1px] focus-cyber"
@@ -187,11 +158,10 @@ export function HeroSection() {
                 <span>{HERO_CONTENT.secondaryCTA.label}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
-            </motion.div>
+            </div>
 
             {/* Trust Highlights */}
-            <motion.div
-              variants={itemVariants}
+            <div
               className="pt-4 border-t border-[rgba(213,255,64,0.12)] flex flex-wrap items-center gap-4 text-xs font-mono text-[#B0B0B0]"
             >
               <div className="flex items-center gap-2">
@@ -206,8 +176,8 @@ export function HeroSection() {
                   {hl}
                 </span>
               ))}
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right Column: Connected Digital Growth Ecosystem Visualization */}
           <motion.div
@@ -262,7 +232,7 @@ export function HeroSection() {
                         <div className="flex items-center justify-between mb-1.5">
                           <span
                             className={`font-mono text-[9px] font-bold ${
-                              isSelected ? "text-[#D5FF40]" : "text-[#707070]"
+                              isSelected ? "text-[#D5FF40]" : "text-[#9A9A9A]"
                             }`}
                           >
                             {stg.step}
@@ -306,9 +276,9 @@ export function HeroSection() {
                     <span className="font-mono text-xs text-[#D5FF40] bg-[#D5FF40]/10 px-2 py-0.5 rounded-[2px] border border-[#D5FF40]/20 font-bold">
                       STAGE {activeStage.step}
                     </span>
-                    <h3 className="font-display text-sm sm:text-base font-bold uppercase text-white">
+                    <p className="font-display text-sm sm:text-base font-bold uppercase text-white">
                       {activeStage.title}
-                    </h3>
+                    </p>
                   </div>
                   <span className="font-mono text-[10px] text-[#A1A1AA] uppercase px-2 py-0.5 rounded-[2px] bg-white/5 border border-white/10">
                     {activeStage.metric}

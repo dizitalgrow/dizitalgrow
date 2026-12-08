@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, PhoneCall, ShieldCheck } from "lucide-react";
-import { VERIFIED_WHATSAPP_PHONE } from "@/constants/navigation";
+import { PRIMARY_CTA_LABEL, VERIFIED_WHATSAPP_PHONE } from "@/constants/navigation";
 import { formatWhatsAppUrl } from "@/lib/utils";
 import { Reveal } from "@/components/ui/motion";
 
@@ -35,7 +35,7 @@ export function FinalCTASection() {
                   href="/contact"
                   className="inline-flex items-center gap-2 bg-[#D5FF40] text-[#050505] px-6 py-3.5 text-xs font-display font-extrabold uppercase tracking-wider rounded-[2px] transition-colors duration-150 hover:bg-[#c2ea36] active:translate-y-[1px] focus-cyber"
                 >
-                  <span>Let&apos;s Talk About Your Goals</span>
+                  <span>{PRIMARY_CTA_LABEL}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
 
@@ -49,7 +49,7 @@ export function FinalCTASection() {
                   className="inline-flex items-center gap-2 border border-[rgba(213,255,64,0.25)] bg-[#101010] text-white px-5 py-3.5 text-xs font-display font-bold uppercase tracking-wider rounded-[2px] transition-colors duration-150 hover:border-[#D5FF40] hover:text-[#D5FF40] active:translate-y-[1px] focus-cyber"
                 >
                   <PhoneCall className="h-3.5 w-3.5 text-[#D5FF40]" />
-                  <span>WhatsApp Chat</span>
+                  <span>WhatsApp</span>
                 </a>
               </div>
 

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { PROJECT_SHOWCASE } from "@/constants/site-data";
+import { PRIMARY_CTA_LABEL } from "@/constants/navigation";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/motion";
 
 export function WorkShowcaseSection() {
@@ -35,7 +36,7 @@ export function WorkShowcaseSection() {
               href="/contact"
               className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#D5FF40] hover:underline shrink-0"
             >
-              <span>Discuss Your Use Case</span>
+              <span>{PRIMARY_CTA_LABEL}</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </Reveal>
@@ -102,10 +103,10 @@ export function WorkShowcaseSection() {
 
               <div className="mt-6 pt-4 border-t border-[rgba(213,255,64,0.1)] flex items-center justify-between">
                 <Link
-                  href={project.liveHref || "/contact"}
+                  href={project.liveHref || "/work"}
                   className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#D5FF40] hover:underline"
                 >
-                  <span>{project.linkText || "Learn More"}</span>
+                  <span>{project.linkText || "View Concept"}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D5FF40] opacity-50 group-hover:opacity-100 transition-opacity" />

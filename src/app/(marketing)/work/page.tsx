@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -12,19 +13,20 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { HOMEPAGE_SELECTED_WORK } from "@/constants/site-data";
 
 export const metadata: Metadata = {
-  title: "Case Studies & Architectural Proofs | DizitalGrow",
+  title: "Concept Projects: How We Build | DizitalGrow",
   description:
-    "Explore how DizitalGrow engineers high-performing websites, web applications, and telemetry systems. Real architectural breakdowns and concept demonstrations.",
+    "Concept demonstrations of how DizitalGrow plans websites, web apps and conversion tracking. Example builds to show our approach, not client case studies.",
   alternates: {
     canonical: "https://dizitalgrow.in/work",
   },
   openGraph: {
-    title: "Case Studies & Architectural Proofs | DizitalGrow",
+    images: DEFAULT_OG_IMAGES,
+    title: "Concept Projects: How We Build | DizitalGrow",
     description:
-      "Explore how DizitalGrow engineers high-performing websites, web applications, and telemetry systems.",
+      "Concept demonstrations of how DizitalGrow plans websites, web apps and conversion tracking.",
     url: "https://dizitalgrow.in/work",
     siteName: "DizitalGrow",
-    locale: "en_IE",
+    locale: "en_IN",
     type: "website",
   },
 };
@@ -41,11 +43,7 @@ export default function WorkPage() {
         "@type": "CreativeWork",
         name: item.title,
         description: item.overview,
-        creator: {
-          "@type": "Organization",
-          name: "DizitalGrow",
-          url: "https://dizitalgrow.in",
-        },
+        creator: { "@id": "https://dizitalgrow.in/#organization" },
       },
     })),
   };

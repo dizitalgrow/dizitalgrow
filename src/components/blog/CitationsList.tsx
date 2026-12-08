@@ -60,7 +60,7 @@ export function CitationsList({
               </a>
             )}
             {ref.accessDate && (
-              <span className="text-[#666666] text-[10px] ml-2 block sm:inline">
+              <span className="text-[#9A9A9A] text-[10px] ml-2 block sm:inline">
                 Accessed: {ref.accessDate}
               </span>
             )}
