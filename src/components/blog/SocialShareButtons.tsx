@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 interface SocialShareProps {
   url: string;
   title: string;
-  /** "row" shows labelled pill buttons; "icons" shows a column of round logo buttons. */
-  variant?: "row" | "icons";
+  /** "row" lays the labelled buttons out in a wrapping row; "column" stacks them full width. */
+  variant?: "row" | "column";
 }
 
 const LOGOS = {
@@ -78,35 +78,31 @@ export function SocialShareButtons({ url, title, variant = "row" }: SocialShareP
     }
   };
 
-  const isIcons = variant === "icons";
   const copyLabel = isCopied ? "Link copied" : "Copy link";
 
   return (
-    <div className={`share${isIcons ? " col" : ""}`}>
+    <div className={`share${variant === "column" ? " col" : ""}`}>
       {links.map((link) => (
         <a
           key={link.key}
-          className={`sbtn${isIcons ? " ic" : ""}`}
+          className="sbtn"
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Share on ${link.label}`}
-          title={isIcons ? `Share on ${link.label}` : undefined}
         >
           {LOGOS[link.key]}
-          {!isIcons && link.label}
+          <span>{link.label}</span>
         </a>
       ))}
       <button
         type="button"
-        className={`sbtn${isIcons ? " ic" : ""}`}
+        className="sbtn"
         onClick={copy}
         data-copied={isCopied}
-        aria-label={isIcons ? copyLabel : undefined}
-        title={isIcons ? copyLabel : undefined}
       >
         {LOGOS.link}
-        {!isIcons && <span aria-live="polite">{copyLabel}</span>}
+        <span aria-live="polite">{copyLabel}</span>
       </button>
     </div>
   );

@@ -643,10 +643,14 @@ a.card:hover::before { transform: scaleX(1); }
 .video { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid #E4E4E7; background: #0A0A0A; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .share { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.share.col { flex-direction: column; align-items: flex-start; }
+.share.col { flex-direction: column; align-items: stretch; }
+.share.col .sbtn { justify-content: flex-start; }
 .sbtn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #E4E4E7; border-radius: 999px; background: #FFFFFF; color: #0A0A0A; font: 600 14px var(--font-body), sans-serif; text-decoration: none; white-space: nowrap; transition: border-color 0.2s, background-color 0.2s; }
 .sbtn:hover { border-color: #0A0A0A; }
-.sbtn.ic { width: 44px; padding: 0; }
+.dg .sbtn,
+.dg .ink .sbtn,
+.dg .sbtn:hover { color: #0A0A0A; text-decoration: none; }
+.sbtn span { color: inherit; }
 .sbtn[data-copied="true"] { background: #D5FF40; border-color: #D5FF40; }
 .sbtn svg { flex: none; }
 .pref { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 20px 24px; border: 1px solid #E4E4E7; border-radius: 14px; background: #FFFFFF; }

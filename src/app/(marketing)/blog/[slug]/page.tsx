@@ -309,7 +309,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <TableOfContents items={tocItems} />
             <div className="stack g2">
               <p className="mono">Share</p>
-              <SocialShareButtons url={articleUrl} title={post.title} variant="icons" />
+              <SocialShareButtons url={articleUrl} title={post.title} variant="column" />
             </div>
           </aside>
 
@@ -340,7 +340,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <div className="side-box">
               <p className="mono">Share and follow</p>
               <p className="t">Share this guide</p>
-              <SocialShareButtons url={articleUrl} title={post.title} variant="icons" />
+              <SocialShareButtons url={articleUrl} title={post.title} variant="column" />
               <p className="t" style={{ borderTop: "1px solid #E4E4E7", paddingTop: 12 }}>
                 Google Search preference
               </p>
