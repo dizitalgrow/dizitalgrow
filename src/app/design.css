@@ -471,7 +471,7 @@ a.card:hover::before { transform: scaleX(1); }
   .nav .ncta { display: none; }
   .nav .burger { display: grid; }
   .nav .sheet {
-    display: block; position: absolute; left: 0; right: 0; top: 100%; z-index: 95; max-height: calc(100dvh - 72px); overflow: auto;
+    display: flex; flex-direction: column; position: fixed; left: 0; right: 0; top: 72px; bottom: 0; z-index: 95; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     background: #FFFFFF; border-bottom: 1px solid #E4E4E7; padding: 8px clamp(20px, 4vw, 48px) 0; opacity: 0; visibility: hidden;
     transform: translateY(-8px); transition: opacity 0.25s ease, transform 0.35s var(--ease), visibility 0s linear 0.35s;
   }
@@ -483,7 +483,7 @@ a.card:hover::before { transform: scaleX(1); }
   .nav .acc .ab { padding: 0 0 14px; animation: dgacc 0.35s var(--ease); }
   .nav .acc .all { display: inline-block; margin: 8px 12px 4px; font: 700 14px var(--font-body), sans-serif; color: #050505; text-decoration: underline; text-decoration-color: #5C7A00; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .nav .acc-l { display: block; padding: 17px 2px; border-bottom: 1px solid #E4E4E7; font: 700 18px var(--font-head), sans-serif; color: #050505; text-decoration: none; }
-  .nav .sheet-cta { position: sticky; bottom: 0; display: flex; gap: 10px; padding: 14px 0 18px; background: #FFFFFF; border-top: 1px solid #E4E4E7; margin-top: 12px; }
+  .nav .sheet-cta { position: sticky; bottom: 0; display: flex; gap: 10px; padding: 14px 0 18px; background: #FFFFFF; border-top: 1px solid #E4E4E7; margin-top: auto; }
   .nav .sheet-cta a { flex: 1; justify-content: center; text-align: center; }
   .nav .sheet-cta .nwa { border: 1.5px solid #E4E4E7; border-radius: 12px; }
 }

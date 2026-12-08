@@ -155,9 +155,14 @@ function isCurrent(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function Item({ item, pathname }: { item: MenuItem; pathname: string }) {
+function Item({ item, pathname, onNavigate }: { item: MenuItem; pathname: string; onNavigate: () => void }) {
   return (
-    <Link className="it" href={item.href} aria-current={pathname === item.href ? "page" : undefined}>
+    <Link
+      className="it"
+      href={item.href}
+      aria-current={pathname === item.href ? "page" : undefined}
+      onClick={onNavigate}
+    >
       <b>{item.title}</b>
       <small>{item.description}</small>
       <span className="go" aria-hidden="true">
@@ -175,6 +180,9 @@ export function Header() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<number | null>(null);
+  // When a panel was opened by hover or focus, the click that follows the
+  // same tap or press must not close it again.
+  const openedAt = useRef(0);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
@@ -193,11 +201,11 @@ export function Header() {
     }
   }, []);
 
-  const closeAll = useCallback(() => {
+  const closeAll = () => {
     cancelClose();
     setOpenMenu(null);
     setIsMobileOpen(false);
-  }, [cancelClose]);
+  };
 
   useEffect(() => cancelClose, [cancelClose]);
 
@@ -208,9 +216,20 @@ export function Header() {
     if (event.key === "Escape" && (openMenu !== null || isMobileOpen)) closeAll();
   });
 
-  const open = (id: string) => {
+  // `at` is the triggering event's timeStamp.
+  const open = (id: string, at: number) => {
     cancelClose();
+    if (openMenu !== id) openedAt.current = at;
     setOpenMenu(id);
+  };
+
+  const toggle = (id: string, at: number) => {
+    if (openMenu === id && at - openedAt.current > 400) {
+      cancelClose();
+      setOpenMenu(null);
+    } else {
+      open(id, at);
+    }
   };
 
   const scheduleClose = () => {
@@ -227,7 +246,7 @@ export function Header() {
   return (
     <header className={`nav${isMobileOpen ? " open" : ""}`} ref={headerRef}>
       <div className="in">
-        <Link className="logo" href="/" aria-label="DizitalGrow home">
+        <Link className="logo" href="/" aria-label="DizitalGrow home" onClick={closeAll}>
           Dizital<b>Grow</b>
         </Link>
 
@@ -238,9 +257,9 @@ export function Header() {
               <div
                 key={menu.id}
                 className={`mi${isOpen ? " on" : ""}`}
-                onMouseEnter={() => open(menu.id)}
+                onMouseEnter={(event) => open(menu.id, event.timeStamp)}
                 onMouseLeave={scheduleClose}
-                onFocus={() => open(menu.id)}
+                onFocus={(event) => open(menu.id, event.timeStamp)}
                 onBlur={handleBlur}
               >
                 <button
@@ -248,7 +267,7 @@ export function Header() {
                   className="mt"
                   aria-expanded={isOpen}
                   aria-controls={`mega-${menu.id}`}
-                  onClick={() => open(menu.id)}
+                  onClick={(event) => toggle(menu.id, event.timeStamp)}
                 >
                   {menu.label}
                   <span className="chev" aria-hidden="true" />
@@ -269,7 +288,7 @@ export function Header() {
                         <p className="mgl">{group.label}</p>
                         <div className="mlist">
                           {group.items.map((item) => (
-                            <Item key={item.href} item={item} pathname={pathname} />
+                            <Item key={item.href} item={item} pathname={pathname} onNavigate={closeAll} />
                           ))}
                         </div>
                       </div>
@@ -277,14 +296,16 @@ export function Header() {
                     <div className="feat">
                       <p className="fk">{menu.feature.title}</p>
                       <p className="fd">{menu.feature.text}</p>
-                      <Link className="fb" href={menu.feature.href}>
+                      <Link className="fb" href={menu.feature.href} onClick={closeAll}>
                         {menu.feature.cta}
                       </Link>
                     </div>
                   </div>
                   <div className="pfoot">
                     <span>{menu.footer.text}</span>
-                    <Link href={menu.footer.href}>{menu.footer.label}</Link>
+                    <Link href={menu.footer.href} onClick={closeAll}>
+                      {menu.footer.label}
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -296,6 +317,7 @@ export function Header() {
               className="mt"
               href={link.href}
               aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+              onClick={closeAll}
             >
               {link.label}
             </Link>
@@ -332,16 +354,16 @@ export function Header() {
             </summary>
             <div className="ab">
               {menu.groups.flatMap((group) => group.items).map((item) => (
-                <Item key={item.href} item={item} pathname={pathname} />
+                <Item key={item.href} item={item} pathname={pathname} onNavigate={closeAll} />
               ))}
-              <Link className="all" href={menu.footer.href}>
+              <Link className="all" href={menu.footer.href} onClick={closeAll}>
                 {menu.footer.label}
               </Link>
             </div>
           </details>
         ))}
         {LINKS.map((link) => (
-          <Link key={link.href} className="acc-l" href={link.href}>
+          <Link key={link.href} className="acc-l" href={link.href} onClick={closeAll}>
             {link.label}
           </Link>
         ))}
@@ -349,7 +371,7 @@ export function Header() {
           <a className="nwa" href={whatsapp} target="_blank" rel="noopener noreferrer">
             WhatsApp us
           </a>
-          <Link className="ndemo" href="/contact">
+          <Link className="ndemo" href="/contact" onClick={closeAll}>
             Discuss your project →
           </Link>
         </div>
