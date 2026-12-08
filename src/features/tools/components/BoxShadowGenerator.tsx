@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Copy, Check } from "lucide-react";
 
 export function BoxShadowGenerator() {
   const [offsetX, setOffsetX] = useState(0);
@@ -43,8 +42,8 @@ export function BoxShadowGenerator() {
         <div className="space-y-3">
           <div>
             <div className="flex justify-between text-xs font-mono mb-1">
-              <span className="text-white font-bold">X OFFSET</span>
-              <span className="text-[#D5FF40]">{offsetX}px</span>
+              <span className="text-[#0A0A0A] font-bold">X OFFSET</span>
+              <span className="text-[#5C7A00]">{offsetX}px</span>
             </div>
             <input
               type="range"
@@ -52,14 +51,14 @@ export function BoxShadowGenerator() {
               max={50}
               value={offsetX}
               onChange={(e) => setOffsetX(Number(e.target.value))}
-              className="w-full accent-[#D5FF40]"
+              className="w-full accent-[#5C7A00]"
             />
           </div>
 
           <div>
             <div className="flex justify-between text-xs font-mono mb-1">
-              <span className="text-white font-bold">Y OFFSET</span>
-              <span className="text-[#D5FF40]">{offsetY}px</span>
+              <span className="text-[#0A0A0A] font-bold">Y OFFSET</span>
+              <span className="text-[#5C7A00]">{offsetY}px</span>
             </div>
             <input
               type="range"
@@ -67,14 +66,14 @@ export function BoxShadowGenerator() {
               max={50}
               value={offsetY}
               onChange={(e) => setOffsetY(Number(e.target.value))}
-              className="w-full accent-[#D5FF40]"
+              className="w-full accent-[#5C7A00]"
             />
           </div>
 
           <div>
             <div className="flex justify-between text-xs font-mono mb-1">
-              <span className="text-white font-bold">BLUR RADIUS</span>
-              <span className="text-[#D5FF40]">{blurRadius}px</span>
+              <span className="text-[#0A0A0A] font-bold">BLUR RADIUS</span>
+              <span className="text-[#5C7A00]">{blurRadius}px</span>
             </div>
             <input
               type="range"
@@ -82,14 +81,14 @@ export function BoxShadowGenerator() {
               max={100}
               value={blurRadius}
               onChange={(e) => setBlurRadius(Number(e.target.value))}
-              className="w-full accent-[#D5FF40]"
+              className="w-full accent-[#5C7A00]"
             />
           </div>
 
           <div>
             <div className="flex justify-between text-xs font-mono mb-1">
-              <span className="text-white font-bold">SPREAD RADIUS</span>
-              <span className="text-[#D5FF40]">{spreadRadius}px</span>
+              <span className="text-[#0A0A0A] font-bold">SPREAD RADIUS</span>
+              <span className="text-[#5C7A00]">{spreadRadius}px</span>
             </div>
             <input
               type="range"
@@ -97,14 +96,14 @@ export function BoxShadowGenerator() {
               max={50}
               value={spreadRadius}
               onChange={(e) => setSpreadRadius(Number(e.target.value))}
-              className="w-full accent-[#D5FF40]"
+              className="w-full accent-[#5C7A00]"
             />
           </div>
 
           <div>
             <div className="flex justify-between text-xs font-mono mb-1">
-              <span className="text-white font-bold">OPACITY</span>
-              <span className="text-[#D5FF40]">{opacity}%</span>
+              <span className="text-[#0A0A0A] font-bold">OPACITY</span>
+              <span className="text-[#5C7A00]">{opacity}%</span>
             </div>
             <input
               type="range"
@@ -112,27 +111,27 @@ export function BoxShadowGenerator() {
               max={100}
               value={opacity}
               onChange={(e) => setOpacity(Number(e.target.value))}
-              className="w-full accent-[#D5FF40]"
+              className="w-full accent-[#5C7A00]"
             />
           </div>
 
-          <div className="flex items-center justify-between pt-2 border-t border-[rgba(213,255,64,0.12)]">
+          <div className="flex items-center justify-between pt-2 border-t border-[#E4E4E7]">
             <div className="flex items-center gap-2">
               <input
                 type="color"
                 value={shadowColor}
                 onChange={(e) => setShadowColor(e.target.value)}
-                className="h-7 w-9 rounded-[2px] bg-transparent cursor-pointer border border-[rgba(213,255,64,0.2)]"
+                className="h-7 w-9 rounded-[2px] bg-transparent cursor-pointer border border-[#E4E4E7]"
               />
-              <span className="text-xs font-mono text-[#D5FF40]">{shadowColor}</span>
+              <span className="text-xs font-mono text-[#5C7A00]">{shadowColor}</span>
             </div>
 
-            <label className="text-xs font-mono text-[#B0B0B0] flex items-center gap-2 cursor-pointer">
+            <label className="text-xs font-mono text-[#52525B] flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={isInset}
                 onChange={(e) => setIsInset(e.target.checked)}
-                className="accent-[#D5FF40]"
+                className="accent-[#5C7A00]"
               />
               <span>Inset Shadow</span>
             </label>
@@ -141,7 +140,7 @@ export function BoxShadowGenerator() {
 
         {/* Visual Preview */}
         <div className="space-y-3">
-          <span className="text-xs font-mono uppercase tracking-wider text-white font-bold block">
+          <span className="text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold block">
             LIVE SHADOW PREVIEW
           </span>
           <div className="h-56 bg-[#FAFAFA] rounded-[2px] border border-gray-300 flex items-center justify-center p-6">
@@ -156,9 +155,9 @@ export function BoxShadowGenerator() {
       </div>
 
       {/* Copy CSS Code */}
-      <div className="pt-4 border-t border-[rgba(213,255,64,0.12)] space-y-3">
+      <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#D5FF40] font-bold">
+          <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
             CSS OUTPUT CODE
           </span>
           <button
@@ -166,13 +165,12 @@ export function BoxShadowGenerator() {
             onClick={handleCopy}
             className="inline-flex items-center gap-1.5 text-xs font-mono bg-[#D5FF40] text-[#050505] px-3.5 py-1.5 rounded-[2px] font-bold hover:bg-[#c2ea36] transition-colors cursor-pointer"
           >
-            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             <span>{copied ? "Copied CSS" : "Copy CSS"}</span>
           </button>
         </div>
 
-        <div className="p-4 bg-[#0A0A0A] border border-[rgba(213,255,64,0.2)] rounded-[2px]">
-          <code className="text-xs font-mono text-[#D5FF40] select-all">
+        <div className="p-4 bg-white border border-[#E4E4E7] rounded-[2px]">
+          <code className="text-xs font-mono text-[#5C7A00] select-all">
             {cssRule}
           </code>
         </div>

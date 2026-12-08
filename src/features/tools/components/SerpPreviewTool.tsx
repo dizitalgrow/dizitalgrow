@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Monitor, Smartphone } from "lucide-react";
 
 export function SerpPreviewTool() {
   const [title, setTitle] = useState("Website Development Services | DizitalGrow");
@@ -20,12 +19,12 @@ export function SerpPreviewTool() {
       <div className="space-y-4">
         <div>
           <div className="flex justify-between items-center mb-1">
-            <label className="text-xs font-mono uppercase tracking-wider text-white font-bold">
+            <label className="text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold">
               SEO Title (50-60 characters recommended)
             </label>
             <span
               className={`text-[11px] font-mono ${
-                titleChars > 60 ? "text-amber-400" : "text-[#D5FF40]"
+                titleChars > 60 ? "text-amber-700" : "text-[#5C7A00]"
               }`}
             >
               {titleChars} / 60 chars
@@ -35,30 +34,30 @@ export function SerpPreviewTool() {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Target Page URL
           </label>
           <input
             type="url"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2.5 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
           />
         </div>
 
         <div>
           <div className="flex justify-between items-center mb-1">
-            <label className="text-xs font-mono uppercase tracking-wider text-white font-bold">
+            <label className="text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold">
               Meta Description (120-155 characters recommended)
             </label>
             <span
               className={`text-[11px] font-mono ${
-                descChars > 160 ? "text-amber-400" : "text-[#D5FF40]"
+                descChars > 160 ? "text-amber-700" : "text-[#5C7A00]"
               }`}
             >
               {descChars} / 160 chars
@@ -68,28 +67,27 @@ export function SerpPreviewTool() {
             rows={3}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] p-3 text-xs text-white focus:border-[#D5FF40] outline-none leading-relaxed"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] p-3 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none leading-relaxed"
           />
         </div>
       </div>
 
       {/* Simulator View Controls */}
-      <div className="pt-4 border-t border-[rgba(213,255,64,0.12)] space-y-3">
+      <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#D5FF40] font-bold">
+          <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
             LIVE GOOGLE SERP SIMULATION
           </span>
-          <div className="flex items-center gap-1 bg-[#101010] p-1 rounded-[2px] border border-[rgba(213,255,64,0.15)]">
+          <div className="flex items-center gap-1 bg-white p-1 rounded-[2px] border border-[#E4E4E7]">
             <button
               type="button"
               onClick={() => setDevice("desktop")}
               className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-mono rounded-[2px] transition-colors cursor-pointer ${
                 device === "desktop"
                   ? "bg-[#D5FF40] text-[#050505] font-bold"
-                  : "text-[#B0B0B0] hover:text-white"
+                  : "text-[#52525B] hover:text-[#0A0A0A]"
               }`}
             >
-              <Monitor className="h-3 w-3" />
               <span>Desktop</span>
             </button>
             <button
@@ -98,10 +96,9 @@ export function SerpPreviewTool() {
               className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-mono rounded-[2px] transition-colors cursor-pointer ${
                 device === "mobile"
                   ? "bg-[#D5FF40] text-[#050505] font-bold"
-                  : "text-[#B0B0B0] hover:text-white"
+                  : "text-[#52525B] hover:text-[#0A0A0A]"
               }`}
             >
-              <Smartphone className="h-3 w-3" />
               <span>Mobile</span>
             </button>
           </div>

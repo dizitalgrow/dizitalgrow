@@ -41,7 +41,7 @@ export function PercentageCalculatorTool() {
     <div className="space-y-6">
       {/* Mode Tabs */}
       <div>
-        <label className="block text-xs font-mono uppercase tracking-wider text-[#B0B0B0] font-bold mb-2">
+        <label className="block text-xs font-mono uppercase tracking-wider text-[#52525B] font-bold mb-2">
           SELECT CALCULATION MODE
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -50,8 +50,8 @@ export function PercentageCalculatorTool() {
             onClick={() => setMode("percentOf")}
             className={`px-3 py-2 text-xs font-mono rounded-[2px] border text-center transition-colors cursor-pointer ${
               mode === "percentOf"
-                ? "bg-[#D5FF40] text-[#050505] font-bold border-[#D5FF40]"
-                : "bg-[#101010] text-[#B0B0B0] border-[rgba(213,255,64,0.15)] hover:text-white"
+                ? "bg-[#D5FF40] text-[#050505] font-bold border-[#5C7A00]"
+                : "bg-white text-[#52525B] border-[#E4E4E7] hover:text-[#0A0A0A]"
             }`}
           >
             What is X% of Y?
@@ -61,8 +61,8 @@ export function PercentageCalculatorTool() {
             onClick={() => setMode("isWhatPercent")}
             className={`px-3 py-2 text-xs font-mono rounded-[2px] border text-center transition-colors cursor-pointer ${
               mode === "isWhatPercent"
-                ? "bg-[#D5FF40] text-[#050505] font-bold border-[#D5FF40]"
-                : "bg-[#101010] text-[#B0B0B0] border-[rgba(213,255,64,0.15)] hover:text-white"
+                ? "bg-[#D5FF40] text-[#050505] font-bold border-[#5C7A00]"
+                : "bg-white text-[#52525B] border-[#E4E4E7] hover:text-[#0A0A0A]"
             }`}
           >
             X is what % of Y?
@@ -72,8 +72,8 @@ export function PercentageCalculatorTool() {
             onClick={() => setMode("increaseDecrease")}
             className={`px-3 py-2 text-xs font-mono rounded-[2px] border text-center transition-colors cursor-pointer ${
               mode === "increaseDecrease"
-                ? "bg-[#D5FF40] text-[#050505] font-bold border-[#D5FF40]"
-                : "bg-[#101010] text-[#B0B0B0] border-[rgba(213,255,64,0.15)] hover:text-white"
+                ? "bg-[#D5FF40] text-[#050505] font-bold border-[#5C7A00]"
+                : "bg-white text-[#52525B] border-[#E4E4E7] hover:text-[#0A0A0A]"
             }`}
           >
             % Increase or Decrease
@@ -82,29 +82,29 @@ export function PercentageCalculatorTool() {
       </div>
 
       {/* Inputs according to mode */}
-      <div className="border border-[rgba(213,255,64,0.18)] bg-[#0A0A0A] p-6 rounded-[2px] space-y-4">
+      <div className="border border-[#E4E4E7] bg-white p-6 rounded-[2px] space-y-4">
         {mode === "percentOf" && (
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
                 What is (Percentage %):
               </label>
               <input
                 type="number"
                 value={p1}
                 onChange={(e) => setP1(Number(e.target.value))}
-                className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+                className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
                 Of Total (Number):
               </label>
               <input
                 type="number"
                 value={y1}
                 onChange={(e) => setY1(Number(e.target.value))}
-                className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+                className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
               />
             </div>
           </div>
@@ -113,25 +113,25 @@ export function PercentageCalculatorTool() {
         {mode === "isWhatPercent" && (
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
                 Part (Number X):
               </label>
               <input
                 type="number"
                 value={x2}
                 onChange={(e) => setX2(Number(e.target.value))}
-                className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+                className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
                 Total (Number Y):
               </label>
               <input
                 type="number"
                 value={y2}
                 onChange={(e) => setY2(Number(e.target.value))}
-                className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+                className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
               />
             </div>
           </div>
@@ -140,25 +140,25 @@ export function PercentageCalculatorTool() {
         {mode === "increaseDecrease" && (
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
                 Initial Value (From):
               </label>
               <input
                 type="number"
                 value={fromX}
                 onChange={(e) => setFromX(Number(e.target.value))}
-                className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+                className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
               />
             </div>
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
                 Final Value (To):
               </label>
               <input
                 type="number"
                 value={toY}
                 onChange={(e) => setToY(Number(e.target.value))}
-                className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+                className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
               />
             </div>
           </div>
@@ -166,19 +166,19 @@ export function PercentageCalculatorTool() {
       </div>
 
       {/* Result Display with Formula Breakdown */}
-      <div className="border border-[rgba(213,255,64,0.25)] bg-[#0A0A0A] p-6 rounded-[2px] text-center space-y-3">
-        <span className="font-mono text-xs uppercase tracking-wider text-[#B0B0B0]">
+      <div className="border border-[#E4E4E7] bg-white p-6 rounded-[2px] text-center space-y-3">
+        <span className="font-mono text-xs uppercase tracking-wider text-[#52525B]">
           CALCULATED RESULT
         </span>
-        <p className="font-display text-4xl sm:text-5xl font-black text-[#D5FF40]">
+        <p className="font-display text-4xl sm:text-5xl font-black text-[#5C7A00]">
           {res.answer}
         </p>
-        <p className="text-xs text-white font-mono">{res.summary}</p>
-        <div className="pt-2 border-t border-[rgba(213,255,64,0.12)] max-w-md mx-auto">
-          <span className="text-[10px] uppercase font-mono text-[#A1A1AA] block mb-0.5">
+        <p className="text-xs text-[#0A0A0A] font-mono">{res.summary}</p>
+        <div className="pt-2 border-t border-[#E4E4E7] max-w-md mx-auto">
+          <span className="text-[10px] uppercase font-mono text-[#71717A] block mb-0.5">
             MATHEMATICAL FORMULA BREAKDOWN:
           </span>
-          <code className="text-xs text-[#D5FF40] font-mono">{res.explanation}</code>
+          <code className="text-xs text-[#5C7A00] font-mono">{res.explanation}</code>
         </div>
       </div>
     </div>

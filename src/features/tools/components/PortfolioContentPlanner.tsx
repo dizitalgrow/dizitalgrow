@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Copy, Check } from "lucide-react";
 
 export function PortfolioContentPlanner() {
   const [projectName, setProjectName] = useState("Diagnostic Center Patient Portal");
@@ -55,105 +54,105 @@ ${results}
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Project Name
           </label>
           <input
             type="text"
             value={projectName}
             onChange={(e) => setProjectName(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Client / Industry
           </label>
           <input
             type="text"
             value={clientType}
             onChange={(e) => setClientType(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Timeline / Duration
           </label>
           <input
             type="text"
             value={timeline}
             onChange={(e) => setTimeline(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Your Role / Contributions
           </label>
           <input
             type="text"
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Tech Stack
           </label>
           <input
             type="text"
             value={techStack}
             onChange={(e) => setTechStack(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             The Challenge & Problem Solved
           </label>
           <textarea
             rows={2}
             value={challenge}
             onChange={(e) => setChallenge(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] p-3 text-xs text-white focus:border-[#D5FF40] outline-none"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] p-3 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Your Solution & Technical Approach
           </label>
           <textarea
             rows={2}
             value={solution}
             onChange={(e) => setSolution(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] p-3 text-xs text-white focus:border-[#D5FF40] outline-none"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] p-3 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Verified Outcomes & Metrics (Bullets)
           </label>
           <textarea
             rows={3}
             value={results}
             onChange={(e) => setResults(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] p-3 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] p-3 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
           />
         </div>
       </div>
 
-      <div className="pt-4 border-t border-[rgba(213,255,64,0.12)] space-y-3">
+      <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#D5FF40] font-bold">
+          <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
             STRUCTURED MARKDOWN CASE STUDY
           </span>
           <button
@@ -161,12 +160,11 @@ ${results}
             onClick={handleCopy}
             className="inline-flex items-center gap-1.5 text-xs font-mono bg-[#D5FF40] text-[#050505] px-3.5 py-1.5 rounded-[2px] font-bold hover:bg-[#c2ea36] transition-colors cursor-pointer"
           >
-            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             <span>{copied ? "Copied Markdown" : "Copy Markdown"}</span>
           </button>
         </div>
 
-        <pre className="border border-[rgba(213,255,64,0.2)] bg-[#0A0A0A] p-4 rounded-[2px] text-xs font-mono text-[#B0B0B0] whitespace-pre-wrap overflow-x-auto leading-relaxed">
+        <pre className="border border-[#E4E4E7] bg-white p-4 rounded-[2px] text-xs font-mono text-[#52525B] whitespace-pre-wrap overflow-x-auto leading-relaxed">
           {markdownOutput}
         </pre>
       </div>

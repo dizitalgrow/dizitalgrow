@@ -4,7 +4,7 @@ import React from "react";
 import dynamic from "next/dynamic";
 
 const ToolSkeleton = () => (
-  <div className="p-8 text-center text-xs font-mono text-[#B0B0B0] border border-white/10 rounded-[2px] bg-[#101010]">
+  <div className="p-8 text-center text-xs font-mono text-[#52525B] border border-[#E4E4E7] rounded-[2px] bg-white">
     Loading interactive tool...
   </div>
 );
@@ -163,7 +163,7 @@ export function ToolRenderer({ slug }: ToolRendererProps) {
       return <DiscountCalculatorTool />;
     default:
       return (
-        <div className="p-8 text-center text-xs font-mono text-[#B0B0B0]">
+        <div className="p-8 text-center text-xs font-mono text-[#52525B]">
           Tool component loading...
         </div>
       );

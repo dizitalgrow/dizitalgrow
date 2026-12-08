@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Printer, Plus, Trash2 } from "lucide-react";
 
 interface QuoteItem {
   id: string;
@@ -83,9 +82,9 @@ export function QuotationGenerator() {
   return (
     <div className="space-y-8">
       {/* Configuration Controls */}
-      <div className="border border-[rgba(213,255,64,0.18)] bg-[#0A0A0A] p-6 rounded-[2px] space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(213,255,64,0.12)] pb-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#D5FF40] font-bold">
+      <div className="border border-[#E4E4E7] bg-white p-6 rounded-[2px] space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E4E7] pb-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
             QUOTATION CONFIGURATION
           </span>
           <button
@@ -93,104 +92,103 @@ export function QuotationGenerator() {
             onClick={handlePrint}
             className="inline-flex items-center gap-2 bg-[#D5FF40] text-[#050505] px-4 py-2 text-xs font-display font-extrabold uppercase tracking-wider rounded-[2px] hover:bg-[#c2ea36] transition-colors cursor-pointer"
           >
-            <Printer className="h-4 w-4" />
             <span>Print / Save as PDF</span>
           </button>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
               Quote Number
             </label>
             <input
               type="text"
               value={quoteNumber}
               onChange={(e) => setQuoteNumber(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
               Issue Date
             </label>
             <input
               type="date"
               value={quoteDate}
               onChange={(e) => setQuoteDate(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
               Valid Until
             </label>
             <input
               type="date"
               value={validUntil}
               onChange={(e) => setValidUntil(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
             />
           </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
               Your Business Name
             </label>
             <input
               type="text"
               value={providerName}
               onChange={(e) => setProviderName(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
               Your Contact Details
             </label>
             <input
               type="text"
               value={providerContact}
               onChange={(e) => setProviderContact(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             />
           </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
               Prepared For (Client Name / Org)
             </label>
             <input
               type="text"
               value={clientCompany}
               onChange={(e) => setClientCompany(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
               Client Contact / Location
             </label>
             <input
               type="text"
               value={clientContact}
               onChange={(e) => setClientContact(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
               Project Title
             </label>
             <input
               type="text"
               value={projectTitle}
               onChange={(e) => setProjectTitle(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             />
           </div>
         </div>
@@ -198,15 +196,14 @@ export function QuotationGenerator() {
         {/* Scope Items */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-wider text-white font-bold">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold">
               PROPOSED DELIVERABLES &amp; ESTIMATES
             </span>
             <button
               type="button"
               onClick={addItem}
-              className="inline-flex items-center gap-1 text-xs font-mono text-[#D5FF40] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-mono text-[#5C7A00] hover:underline"
             >
-              <Plus className="h-3.5 w-3.5" />
               <span>Add Phase / Deliverable</span>
             </button>
           </div>
@@ -215,7 +212,7 @@ export function QuotationGenerator() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="grid grid-cols-12 gap-2 items-center bg-[#101010] p-2 rounded-[2px] border border-[rgba(213,255,64,0.1)]"
+                className="grid grid-cols-12 gap-2 items-center bg-white p-2 rounded-[2px] border border-[#E4E4E7]"
               >
                 <div className="col-span-7">
                   <input
@@ -224,7 +221,7 @@ export function QuotationGenerator() {
                     onChange={(e) =>
                       updateItem(item.id, "scopeItem", e.target.value)
                     }
-                    className="w-full bg-transparent text-xs text-white outline-none px-2 py-1"
+                    className="w-full bg-transparent text-xs text-[#0A0A0A] outline-none px-2 py-1"
                     placeholder="Deliverable Description"
                   />
                 </div>
@@ -235,7 +232,7 @@ export function QuotationGenerator() {
                     onChange={(e) =>
                       updateItem(item.id, "timeline", e.target.value)
                     }
-                    className="w-full bg-transparent text-xs text-white outline-none px-2 py-1 text-center font-mono"
+                    className="w-full bg-transparent text-xs text-[#0A0A0A] outline-none px-2 py-1 text-center font-mono"
                     placeholder="Timeline"
                   />
                 </div>
@@ -246,7 +243,7 @@ export function QuotationGenerator() {
                     onChange={(e) =>
                       updateItem(item.id, "cost", Number(e.target.value))
                     }
-                    className="w-full bg-transparent text-xs text-white outline-none px-2 py-1 text-right font-mono"
+                    className="w-full bg-transparent text-xs text-[#0A0A0A] outline-none px-2 py-1 text-right font-mono"
                     placeholder="Cost"
                   />
                 </div>
@@ -254,10 +251,10 @@ export function QuotationGenerator() {
                   <button
                     type="button"
                     onClick={() => removeItem(item.id)}
-                    className="text-red-400 hover:text-red-300 p-1"
+                    className="text-red-600 hover:text-red-700 p-1"
                     aria-label="Remove item"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    Remove
                   </button>
                 </div>
               </div>
@@ -266,21 +263,21 @@ export function QuotationGenerator() {
         </div>
 
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Engagement Terms & Conditions
           </label>
           <textarea
             rows={3}
             value={terms}
             onChange={(e) => setTerms(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] p-2.5 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] p-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
           />
         </div>
       </div>
 
       {/* Printable Quotation Document */}
       <div className="space-y-3">
-        <span className="font-mono text-xs uppercase tracking-wider text-[#D5FF40] font-bold block">
+        <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold block">
           PRINTABLE QUOTE DOCUMENT
         </span>
 

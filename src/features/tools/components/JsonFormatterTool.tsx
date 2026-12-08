@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Copy, Check, AlertCircle, RotateCcw } from "lucide-react";
 
 export function JsonFormatterTool() {
   const [inputJson, setInputJson] = useState(`{
@@ -75,7 +74,7 @@ export function JsonFormatterTool() {
           <button
             type="button"
             onClick={formatMinify}
-            className="px-4 py-2 bg-[#141414] text-white border border-[rgba(213,255,64,0.2)] text-xs font-mono uppercase rounded-[2px] hover:border-[#D5FF40] hover:text-[#D5FF40] transition-colors cursor-pointer"
+            className="px-4 py-2 bg-[#F4F4F5] text-[#0A0A0A] border border-[#E4E4E7] text-xs font-mono uppercase rounded-[2px] hover:border-[#0A0A0A] hover:text-[#5C7A00] transition-colors cursor-pointer"
           >
             Minify (Single Line)
           </button>
@@ -85,25 +84,22 @@ export function JsonFormatterTool() {
           <button
             type="button"
             onClick={handleClear}
-            className="inline-flex items-center gap-1 text-xs font-mono text-[#B0B0B0] hover:text-white px-2.5 py-1.5 rounded-[2px] border border-[rgba(213,255,64,0.15)]"
+            className="inline-flex items-center gap-1 text-xs font-mono text-[#52525B] hover:text-[#0A0A0A] px-2.5 py-1.5 rounded-[2px] border border-[#E4E4E7]"
           >
-            <RotateCcw className="h-3 w-3" />
             <span>Clear</span>
           </button>
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 text-xs font-mono border border-[rgba(213,255,64,0.25)] text-[#D5FF40] px-3.5 py-1.5 rounded-[2px] hover:bg-[#D5FF40] hover:text-[#050505] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-mono border border-[#E4E4E7] text-[#5C7A00] px-3.5 py-1.5 rounded-[2px] hover:bg-[#D5FF40] hover:text-[#050505] transition-colors cursor-pointer"
           >
-            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             <span>{copied ? "Copied" : "Copy JSON"}</span>
           </button>
         </div>
       </div>
 
       {errorMsg && (
-        <div className="p-3 bg-red-950/30 border border-red-500/40 rounded-[2px] text-xs text-red-300 font-mono flex items-start gap-2">
-          <AlertCircle className="h-4 w-4 text-red-400 shrink-0 mt-0.5" />
+        <div className="p-3 bg-red-50 border border-red-500/40 rounded-[2px] text-xs text-red-700 font-mono flex items-start gap-2">
           <span>{errorMsg}</span>
         </div>
       )}
@@ -111,27 +107,27 @@ export function JsonFormatterTool() {
       {/* Editor Grid */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <span className="text-xs font-mono uppercase tracking-wider text-white font-bold block mb-1">
+          <span className="text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold block mb-1">
             INPUT JSON
           </span>
           <textarea
             rows={14}
             value={inputJson}
             onChange={(e) => setInputJson(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] p-3 text-xs text-white focus:border-[#D5FF40] outline-none font-mono leading-relaxed"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] p-3 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono leading-relaxed"
             placeholder="Paste your JSON here..."
           />
         </div>
 
         <div>
-          <span className="text-xs font-mono uppercase tracking-wider text-[#D5FF40] font-bold block mb-1">
+          <span className="text-xs font-mono uppercase tracking-wider text-[#5C7A00] font-bold block mb-1">
             FORMATTED OUTPUT
           </span>
           <textarea
             rows={14}
             readOnly
             value={outputJson || (errorMsg ? "" : inputJson)}
-            className="w-full bg-[#0A0A0A] border border-[rgba(213,255,64,0.2)] rounded-[2px] p-3 text-xs text-[#D5FF40] outline-none font-mono leading-relaxed select-all"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] p-3 text-xs text-[#5C7A00] outline-none font-mono leading-relaxed select-all"
             placeholder="Formatted JSON will appear here..."
           />
         </div>

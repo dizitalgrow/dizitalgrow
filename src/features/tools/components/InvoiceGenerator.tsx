@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Printer, Plus, Trash2 } from "lucide-react";
 
 interface LineItem {
   id: string;
@@ -83,9 +82,9 @@ export function InvoiceGenerator() {
   return (
     <div className="space-y-8">
       {/* Input Form Controls */}
-      <div className="border border-[rgba(213,255,64,0.18)] bg-[#0A0A0A] p-6 rounded-[2px] space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[rgba(213,255,64,0.12)] pb-4">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#D5FF40] font-bold">
+      <div className="border border-[#E4E4E7] bg-white p-6 rounded-[2px] space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E4E7] pb-4">
+          <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
             INVOICE CONFIGURATION
           </span>
           <button
@@ -93,7 +92,6 @@ export function InvoiceGenerator() {
             onClick={handlePrint}
             className="inline-flex items-center gap-2 bg-[#D5FF40] text-[#050505] px-4 py-2 text-xs font-display font-extrabold uppercase tracking-wider rounded-[2px] hover:bg-[#c2ea36] transition-colors cursor-pointer"
           >
-            <Printer className="h-4 w-4" />
             <span>Print / Save as PDF</span>
           </button>
         </div>
@@ -101,36 +99,36 @@ export function InvoiceGenerator() {
         {/* Invoice Meta */}
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
               Invoice Number
             </label>
             <input
               type="text"
               value={invoiceNumber}
               onChange={(e) => setInvoiceNumber(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
               Issue Date
             </label>
             <input
               type="date"
               value={invoiceDate}
               onChange={(e) => setInvoiceDate(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
             />
           </div>
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
               Payment Due Date
             </label>
             <input
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2 text-xs text-white focus:border-[#D5FF40] outline-none font-mono"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
             />
           </div>
         </div>
@@ -139,7 +137,7 @@ export function InvoiceGenerator() {
         <div className="grid gap-6 sm:grid-cols-2">
           {/* Your Business */}
           <div className="space-y-3">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#D5FF40] font-bold block">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#5C7A00] font-bold block">
               FROM (YOUR BUSINESS)
             </span>
             <input
@@ -147,27 +145,27 @@ export function InvoiceGenerator() {
               placeholder="Business Name"
               value={fromName}
               onChange={(e) => setFromName(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3 py-1.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3 py-1.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             />
             <input
               type="email"
               placeholder="Email"
               value={fromEmail}
               onChange={(e) => setFromEmail(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3 py-1.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3 py-1.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             />
             <input
               type="text"
               placeholder="Address / GSTIN"
               value={fromAddress}
               onChange={(e) => setFromAddress(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3 py-1.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3 py-1.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             />
           </div>
 
           {/* Client Details */}
           <div className="space-y-3">
-            <span className="text-xs font-mono uppercase tracking-wider text-[#D5FF40] font-bold block">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#5C7A00] font-bold block">
               BILL TO (CLIENT)
             </span>
             <input
@@ -175,21 +173,21 @@ export function InvoiceGenerator() {
               placeholder="Client Name or Company"
               value={clientName}
               onChange={(e) => setClientName(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3 py-1.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3 py-1.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             />
             <input
               type="email"
               placeholder="Client Email"
               value={clientEmail}
               onChange={(e) => setClientEmail(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3 py-1.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3 py-1.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             />
             <input
               type="text"
               placeholder="Client Address / Location"
               value={clientAddress}
               onChange={(e) => setClientAddress(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3 py-1.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3 py-1.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             />
           </div>
         </div>
@@ -197,15 +195,14 @@ export function InvoiceGenerator() {
         {/* Itemized Table */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase tracking-wider text-white font-bold">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold">
               LINE ITEMS
             </span>
             <button
               type="button"
               onClick={addItem}
-              className="inline-flex items-center gap-1 text-xs font-mono text-[#D5FF40] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-mono text-[#5C7A00] hover:underline"
             >
-              <Plus className="h-3.5 w-3.5" />
               <span>Add Item</span>
             </button>
           </div>
@@ -214,7 +211,7 @@ export function InvoiceGenerator() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="grid grid-cols-12 gap-2 items-center bg-[#101010] p-2 rounded-[2px] border border-[rgba(213,255,64,0.1)]"
+                className="grid grid-cols-12 gap-2 items-center bg-white p-2 rounded-[2px] border border-[#E4E4E7]"
               >
                 <div className="col-span-6">
                   <input
@@ -223,7 +220,7 @@ export function InvoiceGenerator() {
                     onChange={(e) =>
                       updateItem(item.id, "description", e.target.value)
                     }
-                    className="w-full bg-transparent text-xs text-white outline-none px-2 py-1"
+                    className="w-full bg-transparent text-xs text-[#0A0A0A] outline-none px-2 py-1"
                     placeholder="Description"
                   />
                 </div>
@@ -234,7 +231,7 @@ export function InvoiceGenerator() {
                     onChange={(e) =>
                       updateItem(item.id, "quantity", Number(e.target.value))
                     }
-                    className="w-full bg-transparent text-xs text-white outline-none px-2 py-1 text-right font-mono"
+                    className="w-full bg-transparent text-xs text-[#0A0A0A] outline-none px-2 py-1 text-right font-mono"
                     placeholder="Qty"
                   />
                 </div>
@@ -245,7 +242,7 @@ export function InvoiceGenerator() {
                     onChange={(e) =>
                       updateItem(item.id, "rate", Number(e.target.value))
                     }
-                    className="w-full bg-transparent text-xs text-white outline-none px-2 py-1 text-right font-mono"
+                    className="w-full bg-transparent text-xs text-[#0A0A0A] outline-none px-2 py-1 text-right font-mono"
                     placeholder="Rate"
                   />
                 </div>
@@ -253,10 +250,10 @@ export function InvoiceGenerator() {
                   <button
                     type="button"
                     onClick={() => removeItem(item.id)}
-                    className="text-red-400 hover:text-red-300 p-1"
+                    className="text-red-600 hover:text-red-700 p-1"
                     aria-label="Remove item"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    Remove
                   </button>
                 </div>
               </div>
@@ -267,39 +264,39 @@ export function InvoiceGenerator() {
         {/* Taxes, Discounts & Notes */}
         <div className="grid gap-4 sm:grid-cols-2 pt-2">
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
               Payment Terms & Notes
             </label>
             <textarea
               rows={3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] p-2.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+              className="w-full bg-white border border-[#E4E4E7] rounded-[2px] p-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             />
           </div>
 
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-[#B0B0B0]">Tax / GST Rate (%):</span>
+              <span className="text-[#52525B]">Tax / GST Rate (%):</span>
               <input
                 type="number"
                 value={taxPercent}
                 onChange={(e) => setTaxPercent(Number(e.target.value))}
-                className="w-24 bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-2 py-1 text-xs text-white text-right outline-none font-mono"
+                className="w-24 bg-white border border-[#E4E4E7] rounded-[2px] px-2 py-1 text-xs text-[#0A0A0A] text-right outline-none font-mono"
               />
             </div>
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-[#B0B0B0]">Flat Discount (₹):</span>
+              <span className="text-[#52525B]">Flat Discount (₹):</span>
               <input
                 type="number"
                 value={discountAmount}
                 onChange={(e) => setDiscountAmount(Number(e.target.value))}
-                className="w-24 bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-2 py-1 text-xs text-white text-right outline-none font-mono"
+                className="w-24 bg-white border border-[#E4E4E7] rounded-[2px] px-2 py-1 text-xs text-[#0A0A0A] text-right outline-none font-mono"
               />
             </div>
-            <div className="flex items-center justify-between text-sm font-mono pt-2 border-t border-[rgba(213,255,64,0.12)]">
-              <span className="text-white font-bold">Total Due:</span>
-              <span className="text-[#D5FF40] font-extrabold text-base">
+            <div className="flex items-center justify-between text-sm font-mono pt-2 border-t border-[#E4E4E7]">
+              <span className="text-[#0A0A0A] font-bold">Total Due:</span>
+              <span className="text-[#5C7A00] font-extrabold text-base">
                 ₹{grandTotal.toLocaleString("en-IN")}
               </span>
             </div>
@@ -310,15 +307,14 @@ export function InvoiceGenerator() {
       {/* Printable Invoice Preview Area */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#D5FF40] font-bold">
+          <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
             DOCUMENT PRINT PREVIEW
           </span>
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#D5FF40] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-[#5C7A00] hover:underline"
           >
-            <Printer className="h-3.5 w-3.5" />
             <span>Open Browser Print Dialog</span>
           </button>
         </div>

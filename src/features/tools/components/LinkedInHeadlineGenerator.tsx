@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Copy, Check } from "lucide-react";
 
 export function LinkedInHeadlineGenerator() {
   const [role, setRole] = useState("Full-Stack Developer");
@@ -55,47 +54,47 @@ export function LinkedInHeadlineGenerator() {
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Job Title or Primary Role
           </label>
           <input
             type="text"
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             placeholder="e.g. Full-Stack Developer"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Specialization or Tech Stack
           </label>
           <input
             type="text"
             value={niche}
             onChange={(e) => setNiche(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             placeholder="e.g. Next.js & TypeScript"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Value Proposition or Target Audience
           </label>
           <input
             type="text"
             value={targetAudience}
             onChange={(e) => setTargetAudience(e.target.value)}
-            className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2.5 text-xs text-white focus:border-[#D5FF40] outline-none"
+            className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
             placeholder="e.g. Helping startups scale high-performance web products"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-mono uppercase tracking-wider text-[#B0B0B0] font-bold mb-2">
+        <label className="block text-xs font-mono uppercase tracking-wider text-[#52525B] font-bold mb-2">
           SELECT HEADLINE TONE
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -106,8 +105,8 @@ export function LinkedInHeadlineGenerator() {
               onClick={() => setTone(t)}
               className={`px-3 py-2 text-xs font-mono uppercase tracking-wider rounded-[2px] border transition-colors cursor-pointer ${
                 tone === t
-                  ? "bg-[#D5FF40] text-[#050505] font-bold border-[#D5FF40]"
-                  : "bg-[#101010] text-[#B0B0B0] border-[rgba(213,255,64,0.15)] hover:text-white"
+                  ? "bg-[#D5FF40] text-[#050505] font-bold border-[#5C7A00]"
+                  : "bg-white text-[#52525B] border-[#E4E4E7] hover:text-[#0A0A0A]"
               }`}
             >
               {t}
@@ -116,33 +115,29 @@ export function LinkedInHeadlineGenerator() {
         </div>
       </div>
 
-      <div className="pt-4 border-t border-[rgba(213,255,64,0.12)] space-y-3">
-        <span className="font-mono text-xs uppercase tracking-wider text-[#D5FF40] font-bold block">
+      <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
+        <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold block">
           GENERATED HEADLINES (CLICK TO COPY)
         </span>
 
         {headlines.map((hl, idx) => (
           <div
             key={idx}
-            className="group border border-[rgba(213,255,64,0.18)] bg-[#0A0A0A] p-4 rounded-[2px] flex items-center justify-between gap-4 hover:border-[#D5FF40] transition-colors"
+            className="group border border-[#E4E4E7] bg-white p-4 rounded-[2px] flex items-center justify-between gap-4 hover:border-[#0A0A0A] transition-colors"
           >
             <div className="space-y-1">
-              <p className="text-xs sm:text-sm text-white font-medium">{hl}</p>
-              <span className="font-mono text-[10px] text-[#A1A1AA]">
+              <p className="text-xs sm:text-sm text-[#0A0A0A] font-medium">{hl}</p>
+              <span className="font-mono text-[10px] text-[#71717A]">
                 {hl.length} / 220 chars {hl.length <= 220 ? "✓ Optimal length" : "⚠ Exceeds limit"}
               </span>
             </div>
             <button
               type="button"
               onClick={() => handleCopy(hl, idx)}
-              className="p-2 rounded-[2px] border border-[rgba(213,255,64,0.2)] bg-[#141414] text-[#D5FF40] hover:bg-[#D5FF40] hover:text-[#050505] transition-colors shrink-0 cursor-pointer"
+              className="p-2 rounded-[2px] border border-[#E4E4E7] bg-[#F4F4F5] text-[#5C7A00] hover:bg-[#D5FF40] hover:text-[#050505] transition-colors shrink-0 cursor-pointer"
               aria-label="Copy headline"
             >
-              {copiedIndex === idx ? (
-                <Check className="h-4 w-4 text-green-400" />
-              ) : (
-                <Copy className="h-4 w-4" />
-              )}
+              {copiedIndex === idx ? "Copied" : "Copy"}
             </button>
           </div>
         ))}
