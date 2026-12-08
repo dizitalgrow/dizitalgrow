@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MASTER_FAQS } from "@/constants/site-data";
+import { PRIMARY_CTA_LABEL } from "@/constants/navigation";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { Reveal } from "@/components/ui/motion";
 
@@ -48,7 +49,7 @@ export function HomeFAQSection() {
             href="/contact"
             className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#D5FF40] hover:underline shrink-0"
           >
-            <span>Ask Us Directly</span>
+            <span>{PRIMARY_CTA_LABEL}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>

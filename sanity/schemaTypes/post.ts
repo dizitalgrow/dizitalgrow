@@ -1,5 +1,21 @@
 import { defineField, defineType } from "sanity";
 
+/** Fixed category list. Keep in sync with src/constants/blog-categories.ts. */
+const BLOG_CATEGORIES = [
+  "Web Development",
+  "Mobile & Web Apps",
+  "Meta Ads and Conversions API Tracking",
+  "Google Ads",
+  "SEO and AI Search",
+  "AI Tools and Automation for Business",
+  "AI & Digital Marketing",
+];
+
+/** True when the document is being marked as published. */
+function isPublishing(context: { document?: { editorialStatus?: unknown } }) {
+  return context.document?.editorialStatus === "published";
+}
+
 export const post = defineType({
   name: "post",
   title: "Blog Articles",
@@ -101,7 +117,12 @@ export const post = defineType({
         }),
       ],
       validation: (rule) =>
-        rule.warning("Adding a featured image is recommended for optimal card and social display."),
+        rule.custom((value: { asset?: unknown } | undefined, context) => {
+          if (isPublishing(context) && !value?.asset) {
+            return "A featured image (with alt text) is required before publishing.";
+          }
+          return true;
+        }),
     }),
 
     // Editorial Intent & Quick Answer
@@ -539,6 +560,8 @@ export const post = defineType({
                   { title: "Google Ads", value: "google-ads" },
                   { title: "Meta Ads", value: "meta-ads" },
                   { title: "Meta CAPI & Tracking", value: "meta-capi" },
+              { title: "SEO & Digital Visibility", value: "seo-visibility" },
+              { title: "Conversion Tracking", value: "conversion-tracking" },
                 ],
               },
             }),
@@ -615,8 +638,11 @@ export const post = defineType({
       title: "Blog Category",
       type: "string",
       group: "organization",
-      description:
-        "Single category for the post (e.g. SEO & Digital Marketing, Web Development, Meta CAPI & Analytics, AI & Automation).",
+      description: "Pick one category from the fixed list. Add new categories in code (src/constants/blog-categories.ts) first.",
+      options: {
+        list: BLOG_CATEGORIES.map((c) => ({ title: c, value: c })),
+        layout: "dropdown",
+      },
       validation: (rule) => rule.required().error("Blog category is required."),
     }),
     defineField({
@@ -645,6 +671,10 @@ export const post = defineType({
       to: [{ type: "author" }],
       group: "organization",
       description: "Link to structured author document with full credentials and bio.",
+      validation: (rule) =>
+        rule.custom((value, context) =>
+          isPublishing(context) && !value ? "An author profile is required before publishing." : true
+        ),
     }),
     defineField({
       name: "coAuthors",
@@ -659,8 +689,11 @@ export const post = defineType({
       title: "Publication Date",
       type: "datetime",
       group: "organization",
-      description: "Date and time when the article is published.",
-      initialValue: () => new Date().toISOString(),
+      description: "Date and time when the article is published. Required when the status is Published.",
+      validation: (rule) =>
+        rule.custom((value, context) =>
+          isPublishing(context) && !value ? "Set a publication date before publishing." : true
+        ),
     }),
     defineField({
       name: "updatedAt",
@@ -698,7 +731,8 @@ export const post = defineType({
           { title: "Published", value: "published" },
         ],
       },
-      initialValue: "published",
+      description: "Only Published posts with a publication date appear on the site (once the publishing gate is on).",
+      initialValue: "draft",
     }),
 
     // ----------------------------------------------------
@@ -828,6 +862,8 @@ export const post = defineType({
               { title: "Google Ads Management", value: "google-ads" },
               { title: "Meta Ads Management", value: "meta-ads" },
               { title: "Meta CAPI & Tracking", value: "meta-capi" },
+              { title: "SEO & Digital Visibility", value: "seo-visibility" },
+              { title: "Conversion Tracking", value: "conversion-tracking" },
             ],
           },
         }),

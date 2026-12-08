@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -16,19 +17,20 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { SOLUTIONS_DATA, SolutionDetail } from "@/constants/solutions-data";
 
 export const metadata: Metadata = {
-  title: "Solutions Hub — Business Architecture by Growth Stage | DizitalGrow",
+  title: "Website & App Solutions by Business Type | DizitalGrow",
   description:
     "Tailored digital solutions categorized across personal authority, commercial customer acquisition, and custom software application development.",
   alternates: {
     canonical: "https://dizitalgrow.in/solutions",
   },
   openGraph: {
-    title: "Solutions Hub — Digital Solutions for Every Growth Stage | DizitalGrow",
+    images: DEFAULT_OG_IMAGES,
+    title: "Website & App Solutions by Business Type | DizitalGrow",
     description:
       "Explore tailored digital architecture: personal authority platforms, corporate websites, high-converting landing pages, custom web applications, and SaaS products.",
     url: "https://dizitalgrow.in/solutions",
     siteName: "DizitalGrow",
-    locale: "en_IE",
+    locale: "en_IN",
     type: "website",
   },
 };

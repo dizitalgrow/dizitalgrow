@@ -231,7 +231,7 @@ export const FOOTER_RESOURCES_LINKS: NavLink[] = [
   { label: "About DizitalGrow", href: "/about" },
   { label: "Our 5-Stage Process", href: "/process" },
   { label: "Selected Work", href: "/work" },
-  { label: "Contact Consultation", href: "/contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const FOOTER_LEGAL_LINKS: NavLink[] = [

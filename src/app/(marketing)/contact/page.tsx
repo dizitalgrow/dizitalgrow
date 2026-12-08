@@ -1,3 +1,5 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
+import { BusinessLocation } from "@/components/layout/BusinessLocation";
 import React from "react";
 import type { Metadata } from "next";
 import {
@@ -5,17 +7,19 @@ import {
   ContactMethods,
   WhatHappensNext,
 } from "@/features/contact/components";
-import { Reveal, MotionReveal } from "@/components/ui/motion";
+import { MotionReveal } from "@/components/ui/motion";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export const metadata: Metadata = {
-  title: "Discuss Your Project — Web Development, Advertising & Tracking | DizitalGrow",
+  title: "Contact Us: Discuss Your Project | DizitalGrow",
   description:
-    "Tell us about your digital goals. From business websites and custom web apps to Google Ads, Meta Ads, and Meta CAPI tracking, we provide clear recommendations without high-pressure sales.",
+    "Tell us about your website, app, ads or tracking project. We reply with clear next steps and a budget range, with no high-pressure sales.",
   alternates: {
     canonical: "https://dizitalgrow.in/contact",
   },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
+    locale: "en_IN",
     title: "Discuss Your Project — DizitalGrow",
     description:
       "Share your business challenges and growth goals. Honest advice, technical recommendations, and clear scoping without high-pressure sales.",
@@ -38,9 +42,10 @@ export default function ContactPage() {
     name: "Discuss Your Project with DizitalGrow",
     url: "https://dizitalgrow.in/contact",
     description:
-      "Tell us about your digital goals. From business websites and custom web apps to Google Ads, Meta Ads, and Meta CAPI tracking, we provide clear recommendations without high-pressure sales.",
+      "Tell us about your website, app, ads or tracking project. We reply with clear next steps and a budget range, with no high-pressure sales.",
     mainEntity: {
       "@type": "Organization",
+      "@id": "https://dizitalgrow.in/#organization",
       name: "DizitalGrow",
       email: "contact@dizitalgrow.in",
       url: "https://dizitalgrow.in",
@@ -57,7 +62,7 @@ export default function ContactPage() {
       {/* Header Section */}
       <section className="container-cyber pt-16 pb-12">
         <Breadcrumb items={[{ name: "Contact" }]} />
-        <Reveal>
+        <div className="reveal-hero">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 mb-3">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D5FF40]" />
@@ -75,7 +80,7 @@ export default function ContactPage() {
               Whether you are starting from scratch or looking to grow an existing business, let&apos;s explore how digital can create new opportunities for you. Honest advice, clear technical scoping, and zero sales pressure.
             </p>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* Main Grid: Form & Direct Info */}
@@ -87,6 +92,7 @@ export default function ContactPage() {
 
           <MotionReveal delay={0.2} className="space-y-8">
             <ContactMethods />
+            <BusinessLocation className="pt-2" />
             <WhatHappensNext />
           </MotionReveal>
         </div>

@@ -64,16 +64,16 @@ export function FAQSection({
                 />
               </button>
 
-              {isOpen && (
-                <div
+              {/* Answer stays in the HTML when collapsed (crawlable, matches FAQPage schema) */}
+              <div
                   id={contentId}
                   role="region"
                   aria-labelledby={buttonId}
+                  hidden={!isOpen}
                   className="px-4 pb-5 sm:px-5 sm:pb-6 text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed border-t border-[rgba(213,255,64,0.08)] pt-4"
                 >
                   <p>{item.answer}</p>
-                </div>
-              )}
+              </div>
             </div>
           );
         })}

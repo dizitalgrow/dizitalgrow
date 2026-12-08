@@ -1,25 +1,20 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo/site";
 
+/**
+ * Allow everything except API routes. /_next/ is not blocked: crawlers need the
+ * CSS and JS there to render pages.
+ */
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/"],
-      },
-      {
-        userAgent: "Googlebot",
-        allow: "/",
-        disallow: ["/api/"],
-      },
-      {
-        userAgent: "Bingbot",
-        allow: "/",
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://dizitalgrow.in/sitemap.xml",
-    host: "https://dizitalgrow.in",
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

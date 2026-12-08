@@ -1,3 +1,6 @@
+import { RelatedReading } from "@/components/blog/RelatedReading";
+import { TOOL_CATEGORY_READING } from "@/constants/blog-categories";
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,6 +20,44 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { TOOL_CATEGORIES, TOOLS_DATA } from "@/constants/tools-data";
 import { ToolRenderer } from "@/features/tools/components/ToolRenderer";
 import { getToolGuide } from "@/constants/tool-guides";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqPageJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
+
+/** Career tools serve job seekers and students, not businesses: no project pitch for them. */
+const CAREER_CATEGORY = "career-students";
+
+function CareerSoftCta() {
+  return (
+    <section className="p-8 rounded-[2px] bg-[#101010] border border-[#D5FF40]/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="max-w-2xl">
+        <span className="text-xs font-mono uppercase tracking-widest text-[#D5FF40] block mb-2">
+          {"//"} Keep building your profile
+        </span>
+        <h2 className="text-xl font-display font-bold uppercase tracking-tight text-white mb-2">
+          More free career tools
+        </h2>
+        <p className="text-sm text-[#B0B0B0] leading-relaxed">
+          Write your resume summary, LinkedIn headline and About section, then plan your portfolio.
+        </p>
+      </div>
+      <div className="flex flex-wrap items-center gap-4">
+        <Link
+          href={`/tools/${CAREER_CATEGORY}`}
+          className="inline-flex min-h-[44px] items-center gap-2 px-5 py-3 rounded-[2px] bg-[#D5FF40] text-black font-mono font-medium text-xs uppercase tracking-wider hover:bg-[#c2ea36] transition-colors focus-cyber"
+        >
+          <span>All Career Tools</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+        <Link
+          href="/blog"
+          className="inline-flex min-h-[44px] items-center gap-2 px-5 py-3 rounded-[2px] border border-white/20 text-white font-mono text-xs uppercase tracking-wider hover:border-[#D5FF40] hover:text-[#D5FF40] transition-colors focus-cyber"
+        >
+          <span>Read the Blog</span>
+        </Link>
+      </div>
+    </section>
+  );
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -39,11 +80,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: category.description,
       alternates: { canonical },
       openGraph: {
+        images: DEFAULT_OG_IMAGES,
         title: `${category.name} Free Tools | DizitalGrow`,
         description: category.description,
         url: canonical,
         siteName: "DizitalGrow",
-        locale: "en_IE",
+        locale: "en_IN",
         type: "website",
       },
     };
@@ -57,11 +99,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: tool.metaDescription,
       alternates: { canonical },
       openGraph: {
+        images: DEFAULT_OG_IMAGES,
         title: tool.metaTitle,
         description: tool.metaDescription,
         url: canonical,
         siteName: "DizitalGrow",
-        locale: "en_IE",
+        locale: "en_IN",
         type: "website",
       },
     };
@@ -148,7 +191,12 @@ export default async function ToolOrCategoryPage({ params }: PageProps) {
           </div>
         </section>
 
+        <RelatedReading categories={TOOL_CATEGORY_READING[slug] ?? []} className="mb-16" />
+
         {/* Related Service Recommendation */}
+        {slug === CAREER_CATEGORY ? (
+          <CareerSoftCta />
+        ) : (
         <section className="p-8 rounded-[2px] bg-[#101010] border border-[#D5FF40]/20 mb-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <span className="text-xs font-mono uppercase tracking-widest text-[#D5FF40] block mb-2">
@@ -169,6 +217,7 @@ export default async function ToolOrCategoryPage({ params }: PageProps) {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </section>
+        )}
       </div>
     );
   }
@@ -179,44 +228,21 @@ export default async function ToolOrCategoryPage({ params }: PageProps) {
     const category = TOOL_CATEGORIES[tool.categorySlug];
     const guide = getToolGuide(tool.slug, tool.categorySlug);
 
-    const softwareSchema = {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
+    const toolPath = `/tools/${tool.slug}`;
+    const webAppSchema = webApplicationJsonLd({
       name: tool.title,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web Browser",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
       description: tool.description,
-      url: `https://dizitalgrow.in/tools/${tool.slug}`,
-    };
-
-    const faqSchema = {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: guide.faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.answer,
-        },
-      })),
-    };
+      path: toolPath,
+      category: tool.categorySlug === CAREER_CATEGORY ? "EducationalApplication" : "BusinessApplication",
+    });
+    // Only the FAQs rendered in the "Questions About" section below
+    const faqSchema = faqPageJsonLd(guide.faqs);
+    const isCareerTool = tool.categorySlug === CAREER_CATEGORY;
 
     return (
       <div className="min-h-screen pt-12 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
+        <JsonLd data={webAppSchema} />
+        <JsonLd data={faqSchema} />
 
         <Breadcrumb
           items={[
@@ -405,7 +431,15 @@ export default async function ToolOrCategoryPage({ params }: PageProps) {
           </section>
         )}
 
-        {/* Related Service CTA */}
+        <RelatedReading
+          categories={TOOL_CATEGORY_READING[tool.categorySlug] ?? []}
+          className="mb-16"
+        />
+
+        {/* Soft CTA matched to the tool's audience */}
+        {isCareerTool ? (
+          <CareerSoftCta />
+        ) : (
         <section className="p-8 rounded-[2px] bg-[#101010] border border-[#D5FF40]/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <span className="text-xs font-mono uppercase tracking-widest text-[#D5FF40] block mb-2">
@@ -436,6 +470,7 @@ export default async function ToolOrCategoryPage({ params }: PageProps) {
             </Link>
           </div>
         </section>
+        )}
       </div>
     );
   }

@@ -1,3 +1,6 @@
+import { RelatedReading } from "@/components/blog/RelatedReading";
+import { SERVICE_READING } from "@/constants/blog-categories";
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -12,7 +15,9 @@ import {
 import { SERVICE_DETAIL_PAGES } from "@/constants/site-data";
 import { VERIFIED_WHATSAPP_PHONE, PRIMARY_CTA_LABEL } from "@/constants/navigation";
 import { formatWhatsAppUrl } from "@/lib/utils";
-import { Reveal, MotionReveal } from "@/components/ui/motion";
+import { MotionReveal } from "@/components/ui/motion";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/lib/seo/jsonld";
 
 interface ServicePageProps {
   params: Promise<{
@@ -36,7 +41,8 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${service.title} — ${service.tagline} | DizitalGrow`;
+  // Keyword first, about 60 characters or less
+  const title = `${service.title} in India | DizitalGrow`;
   const description = service.heroDescription;
   const canonical = `https://dizitalgrow.in/services/${slug}`;
 
@@ -47,6 +53,8 @@ export async function generateMetadata({
       canonical,
     },
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
+      locale: "en_IN",
       title,
       description,
       url: canonical,
@@ -69,73 +77,24 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     notFound();
   }
 
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
+  const path = `/services/${slug}`;
+  const serviceSchema = serviceJsonLd({
     name: service.title,
     description: service.heroDescription,
-    provider: {
-      "@type": "Organization",
-      name: "DizitalGrow",
-      url: "https://dizitalgrow.in",
-    },
-    areaServed: "IN",
+    path,
     serviceType: service.category,
-    url: `https://dizitalgrow.in/services/${slug}`,
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: service.faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
-  const breadcrumbsSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://dizitalgrow.in",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Solutions",
-        item: "https://dizitalgrow.in/services",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: service.title,
-        item: `https://dizitalgrow.in/services/${slug}`,
-      },
-    ],
-  };
+  });
+  const faqSchema = faqPageJsonLd(service.faqs);
+  const breadcrumbsSchema = breadcrumbJsonLd(
+    [{ name: "Services", path: "/services" }, { name: service.title }],
+    path
+  );
 
   return (
     <div className="w-full bg-[#050505] text-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsSchema) }}
-      />
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={faqSchema} />
+      <JsonLd data={breadcrumbsSchema} />
 
       {/* Hero Section */}
       <section className="container-cyber pt-14 pb-16 border-b border-[rgba(213,255,64,0.12)]">
@@ -152,7 +111,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           <span className="text-[#D5FF40] font-bold uppercase">{service.title}</span>
         </div>
 
-        <Reveal>
+        <div className="reveal-hero">
           <div className="max-w-3xl space-y-5">
             <div className="inline-flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D5FF40]" />
@@ -192,7 +151,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </a>
             </div>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* Problems This Service Solves */}
@@ -417,6 +376,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           ))}
         </div>
       </section>
+
+      {/* Related reading from the blog */}
+      <div className="container-cyber pt-16">
+        <RelatedReading categories={SERVICE_READING[slug] ?? []} />
+      </div>
 
       {/* Bottom Consultation CTA */}
       <section className="container-cyber py-20 bg-[#050505]">

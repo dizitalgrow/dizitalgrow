@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getBlogPosts, getBlogPostsCount, getAllCategories } from "@/lib/sanity";
@@ -39,12 +40,14 @@ export async function generateMetadata({
       canonical,
     },
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: "Blog & Digital Growth Articles | DizitalGrow",
       description:
         "Practical articles and insights on website development, web applications, Google Ads, Meta Ads, GA4 analytics, and Meta Conversions API (CAPI).",
       url: canonical,
       type: "website",
       siteName: "DizitalGrow",
+      locale: "en_IN",
     },
     twitter: {
       card: "summary_large_image",
@@ -153,13 +156,17 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-[#D5FF40]" />
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#D5FF40]">
-                  FEATURED EDITORIAL SHOWCASE
-                </span>
+                <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#D5FF40]">
+                  Featured article
+                </h2>
               </div>
               <BlogCard post={featuredArticle} featured />
             </div>
           )}
+
+          <h2 className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-[#D5FF40]">
+            {currentPage > 1 ? `// All articles, page ${currentPage}` : "// Latest articles"}
+          </h2>
 
           {/* Interactive Live Search & Client Filtering with TanStack Query */}
           <BlogListingClient

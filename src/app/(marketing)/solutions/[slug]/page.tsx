@@ -1,3 +1,6 @@
+import { RelatedReading } from "@/components/blog/RelatedReading";
+import { SOLUTION_READING, SOLUTION_READING_DEFAULT } from "@/constants/blog-categories";
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -39,11 +42,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: solution.metaDescription,
     alternates: { canonical },
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: solution.metaTitle,
       description: solution.metaDescription,
       url: canonical,
       siteName: "DizitalGrow",
-      locale: "en_IE",
+      locale: "en_IN",
       type: "website",
     },
   };
@@ -246,7 +250,7 @@ export default async function SolutionDetailPage({ params }: PageProps) {
               key={idx}
               className="p-6 rounded-[2px] bg-[#101010] border border-white/10 relative"
             >
-              <span className="text-2xl font-mono font-bold text-[#D5FF40]/30 block mb-3">
+              <span className="text-2xl font-mono font-bold text-[#D5FF40]/70 block mb-3">
                 {step.step}
               </span>
               <h3 className="text-base font-display font-bold uppercase tracking-tight text-white mb-2">
@@ -338,6 +342,12 @@ export default async function SolutionDetailPage({ params }: PageProps) {
           ))}
         </div>
       </section>
+
+      {/* Related reading from the blog */}
+      <RelatedReading
+        categories={SOLUTION_READING[slug] ?? SOLUTION_READING_DEFAULT}
+        className="mb-16"
+      />
 
       {/* Final Call to Action */}
       <section className="p-8 sm:p-12 rounded-[2px] bg-[#101010] border border-[#D5FF40]/25 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">

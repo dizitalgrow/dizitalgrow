@@ -215,8 +215,10 @@ export interface SanityPost {
   author?: string;
   authorProfile?: SanityAuthor;
   coAuthors?: SanityAuthor[];
-  publishedAt: string;
+  publishedAt?: string;
   updatedAt?: string;
+  _createdAt?: string;
+  _updatedAt?: string;
   featured?: boolean;
   readingTime?: number;
   featuredImage?: SanityImage;
@@ -322,4 +324,24 @@ export interface PostsQueryParams {
   authorSlug?: string;
   featuredOnly?: boolean;
   excludeSlug?: string;
+}
+
+export interface SitemapPost {
+  slug: string;
+  category?: string;
+  publishedAt?: string;
+  updatedAt?: string;
+  _updatedAt?: string;
+}
+
+export interface SanityTestimonial {
+  _id: string;
+  quote: string;
+  clientName: string;
+  clientRole?: string;
+  company?: string;
+  city?: string;
+  service?: string;
+  result?: string;
+  photo?: SanityImage;
 }

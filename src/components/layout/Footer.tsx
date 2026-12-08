@@ -22,6 +22,7 @@ import {
 } from "@/constants/navigation";
 import { useSiteSettings } from "@/hooks/use-sanity-queries";
 import { formatWhatsAppUrl } from "@/lib/utils";
+import { BusinessLocation } from "@/components/layout/BusinessLocation";
 
 export function Footer() {
   const { data: siteSettings } = useSiteSettings();
@@ -75,6 +76,8 @@ export function Footer() {
                 <Mail className="h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">{contactEmail}</span>
               </a>
+
+              <BusinessLocation />
 
               {whatsappPhone && (
                 <a

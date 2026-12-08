@@ -45,7 +45,7 @@ export const SOLUTIONS_DATA: Record<string, SolutionDetail> = {
     h1: "Personal Websites Built to Establish Authority and Create Opportunities",
     metaTitle: "Personal Website Development | DizitalGrow",
     metaDescription:
-      "Build a polished personal brand website designed to showcase your domain expertise, attract consulting enquiries, speaking engagements, and career opportunities.",
+      "A personal brand website that shows your expertise and brings in consulting enquiries, speaking invitations and career opportunities.",
     heroDescription:
       "A personal website provides a permanent home on the internet that you own completely. We build fast, authoritative personal platforms for consultants, creators, executives, and specialists to showcase their work and capture high-value inbound opportunities.",
     whoNeedsThis: [
@@ -120,7 +120,7 @@ export const SOLUTIONS_DATA: Record<string, SolutionDetail> = {
     h1: "Portfolio Websites That Present Your Work With Craft and Clarity",
     metaTitle: "Portfolio Website Development | DizitalGrow",
     metaDescription:
-      "Custom portfolio websites engineered for designers, architects, studios, and agencies. Fast visual loading, responsive project galleries, and seamless client enquiry flows.",
+      "Portfolio websites for designers, architects, studios and agencies: fast project galleries and a simple way for clients to enquire.",
     heroDescription:
       "A portfolio website should allow your projects to speak with clarity. We engineer fast, image-optimized portfolio websites for design studios, architects, agencies, and creative professionals who need their craft showcased without layout shifts or slow page loads.",
     whoNeedsThis: [
@@ -190,7 +190,7 @@ export const SOLUTIONS_DATA: Record<string, SolutionDetail> = {
     h1: "Professional Websites Built for Trust, Compliance and Client Confidence",
     metaTitle: "Professional Practice Website Development | DizitalGrow",
     metaDescription:
-      "Website development for doctors, medical clinics, chartered accountants, legal advocates, and financial advisors. Engineered for credibility and client consultations.",
+      "Websites for doctors, clinics, chartered accountants, lawyers and financial advisors, built for credibility and consultation bookings.",
     heroDescription:
       "Professional service practices require an elevated standard of trust, dignity, and clarity. We engineer websites for clinics, legal firms, accounting practices, and licensed specialists that communicate competence and guide clients toward an initial consultation.",
     whoNeedsThis: [
@@ -616,7 +616,7 @@ export const SOLUTIONS_DATA: Record<string, SolutionDetail> = {
     h1: "Mobile Applications Designed Around Real User Needs and High Engagement",
     metaTitle: "Mobile Application Development | DizitalGrow",
     metaDescription:
-      "Cross-platform iOS and Android mobile app development. Fast, responsive mobile applications with push notifications, offline storage, and seamless backend synchronization.",
+      "Cross-platform Android and iOS app development with push notifications, offline storage and a reliable backend for growing businesses.",
     heroDescription:
       "Mobile applications give your business a permanent place on your customers' most personal devices. We design and build high-performance mobile apps for iOS and Android that engage users with push notifications, load instantly, and operate reliably even offline.",
     whoNeedsThis: [

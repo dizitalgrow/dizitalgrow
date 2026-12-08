@@ -23,11 +23,13 @@ export function GstCalculatorTool() {
       {/* Configuration Controls */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <label htmlFor="gst-amount" className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
             Amount (INR ₹)
           </label>
           <input
+            id="gst-amount"
             type="number"
+            inputMode="decimal"
             value={amount}
             onChange={(e) => setAmount(Number(e.target.value))}
             className="w-full bg-[#101010] border border-[rgba(213,255,64,0.2)] rounded-[2px] px-3.5 py-2.5 text-xs text-white focus:border-[#D5FF40] outline-none font-mono text-base font-bold"
@@ -35,9 +37,9 @@ export function GstCalculatorTool() {
         </div>
 
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
+          <p className="block text-xs font-mono uppercase tracking-wider text-white font-bold mb-1">
             Calculation Method
-          </label>
+          </p>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -67,9 +69,9 @@ export function GstCalculatorTool() {
 
       {/* Slabs */}
       <div>
-        <label className="block text-xs font-mono uppercase tracking-wider text-[#B0B0B0] font-bold mb-2">
+        <p className="block text-xs font-mono uppercase tracking-wider text-[#B0B0B0] font-bold mb-2">
           SELECT GST TAX SLAB (%)
-        </label>
+        </p>
         <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
           {[5, 12, 18, 28].map((rate) => (
             <button
@@ -88,6 +90,7 @@ export function GstCalculatorTool() {
           <div className="relative">
             <input
               type="number"
+              aria-label="Custom GST rate in percent"
               placeholder="Custom %"
               value={gstRate}
               onChange={(e) => setGstRate(Number(e.target.value))}

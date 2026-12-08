@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
     canonical: "https://dizitalgrow.in/blog/editorial-policy",
   },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
+    locale: "en_IN",
     title: "Editorial Policy & Standards | DizitalGrow",
     description:
       "Our editorial standards: rigorous research, multi-stage peer review, verified data citations, correction protocol, and human-verified AI assistance.",

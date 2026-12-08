@@ -1,6 +1,6 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import React from "react";
 import type { Metadata } from "next";
-import { Reveal } from "@/components/ui/motion";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export const metadata: Metadata = {
@@ -11,6 +11,8 @@ export const metadata: Metadata = {
     canonical: "https://dizitalgrow.in/privacy-policy",
   },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
+    locale: "en_IN",
     title: "Privacy Policy | DizitalGrow",
     description: "DizitalGrow Privacy Policy. Information handling, cookies, and data protection.",
     url: "https://dizitalgrow.in/privacy-policy",
@@ -29,6 +31,7 @@ export default function PrivacyPolicyPage() {
     url: "https://dizitalgrow.in/privacy-policy",
     publisher: {
       "@type": "Organization",
+      "@id": "https://dizitalgrow.in/#organization",
       name: "DizitalGrow",
       url: "https://dizitalgrow.in",
     },
@@ -41,7 +44,7 @@ export default function PrivacyPolicyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
       <article className="container-cyber pt-16 pb-24 max-w-3xl">
-        <Reveal>
+        <div className="reveal-hero">
           <Breadcrumb items={[{ name: "Privacy Policy" }]} />
 
           <div className="border-b border-[rgba(213,255,64,0.15)] pb-6">
@@ -139,7 +142,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
           </div>
-        </Reveal>
+        </div>
       </article>
     </div>
   );

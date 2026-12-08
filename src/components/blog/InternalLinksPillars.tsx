@@ -118,9 +118,9 @@ export function InternalLinksPillars({
     >
       <div className="flex items-center gap-2">
         <Compass className="h-4 w-4 text-[#D5FF40]" />
-        <span className="font-mono text-xs uppercase tracking-wider text-[#D5FF40] font-bold">
-          RELATED SERVICES & ARCHITECTURAL PILLARS
-        </span>
+        <h2 className="font-mono text-xs uppercase tracking-wider text-[#D5FF40] font-bold">
+          Related services and tools
+        </h2>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -134,9 +134,9 @@ export function InternalLinksPillars({
               <span className="uppercase tracking-wider">{item.badge}</span>
               <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
             </div>
-            <h4 className="font-display text-xs sm:text-sm font-bold uppercase tracking-tight text-white group-hover:text-[#D5FF40] transition-colors mb-1">
+            <h3 className="font-display text-xs sm:text-sm font-bold uppercase tracking-tight text-white group-hover:text-[#D5FF40] transition-colors mb-1">
               {item.label}
-            </h4>
+            </h3>
             <p className="text-[11px] text-[var(--color-text-secondary)] line-clamp-2 leading-relaxed font-normal">
               {item.description}
             </p>

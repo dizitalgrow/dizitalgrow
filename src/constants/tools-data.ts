@@ -82,7 +82,7 @@ export const TOOL_CATEGORIES: Record<string, ToolCategory> = {
     name: "Developer Utilities",
     tagline: "Code generators, CSS builders and data formatters",
     description:
-      "Client-side developer utilities to validate and format JSON, generate CSS gradients and box shadows, and create high-resolution QR codes with zero server latency.",
+      "Free developer tools that run in your browser: format JSON, build CSS gradients and box shadows, and create high-resolution QR codes.",
     toolSlugs: [
       "json-formatter",
       "css-gradient-generator",
@@ -95,7 +95,7 @@ export const TOOL_CATEGORIES: Record<string, ToolCategory> = {
     name: "Everyday Calculators",
     tagline: "GST calculators, discount finders and percentage math",
     description:
-      "Fast, accurate mathematical calculators for GST tax breakdowns, retail discount savings, and multi-mode percentage calculations with full step-by-step breakdowns.",
+      "Free GST, discount and percentage calculators with step-by-step working, built for Indian businesses and shoppers.",
     toolSlugs: [
       "percentage-calculator",
       "gst-calculator",
@@ -111,7 +111,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "career-students",
     categoryName: "Career & Students",
     tagline: "Generate high-converting headlines tailored for LinkedIn",
-    metaTitle: "Free LinkedIn Headline Generator | DizitalGrow Tools",
+    metaTitle: "Free LinkedIn Headline Generator | DizitalGrow",
     metaDescription:
       "Generate compelling, high-converting LinkedIn profile headlines for founders, engineers, consultants, and job seekers. 100% free and client-side.",
     h1: "LinkedIn Headline Generator",
@@ -139,7 +139,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "career-students",
     categoryName: "Career & Students",
     tagline: "Craft an authentic, structured LinkedIn summary",
-    metaTitle: "Free LinkedIn About Section Builder | DizitalGrow Tools",
+    metaTitle: "Free LinkedIn About Section Builder | DizitalGrow",
     metaDescription:
       "Build a structured, authentic LinkedIn About summary with strong hooks, career highlights, and clear calls to action. Free browser utility.",
     h1: "LinkedIn About Section Builder",
@@ -167,7 +167,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "career-students",
     categoryName: "Career & Students",
     tagline: "Generate targeted resume summaries that pass ATS screening",
-    metaTitle: "Free Resume Summary Builder | DizitalGrow Tools",
+    metaTitle: "Free Resume Summary Builder | DizitalGrow",
     metaDescription:
       "Create high-impact 3-to-4 sentence resume summaries tailored for Applicant Tracking Systems (ATS) and hiring managers. Free browser tool.",
     h1: "Resume Summary Builder",
@@ -194,7 +194,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "career-students",
     categoryName: "Career & Students",
     tagline: "Plan project case studies with problem, approach and outcomes",
-    metaTitle: "Free Portfolio Content Planner | DizitalGrow Tools",
+    metaTitle: "Free Portfolio Content Planner | DizitalGrow",
     metaDescription:
       "Structure portfolio case studies with problem statements, methodology, tech stack, and verified outcomes. Free client-side planning tool.",
     h1: "Portfolio Content Planner",
@@ -221,7 +221,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "business-freelancers",
     categoryName: "Business & Freelancers",
     tagline: "Calculate sustainable hourly, daily and monthly rates",
-    metaTitle: "Free Freelance Rate Calculator | DizitalGrow Tools",
+    metaTitle: "Free Freelance Rate Calculator | DizitalGrow",
     metaDescription:
       "Calculate your minimum hourly and project rates based on target annual income, business expenses, taxes, and actual billable hours.",
     h1: "Freelance Rate Calculator",
@@ -248,7 +248,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "business-freelancers",
     categoryName: "Business & Freelancers",
     tagline: "Calculate profitable fixed project pricing with margin & buffer",
-    metaTitle: "Free Service Pricing Calculator | DizitalGrow Tools",
+    metaTitle: "Free Service Pricing Calculator | DizitalGrow",
     metaDescription:
       "Calculate profitable fixed service prices with labor hours, overhead expenses, target profit margins, and scope-creep buffers.",
     h1: "Service Pricing Calculator",
@@ -275,7 +275,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "business-freelancers",
     categoryName: "Business & Freelancers",
     tagline: "Generate clean PDF-printable invoices with tax & discounts",
-    metaTitle: "Free Invoice Generator with PDF Export | DizitalGrow Tools",
+    metaTitle: "Free Invoice Generator with PDF Export | DizitalGrow",
     metaDescription:
       "Create professional invoices with customizable line items, tax rates, discounts, currency selection, and instant browser print/PDF export. 100% client-side.",
     h1: "Free Invoice Generator",
@@ -302,7 +302,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "business-freelancers",
     categoryName: "Business & Freelancers",
     tagline: "Generate formal price quotations and project estimates",
-    metaTitle: "Free Quotation Generator with PDF Export | DizitalGrow Tools",
+    metaTitle: "Free Quotation Generator with PDF Export | DizitalGrow",
     metaDescription:
       "Build formal project quotations and estimates with itemized scope, terms, validity dates, and browser print-to-PDF export.",
     h1: "Free Quotation Generator",
@@ -329,7 +329,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "marketing-seo",
     categoryName: "Marketing & SEO",
     tagline: "Generate search-optimized page titles with pixel counter",
-    metaTitle: "Free Meta Title Generator & Pixel Counter | DizitalGrow Tools",
+    metaTitle: "Free Meta Title Generator & Pixel Counter | DizitalGrow",
     metaDescription:
       "Generate click-worthy SEO meta titles for homepages, services, articles, and products with real-time character and pixel width validation.",
     h1: "Meta Title Generator",
@@ -356,7 +356,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "marketing-seo",
     categoryName: "Marketing & SEO",
     tagline: "Simulate Google desktop and mobile search result snippets",
-    metaTitle: "Free Google SERP Snippet Preview Tool | DizitalGrow Tools",
+    metaTitle: "Free Google SERP Snippet Preview Tool | DizitalGrow",
     metaDescription:
       "Simulate how your webpage title, URL breadcrumbs, and meta description will appear on Google desktop and mobile search results.",
     h1: "Google SERP Preview Tool",
@@ -383,7 +383,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "marketing-seo",
     categoryName: "Marketing & SEO",
     tagline: "Generate clean, properly encoded campaign tracking URLs",
-    metaTitle: "Free UTM Campaign URL Builder | DizitalGrow Tools",
+    metaTitle: "Free UTM Campaign URL Builder | DizitalGrow",
     metaDescription:
       "Build clean, correctly encoded UTM campaign tracking URLs for Google Analytics. Preserves existing query parameters and hash fragments.",
     h1: "UTM Campaign URL Builder",
@@ -410,7 +410,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "marketing-seo",
     categoryName: "Marketing & SEO",
     tagline: "Convert titles and text into clean, URL-friendly slugs",
-    metaTitle: "Free URL Slug Generator | DizitalGrow Tools",
+    metaTitle: "Free URL Slug Generator | DizitalGrow",
     metaDescription:
       "Convert titles, headlines, and strings into clean, SEO-friendly URL slugs with customizable separators and character normalization.",
     h1: "URL Slug Generator",
@@ -437,7 +437,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "marketing-seo",
     categoryName: "Marketing & SEO",
     tagline: "Preview social share cards for Facebook, Twitter and LinkedIn",
-    metaTitle: "Free Open Graph & Social Card Preview Tool | DizitalGrow Tools",
+    metaTitle: "Free Open Graph & Social Card Preview Tool | DizitalGrow",
     metaDescription:
       "Preview how your webpage links and OG images will render when shared across Facebook, Twitter/X, and LinkedIn.",
     h1: "Open Graph Social Card Preview",
@@ -464,7 +464,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "creators-social-media",
     categoryName: "Creators & Social Media",
     tagline: "Format aesthetic Instagram bios with line breaks and font styles",
-    metaTitle: "Free Instagram Bio Generator & Formatter | DizitalGrow Tools",
+    metaTitle: "Free Instagram Bio Generator & Formatter | DizitalGrow",
     metaDescription:
       "Generate clean, formatted Instagram bios with aesthetic font styles, line breaks, and real-time 150-character limit counter.",
     h1: "Instagram Bio Generator",
@@ -491,7 +491,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "creators-social-media",
     categoryName: "Creators & Social Media",
     tagline: "Fix caption line breaks and clean paragraph spacing",
-    metaTitle: "Free Instagram Caption Formatter with Clean Line Breaks | DizitalGrow",
+    metaTitle: "Free Instagram Caption Formatter | DizitalGrow",
     metaDescription:
       "Format social media captions with clean line breaks, spaced paragraphs, hashtag counts, and character limit indicators without messy dots.",
     h1: "Social Caption Formatter",
@@ -518,7 +518,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "creators-social-media",
     categoryName: "Creators & Social Media",
     tagline: "Build structured video descriptions with chapters & links",
-    metaTitle: "Free YouTube Description Builder | DizitalGrow Tools",
+    metaTitle: "Free YouTube Description Builder | DizitalGrow",
     metaDescription:
       "Build structured, search-friendly YouTube video descriptions with timestamps, resources, affiliate links, and affiliate/copyright disclaimers.",
     h1: "YouTube Description Builder",
@@ -545,7 +545,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "creators-social-media",
     categoryName: "Creators & Social Media",
     tagline: "Generate weekly content themes, hook angles and schedules",
-    metaTitle: "Free Social Media Content Calendar Generator | DizitalGrow Tools",
+    metaTitle: "Free Social Media Content Calendar | DizitalGrow",
     metaDescription:
       "Generate a customized 7-day social media content schedule with content pillars, engaging hook angles, and post formats.",
     h1: "Social Media Content Calendar",
@@ -572,7 +572,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "developer-utilities",
     categoryName: "Developer Utilities",
     tagline: "Validate, beautify, and minify JSON data with error detection",
-    metaTitle: "Free Online JSON Formatter & Validator | DizitalGrow Tools",
+    metaTitle: "Free Online JSON Formatter & Validator | DizitalGrow",
     metaDescription:
       "Format, beautify, validate, and minify JSON data directly in your browser with clear syntax error diagnostics. 100% client-side.",
     h1: "JSON Formatter & Validator",
@@ -599,7 +599,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "developer-utilities",
     categoryName: "Developer Utilities",
     tagline: "Interactive CSS linear and radial gradient builder",
-    metaTitle: "Free CSS Gradient Generator & CSS Code Export | DizitalGrow Tools",
+    metaTitle: "Free CSS Gradient Generator & CSS Code Export | DizitalGrow",
     metaDescription:
       "Create beautiful CSS linear and radial gradients with interactive angle controls, color stops, and ready-to-use CSS output.",
     h1: "CSS Gradient Generator",
@@ -626,7 +626,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "developer-utilities",
     categoryName: "Developer Utilities",
     tagline: "Design clean, elevation CSS box shadows visually",
-    metaTitle: "Free CSS Box Shadow Generator & Code Export | DizitalGrow Tools",
+    metaTitle: "Free CSS Box Shadow Generator & Code Export | DizitalGrow",
     metaDescription:
       "Interactive CSS box shadow builder with horizontal/vertical offset, blur, spread, color opacity, and inset controls.",
     h1: "CSS Box Shadow Generator",
@@ -653,7 +653,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "developer-utilities",
     categoryName: "Developer Utilities",
     tagline: "Generate clean, downloadable SVG and PNG QR codes",
-    metaTitle: "Free QR Code Generator with SVG/PNG Download | DizitalGrow Tools",
+    metaTitle: "Free QR Code Generator with SVG/PNG Download | DizitalGrow",
     metaDescription:
       "Generate clean, high-resolution QR codes for URLs, text, and contact information with instant SVG and PNG download. 100% client-side.",
     h1: "Free QR Code Generator",
@@ -680,7 +680,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "everyday-calculators",
     categoryName: "Everyday Calculators",
     tagline: "Multi-mode percentage calculator with step-by-step breakdown",
-    metaTitle: "Free Percentage Calculator with Formula Breakdown | DizitalGrow Tools",
+    metaTitle: "Free Percentage Calculator | DizitalGrow",
     metaDescription:
       "Calculate percentages easily: What is X% of Y? X is what % of Y? and Percentage increase/decrease with mathematical step-by-step breakdown.",
     h1: "Percentage Calculator",
@@ -706,7 +706,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "everyday-calculators",
     categoryName: "Everyday Calculators",
     tagline: "Calculate GST inclusive & exclusive amounts with tax breakdown",
-    metaTitle: "Free GST Calculator (Inclusive & Exclusive) | DizitalGrow Tools",
+    metaTitle: "Free GST Calculator (Inclusive & Exclusive) | DizitalGrow",
     metaDescription:
       "Calculate GST inclusive and exclusive amounts with detailed CGST, SGST, IGST tax breakdown. Supports standard rates (5%, 12%, 18%, 28%) and custom rates.",
     h1: "GST Tax Calculator",
@@ -733,7 +733,7 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "everyday-calculators",
     categoryName: "Everyday Calculators",
     tagline: "Calculate sale prices, total savings and effective discount rate",
-    metaTitle: "Free Discount & Sale Price Calculator | DizitalGrow Tools",
+    metaTitle: "Free Discount & Sale Price Calculator | DizitalGrow",
     metaDescription:
       "Calculate final sale prices and total money saved from retail discounts and percentage markdowns with visual savings breakdown.",
     h1: "Discount & Sale Calculator",
