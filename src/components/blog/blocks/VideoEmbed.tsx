@@ -35,18 +35,18 @@ export function VideoEmbed({ value }: VideoEmbedProps) {
   if (!embedUrl) return null;
 
   return (
-    <figure className="my-8 space-y-2">
-      <div className="relative aspect-video w-full overflow-hidden rounded-[2px] border border-[rgba(213,255,64,0.18)] bg-[#050505]">
+    <figure className="tbl">
+      <div className="video">
         <iframe
           src={embedUrl}
-          title={value.caption || "Embedded Video"}
+          title={value.caption || "Embedded video"}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
-          className="absolute inset-0 h-full w-full border-0"
+          loading="lazy"
         />
       </div>
       {value.caption && (
-        <figcaption className="text-center font-mono text-xs text-[var(--color-text-secondary)] italic">
+        <figcaption className="muted" style={{ fontSize: 14, marginTop: 12 }}>
           {value.caption}
         </figcaption>
       )}

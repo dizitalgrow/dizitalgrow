@@ -1,226 +1,112 @@
 "use client";
 
-import React, { useState } from "react";
-import {
-  Share2,
-  Link as LinkIcon,
-  Check,
-  MessageCircle,
-} from "lucide-react";
-import {
-  LinkedInIcon,
-  XIcon,
-  FacebookIcon,
-} from "@/components/ui/Icons";
+import { useEffect, useState } from "react";
 
 interface SocialShareProps {
   url: string;
   title: string;
-  description?: string;
-  variant?: "desktop-vertical" | "mobile-horizontal" | "inline";
+  /** "row" shows labelled pill buttons; "icons" shows a column of round logo buttons. */
+  variant?: "row" | "icons";
 }
 
-export function SocialShareButtons({
-  url,
-  title,
-  description = "",
-  variant = "desktop-vertical",
-}: SocialShareProps) {
-  const [copied, setCopied] = useState(false);
+const LOGOS = {
+  linkedin: (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style={{ color: "#0A66C2" }}>
+      <path
+        fill="currentColor"
+        d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.66 4.8 6.13V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4V9.75Z"
+      />
+    </svg>
+  ),
+  whatsapp: (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style={{ color: "#1FA855" }}>
+      <path
+        fill="currentColor"
+        d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"
+      />
+    </svg>
+  ),
+  x: (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style={{ color: "#0A0A0A" }}>
+      <path
+        fill="currentColor"
+        d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"
+      />
+    </svg>
+  ),
+  facebook: (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style={{ color: "#1877F2" }}>
+      <path
+        fill="currentColor"
+        d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3Z"
+      />
+    </svg>
+  ),
+  link: (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+      <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1" />
+      <path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" />
+    </svg>
+  ),
+};
 
-  const encodedUrl = encodeURIComponent(url);
-  const encodedTitle = encodeURIComponent(title);
+/** Share links (LinkedIn, WhatsApp, X, Facebook) plus a copy-link button. */
+export function SocialShareButtons({ url, title, variant = "row" }: SocialShareProps) {
+  const [isCopied, setIsCopied] = useState(false);
 
-  const shareLinks = {
-    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-    x: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}&via=dizitalgrow`,
-    whatsapp: `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`,
-    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-  };
+  useEffect(() => {
+    if (!isCopied) return;
+    const timer = window.setTimeout(() => setIsCopied(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [isCopied]);
 
-  const handleCopyLink = async () => {
+  const u = encodeURIComponent(url);
+  const t = encodeURIComponent(title);
+  const links = [
+    { key: "linkedin", label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+    { key: "whatsapp", label: "WhatsApp", href: `https://api.whatsapp.com/send?text=${t}%20${u}` },
+    { key: "x", label: "X", href: `https://twitter.com/intent/tweet?text=${t}&url=${u}` },
+    { key: "facebook", label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  ] as const;
+
+  const copy = async () => {
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(url);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2500);
-      }
+      await navigator.clipboard.writeText(url);
+      setIsCopied(true);
     } catch {
-      // Fallback if clipboard API is restricted
-      setCopied(false);
+      setIsCopied(false);
     }
   };
 
-  const handleNativeShare = async () => {
-    if (typeof navigator !== "undefined" && navigator.share) {
-      try {
-        await navigator.share({
-          title,
-          text: description || title,
-          url,
-        });
-      } catch {
-        // User cancelled or share failed, fallback
-      }
-    } else {
-      handleCopyLink();
-    }
-  };
+  const isIcons = variant === "icons";
+  const copyLabel = isCopied ? "Link copied" : "Copy link";
 
-  const canNativeShare =
-    typeof navigator !== "undefined" && typeof navigator.share === "function";
-
-  if (variant === "desktop-vertical") {
-    return (
-      <aside
-        aria-label="Share article"
-        className="hidden lg:flex flex-col items-center gap-2 sticky top-28 z-20 py-3 px-1.5 bg-[#0A0A0A] border border-[rgba(213,255,64,0.18)] rounded-[2px]"
-      >
-        <span className="font-mono text-[9px] uppercase tracking-widest text-[#B0B0B0] font-bold py-1">
-          SHARE
-        </span>
-
-        {/* LinkedIn */}
-        <a
-          href={shareLinks.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Share this article on LinkedIn"
-          className="h-9 w-9 flex items-center justify-center rounded-[2px] bg-[#141414] text-[#B0B0B0] hover:text-[#D5FF40] hover:bg-[#1a1a1a] border border-transparent hover:border-[rgba(213,255,64,0.3)] transition-colors focus-cyber"
-        >
-          <LinkedInIcon className="h-4 w-4" />
-        </a>
-
-        {/* X / Twitter */}
-        <a
-          href={shareLinks.x}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Share this article on X"
-          className="h-9 w-9 flex items-center justify-center rounded-[2px] bg-[#141414] text-[#B0B0B0] hover:text-[#D5FF40] hover:bg-[#1a1a1a] border border-transparent hover:border-[rgba(213,255,64,0.3)] transition-colors focus-cyber"
-        >
-          <XIcon className="h-4 w-4" />
-        </a>
-
-        {/* WhatsApp */}
-        <a
-          href={shareLinks.whatsapp}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Share this article on WhatsApp"
-          className="h-9 w-9 flex items-center justify-center rounded-[2px] bg-[#141414] text-[#B0B0B0] hover:text-[#D5FF40] hover:bg-[#1a1a1a] border border-transparent hover:border-[rgba(213,255,64,0.3)] transition-colors focus-cyber"
-        >
-          <MessageCircle className="h-4 w-4" />
-        </a>
-
-        {/* Facebook */}
-        <a
-          href={shareLinks.facebook}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Share this article on Facebook"
-          className="h-9 w-9 flex items-center justify-center rounded-[2px] bg-[#141414] text-[#B0B0B0] hover:text-[#D5FF40] hover:bg-[#1a1a1a] border border-transparent hover:border-[rgba(213,255,64,0.3)] transition-colors focus-cyber"
-        >
-          <FacebookIcon className="h-4 w-4" />
-        </a>
-
-        {/* Copy Link */}
-        <button
-          type="button"
-          onClick={handleCopyLink}
-          aria-label="Copy article link to clipboard"
-          className={`h-9 w-9 flex items-center justify-center rounded-[2px] transition-colors focus-cyber ${
-            copied
-              ? "bg-[#D5FF40] text-[#050505]"
-              : "bg-[#141414] text-[#B0B0B0] hover:text-[#D5FF40] hover:bg-[#1a1a1a] border border-transparent hover:border-[rgba(213,255,64,0.3)]"
-          }`}
-          title={copied ? "Link Copied!" : "Copy Link"}
-        >
-          {copied ? <Check className="h-4 w-4" /> : <LinkIcon className="h-4 w-4" />}
-        </button>
-
-        {copied && (
-          <span className="font-mono text-[8px] uppercase tracking-wider text-[#D5FF40] font-bold text-center">
-            COPIED
-          </span>
-        )}
-      </aside>
-    );
-  }
-
-  // Mobile or inline presentation
   return (
-    <div
-      aria-label="Share article"
-      className="flex flex-wrap items-center gap-2 py-3 px-3 bg-[#0A0A0A] border border-[rgba(213,255,64,0.18)] rounded-[2px]"
-    >
-      <span className="font-mono text-xs uppercase tracking-wider text-[#B0B0B0] font-bold mr-1 flex items-center gap-1.5">
-        <Share2 className="h-3.5 w-3.5 text-[#D5FF40]" />
-        Share
-      </span>
-
-      {canNativeShare && (
-        <button
-          type="button"
-          onClick={handleNativeShare}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold uppercase tracking-wider bg-[#D5FF40] text-[#050505] rounded-[2px] hover:bg-[#c2ea36] transition-colors focus-cyber min-h-[44px]"
+    <div className={`share${isIcons ? " col" : ""}`}>
+      {links.map((link) => (
+        <a
+          key={link.key}
+          className={`sbtn${isIcons ? " ic" : ""}`}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Share on ${link.label}`}
+          title={isIcons ? `Share on ${link.label}` : undefined}
         >
-          <Share2 className="h-3.5 w-3.5" />
-          <span>Share</span>
-        </button>
-      )}
-
-      <a
-        href={shareLinks.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Share on LinkedIn"
-        className="h-11 w-11 flex items-center justify-center rounded-[2px] bg-[#141414] text-[#B0B0B0] hover:text-[#D5FF40] border border-[rgba(213,255,64,0.15)] transition-colors focus-cyber"
-      >
-        <LinkedInIcon className="h-4 w-4" />
-      </a>
-
-      <a
-        href={shareLinks.whatsapp}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Share on WhatsApp"
-        className="h-11 w-11 flex items-center justify-center rounded-[2px] bg-[#141414] text-[#B0B0B0] hover:text-[#D5FF40] border border-[rgba(213,255,64,0.15)] transition-colors focus-cyber"
-      >
-        <MessageCircle className="h-4 w-4" />
-      </a>
-
-      <a
-        href={shareLinks.x}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Share on X"
-        className="h-11 w-11 flex items-center justify-center rounded-[2px] bg-[#141414] text-[#B0B0B0] hover:text-[#D5FF40] border border-[rgba(213,255,64,0.15)] transition-colors focus-cyber"
-      >
-        <XIcon className="h-4 w-4" />
-      </a>
-
+          {LOGOS[link.key]}
+          {!isIcons && link.label}
+        </a>
+      ))}
       <button
         type="button"
-        onClick={handleCopyLink}
-        aria-label="Copy link"
-        className={`h-11 px-3 flex items-center gap-1.5 rounded-[2px] font-mono text-xs uppercase tracking-wider transition-colors focus-cyber ${
-          copied
-            ? "bg-[#D5FF40] text-[#050505] font-bold"
-            : "bg-[#141414] text-[#B0B0B0] hover:text-white border border-[rgba(213,255,64,0.15)]"
-        }`}
+        className={`sbtn${isIcons ? " ic" : ""}`}
+        onClick={copy}
+        data-copied={isCopied}
+        aria-label={isIcons ? copyLabel : undefined}
+        title={isIcons ? copyLabel : undefined}
       >
-        {copied ? (
-          <>
-            <Check className="h-4 w-4 text-[#050505]" />
-            <span className="font-bold">Copied!</span>
-          </>
-        ) : (
-          <>
-            <LinkIcon className="h-4 w-4" />
-            <span>Copy Link</span>
-          </>
-        )}
+        {LOGOS.link}
+        {!isIcons && <span aria-live="polite">{copyLabel}</span>}
       </button>
     </div>
   );

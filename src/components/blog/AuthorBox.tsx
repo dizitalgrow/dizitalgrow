@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { urlFor, isRealAuthor, type SanityAuthor } from "@/lib/sanity";
 
 interface AuthorProps {
@@ -12,85 +13,63 @@ function hasImage(author?: SanityAuthor | null) {
   return Boolean(asset?._ref || asset?._id || asset?.url);
 }
 
-/** Compact byline under the post title. */
+function Avatar({ author, name }: { author?: SanityAuthor | null; name: string }) {
+  const photoUrl =
+    isRealAuthor(author) && hasImage(author)
+      ? urlFor(author.photo!).width(120).height(120).fit("crop").auto("format").url()
+      : null;
+  return (
+    <span className="avatar" aria-hidden={photoUrl ? undefined : true}>
+      {photoUrl ? (
+        <Image src={photoUrl} alt={author?.photo?.alt || name} width={48} height={48} unoptimized />
+      ) : (
+        name.charAt(0).toUpperCase()
+      )}
+    </span>
+  );
+}
+
+/** Byline under the post title. */
 export function AuthorByline({ author, fallbackName }: AuthorProps) {
   const real = isRealAuthor(author);
-  const name = real ? author.name : fallbackName || "DizitalGrow Editorial";
-  const photoUrl = real && hasImage(author) ? urlFor(author.photo!).width(80).height(80).fit("crop").auto("format").url() : null;
+  const name = real ? author.name : fallbackName || "Dizital Grow Editorial";
 
   return (
-    <div className="flex items-center gap-3 text-xs font-mono">
-      {photoUrl ? (
-        <Image
-          src={photoUrl}
-          alt={author?.photo?.alt || name}
-          width={32}
-          height={32}
-          className="h-8 w-8 rounded-[2px] border border-[rgba(213,255,64,0.25)] object-cover"
-        />
-      ) : (
-        <span
-          aria-hidden="true"
-          className="flex h-8 w-8 items-center justify-center rounded-[2px] bg-[#141414] border border-[rgba(213,255,64,0.25)] font-display text-xs font-bold text-[#D5FF40]"
-        >
-          {name.charAt(0).toUpperCase()}
-        </span>
-      )}
+    <div className="row g2" style={{ flexWrap: "nowrap" }}>
+      <Avatar author={author} name={name} />
       <div>
-        <span className="text-[var(--color-text-primary)] font-bold block">By {name}</span>
-        {real && author.designation && (
-          <span className="text-[10px] uppercase tracking-wider text-[#B0B0B0]">{author.designation}</span>
-        )}
+        <p style={{ font: "600 15px var(--font-body)", color: "#0A0A0A", margin: 0 }}>By {name}</p>
+        <p className="mono muted" style={{ margin: 0 }}>
+          {real && author.designation ? author.designation : "Reviewed by the DizitalGrow team"}
+        </p>
       </div>
     </div>
   );
 }
 
-/** Author box at the end of a post. Shows the full profile only for real author documents. */
+/** Author box near the end of a post. Shows the full profile only for real author documents. */
 export function AuthorBox({ author, fallbackName }: AuthorProps) {
   const real = isRealAuthor(author);
-  const name = real ? author.name : fallbackName || "DizitalGrow Editorial";
+  const name = real ? author.name : fallbackName || "Dizital Grow Editorial";
   const bio = real
     ? author.bio
-    : "Written by the DizitalGrow team. We cite our sources at the end of every post and update guides when the platforms change.";
-  const photoUrl = real && hasImage(author) ? urlFor(author.photo!).width(160).height(160).fit("crop").auto("format").url() : null;
+    : "Written by the DizitalGrow team. We cite sources at the end of every post and update guides when the platforms change.";
 
   return (
-    <section
-      aria-labelledby="author-box-heading"
-      className="border border-[rgba(213,255,64,0.18)] bg-[#0A0A0A] p-5 sm:p-6 rounded-[2px] flex gap-4 items-start"
-    >
-      {photoUrl && (
-        <Image
-          src={photoUrl}
-          alt={author?.photo?.alt || name}
-          width={64}
-          height={64}
-          className="h-16 w-16 shrink-0 rounded-[2px] border border-[rgba(213,255,64,0.25)] object-cover"
-        />
-      )}
-      <div className="space-y-2 min-w-0">
-        <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#D5FF40] font-bold block">
-          {"// About the author"}
-        </span>
-        <h2 id="author-box-heading" className="font-display text-base font-bold uppercase tracking-tight text-[var(--color-text-primary)]">
-          {name}
-        </h2>
-        {real && author.designation && (
-          <p className="text-xs font-mono text-[#B0B0B0]">{author.designation}</p>
-        )}
-        {bio && <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{bio}</p>}
+    <div className="author">
+      <Avatar author={author} name={name} />
+      <div>
+        <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>{name}</p>
+        {real && author.designation && <p className="mono muted">{author.designation}</p>}
+        <p className="muted" style={{ fontSize: 15, marginTop: 4 }}>
+          {bio} <Link href="/blog/editorial-policy">Editorial policy</Link>
+        </p>
         {real && author.linkedinUrl && (
-          <a
-            href={author.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center text-xs font-mono font-bold uppercase tracking-wider text-[#D5FF40] hover:underline focus-cyber"
-          >
-            LinkedIn profile
+          <a href={author.linkedinUrl} target="_blank" rel="noopener noreferrer" className="mono">
+            LinkedIn profile ↗
           </a>
         )}
       </div>
-    </section>
+    </div>
   );
 }
