@@ -209,7 +209,7 @@ export function QrCodeGeneratorTool() {
             />
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-[#52525B]">
+          <div className="flex items-center gap-2 text-xs font-mono text-[#A1A1AA]">
             <span>Point any smartphone camera or Google Lens to scan instantly</span>
           </div>
         </div>

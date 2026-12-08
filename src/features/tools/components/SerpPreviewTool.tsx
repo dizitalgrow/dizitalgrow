@@ -109,7 +109,7 @@ export function SerpPreviewTool() {
           <div className="space-y-1.5 font-sans">
             {/* Top Favicon + Breadcrumb */}
             <div className="flex items-center gap-2 text-xs text-[#202124]">
-              <div className="h-5 w-5 rounded-full bg-[#FAFAFA] border border-gray-300 flex items-center justify-center text-[10px] font-bold text-[#65A30D]">
+              <div className="h-5 w-5 rounded-full bg-[#FAFAFA] border border-gray-300 flex items-center justify-center text-[10px] font-bold text-[#4D7C0F]">
                 DG
               </div>
               <div className="flex flex-col leading-tight truncate">
