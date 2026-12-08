@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { calculateDiscount } from "../logic/discount";
+import { NumberInput } from "./NumberInput";
 
 export function DiscountCalculatorTool() {
   const [originalPrice, setOriginalPrice] = useState(4999);
@@ -30,10 +31,10 @@ export function DiscountCalculatorTool() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Original List Price (₹)
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={originalPrice}
-            onChange={(e) => setOriginalPrice(Number(e.target.value))}
+            onValueChange={setOriginalPrice}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono text-base font-bold"
           />
         </div>
@@ -42,10 +43,10 @@ export function DiscountCalculatorTool() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Primary Discount (%)
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={discountPercent}
-            onChange={(e) => setDiscountPercent(Number(e.target.value))}
+            onValueChange={setDiscountPercent}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono text-base font-bold"
           />
         </div>
@@ -88,10 +89,10 @@ export function DiscountCalculatorTool() {
 
         {enableCoupon && (
           <div className="max-w-xs pt-1">
-            <input
-              type="number"
+            <NumberInput
+              min={0}
               value={additionalCouponPercent}
-              onChange={(e) => setAdditionalCouponPercent(Number(e.target.value))}
+              onValueChange={setAdditionalCouponPercent}
               placeholder="Coupon %"
               className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
             />

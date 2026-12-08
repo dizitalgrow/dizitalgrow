@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { NumberInput } from "./NumberInput";
 
 interface LineItem {
   id: string;
@@ -213,7 +214,7 @@ export function InvoiceGenerator() {
                 key={item.id}
                 className="grid grid-cols-12 gap-2 items-center bg-white p-2 rounded-[2px] border border-[#E4E4E7]"
               >
-                <div className="col-span-6">
+                <div className="col-span-12 sm:col-span-5">
                   <input
                     type="text"
                     value={item.description}
@@ -224,29 +225,25 @@ export function InvoiceGenerator() {
                     placeholder="Description"
                   />
                 </div>
-                <div className="col-span-2">
-                  <input
-                    type="number"
+                <div className="col-span-3 sm:col-span-2">
+                  <NumberInput
+                    min={0}
                     value={item.quantity}
-                    onChange={(e) =>
-                      updateItem(item.id, "quantity", Number(e.target.value))
-                    }
+                    onValueChange={(value) => updateItem(item.id, "quantity", value)}
                     className="w-full bg-transparent text-xs text-[#0A0A0A] outline-none px-2 py-1 text-right font-mono"
                     placeholder="Qty"
                   />
                 </div>
-                <div className="col-span-3">
-                  <input
-                    type="number"
+                <div className="col-span-6 sm:col-span-3">
+                  <NumberInput
+                    min={0}
                     value={item.rate}
-                    onChange={(e) =>
-                      updateItem(item.id, "rate", Number(e.target.value))
-                    }
+                    onValueChange={(value) => updateItem(item.id, "rate", value)}
                     className="w-full bg-transparent text-xs text-[#0A0A0A] outline-none px-2 py-1 text-right font-mono"
                     placeholder="Rate"
                   />
                 </div>
-                <div className="col-span-1 text-center">
+                <div className="col-span-3 sm:col-span-2 text-center">
                   <button
                     type="button"
                     onClick={() => removeItem(item.id)}
@@ -278,19 +275,19 @@ export function InvoiceGenerator() {
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-[#52525B]">Tax / GST Rate (%):</span>
-              <input
-                type="number"
+              <NumberInput
+                min={0}
                 value={taxPercent}
-                onChange={(e) => setTaxPercent(Number(e.target.value))}
+                onValueChange={setTaxPercent}
                 className="w-24 bg-white border border-[#E4E4E7] rounded-[2px] px-2 py-1 text-xs text-[#0A0A0A] text-right outline-none font-mono"
               />
             </div>
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-[#52525B]">Flat Discount (₹):</span>
-              <input
-                type="number"
+              <NumberInput
+                min={0}
                 value={discountAmount}
-                onChange={(e) => setDiscountAmount(Number(e.target.value))}
+                onValueChange={setDiscountAmount}
                 className="w-24 bg-white border border-[#E4E4E7] rounded-[2px] px-2 py-1 text-xs text-[#0A0A0A] text-right outline-none font-mono"
               />
             </div>

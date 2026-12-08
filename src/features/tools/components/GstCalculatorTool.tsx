@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { calculateGst } from "../logic/gst";
+import { NumberInput } from "./NumberInput";
 
 export function GstCalculatorTool() {
   const [amount, setAmount] = useState(10000);
@@ -26,12 +27,12 @@ export function GstCalculatorTool() {
           <label htmlFor="gst-amount" className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Amount (INR ₹)
           </label>
-          <input
+          <NumberInput
+            min={0}
             id="gst-amount"
-            type="number"
             inputMode="decimal"
             value={amount}
-            onChange={(e) => setAmount(Number(e.target.value))}
+            onValueChange={setAmount}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono text-base font-bold"
           />
         </div>
@@ -88,12 +89,12 @@ export function GstCalculatorTool() {
             </button>
           ))}
           <div className="relative">
-            <input
-              type="number"
+            <NumberInput
+              min={0}
               aria-label="Custom GST rate in percent"
               placeholder="Custom %"
               value={gstRate}
-              onChange={(e) => setGstRate(Number(e.target.value))}
+              onValueChange={setGstRate}
               className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-2 py-2 text-xs text-[#0A0A0A] text-center font-mono outline-none focus:border-[#0A0A0A]"
             />
           </div>

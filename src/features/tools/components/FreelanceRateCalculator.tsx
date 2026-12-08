@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { NumberInput } from "./NumberInput";
 
 export function FreelanceRateCalculator() {
   const [targetAnnualIncome, setTargetAnnualIncome] = useState(1200000); // 12 Lakhs INR
@@ -10,13 +11,18 @@ export function FreelanceRateCalculator() {
   const [billableHoursPerWeek, setBillableHoursPerWeek] = useState(25); // Realistic billable hours
 
   // Calculations
-  const workingWeeks = Math.max(1, 52 - weeksOff);
-  const totalBillableHoursPerYear = workingWeeks * billableHoursPerWeek;
+  // Keep every input in a range the formula can handle (tax of 100% or more
+  // would divide by zero or turn the result negative).
+  const safeIncome = Math.max(0, targetAnnualIncome);
+  const safeExpenses = Math.max(0, annualExpenses);
+  const safeTax = Math.min(80, Math.max(0, taxPercent));
+  const workingWeeks = Math.max(1, 52 - Math.max(0, weeksOff));
+  const totalBillableHoursPerYear = workingWeeks * Math.max(0, billableHoursPerWeek);
 
   // Total gross revenue needed before tax:
   // Net income = Gross * (1 - tax) - Expenses  =>  Gross = (Net + Expenses) / (1 - tax)
   const requiredGrossRevenue =
-    (targetAnnualIncome + annualExpenses) / (1 - taxPercent / 100);
+    (safeIncome + safeExpenses) / (1 - safeTax / 100);
 
   const hourlyRate =
     totalBillableHoursPerYear > 0
@@ -33,10 +39,10 @@ export function FreelanceRateCalculator() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Target Take-Home Annual Income (₹)
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={targetAnnualIncome}
-            onChange={(e) => setTargetAnnualIncome(Number(e.target.value))}
+            onValueChange={setTargetAnnualIncome}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
           <span className="text-[10px] text-[#71717A] font-mono mt-0.5 block">
@@ -48,10 +54,10 @@ export function FreelanceRateCalculator() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Annual Business Expenses (₹)
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={annualExpenses}
-            onChange={(e) => setAnnualExpenses(Number(e.target.value))}
+            onValueChange={setAnnualExpenses}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
           <span className="text-[10px] text-[#71717A] font-mono mt-0.5 block">
@@ -63,10 +69,10 @@ export function FreelanceRateCalculator() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Estimated Tax Rate (%)
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={taxPercent}
-            onChange={(e) => setTaxPercent(Number(e.target.value))}
+            onValueChange={setTaxPercent}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
           <span className="text-[10px] text-[#71717A] font-mono mt-0.5 block">
@@ -78,10 +84,10 @@ export function FreelanceRateCalculator() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Weeks Off / Holidays (Weeks)
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={weeksOff}
-            onChange={(e) => setWeeksOff(Number(e.target.value))}
+            onValueChange={setWeeksOff}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
           <span className="text-[10px] text-[#71717A] font-mono mt-0.5 block">
@@ -93,10 +99,10 @@ export function FreelanceRateCalculator() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Billable Hours / Week (Hours)
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={billableHoursPerWeek}
-            onChange={(e) => setBillableHoursPerWeek(Number(e.target.value))}
+            onValueChange={setBillableHoursPerWeek}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
           <span className="text-[10px] text-[#71717A] font-mono mt-0.5 block">

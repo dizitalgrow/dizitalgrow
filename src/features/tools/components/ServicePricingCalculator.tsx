@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { NumberInput } from "./NumberInput";
 
 export function ServicePricingCalculator() {
   const [estimatedHours, setEstimatedHours] = useState(60);
@@ -26,10 +27,10 @@ export function ServicePricingCalculator() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Estimated Project Hours
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={estimatedHours}
-            onChange={(e) => setEstimatedHours(Number(e.target.value))}
+            onValueChange={setEstimatedHours}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
           <span className="text-[10px] text-[#71717A] font-mono mt-0.5 block">
@@ -41,10 +42,10 @@ export function ServicePricingCalculator() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Internal Hourly Labor Cost (₹)
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={hourlyLaborRate}
-            onChange={(e) => setHourlyLaborRate(Number(e.target.value))}
+            onValueChange={setHourlyLaborRate}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
           <span className="text-[10px] text-[#71717A] font-mono mt-0.5 block">
@@ -56,10 +57,10 @@ export function ServicePricingCalculator() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Direct Third-Party Costs (₹)
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={directCosts}
-            onChange={(e) => setDirectCosts(Number(e.target.value))}
+            onValueChange={setDirectCosts}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
           <span className="text-[10px] text-[#71717A] font-mono mt-0.5 block">
@@ -71,10 +72,10 @@ export function ServicePricingCalculator() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Overhead Allocation (%)
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={overheadPercent}
-            onChange={(e) => setOverheadPercent(Number(e.target.value))}
+            onValueChange={setOverheadPercent}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
           <span className="text-[10px] text-[#71717A] font-mono mt-0.5 block">
@@ -86,10 +87,10 @@ export function ServicePricingCalculator() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Target Profit Margin (%)
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={profitMarginPercent}
-            onChange={(e) => setProfitMarginPercent(Number(e.target.value))}
+            onValueChange={setProfitMarginPercent}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
           <span className="text-[10px] text-[#71717A] font-mono mt-0.5 block">
@@ -101,10 +102,10 @@ export function ServicePricingCalculator() {
           <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
             Scope Creep Buffer (%)
           </label>
-          <input
-            type="number"
+          <NumberInput
+            min={0}
             value={scopeBufferPercent}
-            onChange={(e) => setScopeBufferPercent(Number(e.target.value))}
+            onValueChange={setScopeBufferPercent}
             className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2.5 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none"
           />
           <span className="text-[10px] text-[#71717A] font-mono mt-0.5 block">

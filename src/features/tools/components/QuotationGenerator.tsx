@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { NumberInput } from "./NumberInput";
 
 interface QuoteItem {
   id: string;
@@ -214,7 +215,7 @@ export function QuotationGenerator() {
                 key={item.id}
                 className="grid grid-cols-12 gap-2 items-center bg-white p-2 rounded-[2px] border border-[#E4E4E7]"
               >
-                <div className="col-span-7">
+                <div className="col-span-12 sm:col-span-6">
                   <input
                     type="text"
                     value={item.scopeItem}
@@ -225,7 +226,7 @@ export function QuotationGenerator() {
                     placeholder="Deliverable Description"
                   />
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-3 sm:col-span-2">
                   <input
                     type="text"
                     value={item.timeline}
@@ -236,18 +237,16 @@ export function QuotationGenerator() {
                     placeholder="Timeline"
                   />
                 </div>
-                <div className="col-span-2">
-                  <input
-                    type="number"
+                <div className="col-span-6 sm:col-span-2">
+                  <NumberInput
+                    min={0}
                     value={item.cost}
-                    onChange={(e) =>
-                      updateItem(item.id, "cost", Number(e.target.value))
-                    }
+                    onValueChange={(value) => updateItem(item.id, "cost", value)}
                     className="w-full bg-transparent text-xs text-[#0A0A0A] outline-none px-2 py-1 text-right font-mono"
                     placeholder="Cost"
                   />
                 </div>
-                <div className="col-span-1 text-center">
+                <div className="col-span-3 sm:col-span-2 text-center">
                   <button
                     type="button"
                     onClick={() => removeItem(item.id)}

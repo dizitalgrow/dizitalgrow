@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { NumberInput } from "./NumberInput";
 import {
   calculatePercentageOf,
   calculateWhatPercentIs,
@@ -89,10 +90,9 @@ export function PercentageCalculatorTool() {
               <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
                 What is (Percentage %):
               </label>
-              <input
-                type="number"
+              <NumberInput
                 value={p1}
-                onChange={(e) => setP1(Number(e.target.value))}
+                onValueChange={setP1}
                 className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
               />
             </div>
@@ -100,10 +100,9 @@ export function PercentageCalculatorTool() {
               <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
                 Of Total (Number):
               </label>
-              <input
-                type="number"
+              <NumberInput
                 value={y1}
-                onChange={(e) => setY1(Number(e.target.value))}
+                onValueChange={setY1}
                 className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
               />
             </div>
@@ -116,10 +115,9 @@ export function PercentageCalculatorTool() {
               <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
                 Part (Number X):
               </label>
-              <input
-                type="number"
+              <NumberInput
                 value={x2}
-                onChange={(e) => setX2(Number(e.target.value))}
+                onValueChange={setX2}
                 className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
               />
             </div>
@@ -127,10 +125,9 @@ export function PercentageCalculatorTool() {
               <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
                 Total (Number Y):
               </label>
-              <input
-                type="number"
+              <NumberInput
                 value={y2}
-                onChange={(e) => setY2(Number(e.target.value))}
+                onValueChange={setY2}
                 className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
               />
             </div>
@@ -143,10 +140,9 @@ export function PercentageCalculatorTool() {
               <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
                 Initial Value (From):
               </label>
-              <input
-                type="number"
+              <NumberInput
                 value={fromX}
-                onChange={(e) => setFromX(Number(e.target.value))}
+                onValueChange={setFromX}
                 className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
               />
             </div>
@@ -154,10 +150,9 @@ export function PercentageCalculatorTool() {
               <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
                 Final Value (To):
               </label>
-              <input
-                type="number"
+              <NumberInput
                 value={toY}
-                onChange={(e) => setToY(Number(e.target.value))}
+                onValueChange={setToY}
                 className="w-full bg-white border border-[#E4E4E7] rounded-[2px] px-3.5 py-2 text-xs text-[#0A0A0A] focus:border-[#0A0A0A] outline-none font-mono"
               />
             </div>
