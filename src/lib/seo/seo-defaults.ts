@@ -46,6 +46,9 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
     googleVerification: "",
     bingVerification: "",
     globalKeywords: [
+      "DizitalGrow",
+      "Dizital Grow",
+      "dizitalgrow.in",
       "best website making company in India",
       "who builds the best business websites in India",
       "best web development agency India",
@@ -600,7 +603,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
   schema: {
     organizationType: "ProfessionalService",
     name: "DizitalGrow",
-    alternateName: "DizitalGrow — Web Development & Digital Marketing Agency",
+    alternateName: "Dizital Grow",
     description:
       "Websites, web and mobile apps, Meta Ads, Google Ads, Technical & AI SEO, and server-side conversion tracking for growing Indian businesses.",
     serviceTypes: [
