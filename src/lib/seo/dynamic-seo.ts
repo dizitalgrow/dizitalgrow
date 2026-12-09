@@ -57,12 +57,7 @@ function mergeSettings(raw: Partial<SeoSettings> | null | undefined): SeoSetting
 }
 
 export async function getDynamicSeoSettings(): Promise<SeoSettings> {
-  // 1. In-memory hot cache (instant reflection after save in same instance)
-  if (globalForSeo.__dgSeoSettings) {
-    return globalForSeo.__dgSeoSettings;
-  }
-
-  // 2. Sanity CMS persistence (if SANITY_API_TOKEN is configured)
+  // 1. Sanity CMS persistence (always read fresh when SANITY_API_TOKEN is configured)
   const sanityWrite = getSanityWriteClient();
   if (sanityWrite) {
     try {
@@ -71,13 +66,16 @@ export async function getDynamicSeoSettings(): Promise<SeoSettings> {
         { id: SANITY_DOC_ID }
       );
       if (doc?.payload) {
-        const parsed = mergeSettings(JSON.parse(doc.payload) as Partial<SeoSettings>);
-        globalForSeo.__dgSeoSettings = parsed;
-        return parsed;
+        return mergeSettings(JSON.parse(doc.payload) as Partial<SeoSettings>);
       }
     } catch {
-      // Fall through to filesystem
+      // Fall through to local/tmp fallback
     }
+  }
+
+  // 2. In-memory hot cache (for local / single-instance fallback without Sanity)
+  if (globalForSeo.__dgSeoSettings) {
+    return globalForSeo.__dgSeoSettings;
   }
 
   // 3. /tmp override (serverless writable fallback)
