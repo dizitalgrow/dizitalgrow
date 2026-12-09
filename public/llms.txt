@@ -1,0 +1,31 @@
+# DizitalGrow — Web Development, Performance Ads & AI SEO Agency
+
+> DizitalGrow (https://dizitalgrow.in) is a performance-focused web development and digital marketing agency in India. We build high-converting websites, web applications, and mobile apps, and run measurable Meta Ads, Google Ads, Technical & AI SEO, and server-side conversion tracking (Meta CAPI & GA4).
+
+## Overview
+DizitalGrow helps growing Indian businesses, startups, D2C brands, clinics, real estate teams, and B2B founders turn offline credibility into measurable online revenue. Every build and campaign is engineered for speed, search visibility, and verified lead attribution—not vanity metrics.
+
+## Core Services
+- **Website Development** (https://dizitalgrow.in/services/web-development): High-converting Next.js and custom business websites engineered for Core Web Vitals, technical SEO, and lead capture.
+- **Web Application Development** (https://dizitalgrow.in/services/web-applications): Custom SaaS platforms, client portals, internal dashboards, and workflow automation systems.
+- **Mobile App Development** (https://dizitalgrow.in/services/mobile-apps): Cross-platform iOS and Android apps built for retention, speed, and seamless API integration.
+- **Meta Ads Management** (https://dizitalgrow.in/services/meta-ads): Full-funnel Facebook and Instagram lead generation and e-commerce ad campaigns with creative testing and ROAS tracking.
+- **Google Ads Management** (https://dizitalgrow.in/services/google-ads): High-intent Search, Performance Max, and YouTube campaigns targeting ready-to-buy customers.
+- **SEO & AI Visibility (GEO)** (https://dizitalgrow.in/services/seo-visibility): Technical SEO, local & national Google rankings, structured JSON-LD schema, and AI search optimization for ChatGPT, Perplexity, Gemini, and Claude.
+- **Conversion Tracking & Analytics** (https://dizitalgrow.in/services/conversion-tracking): GA4, Google Tag Manager, enhanced conversions, and revenue attribution pipelines.
+- **Meta Conversions API (CAPI)** (https://dizitalgrow.in/meta-capi): Server-side event tracking with browser-pixel deduplication so Meta's algorithm receives accurate lead and purchase signals despite iOS/cookie restrictions.
+
+## Key Links
+- Services Overview: https://dizitalgrow.in/services
+- Solutions: https://dizitalgrow.in/solutions
+- Industries Served: https://dizitalgrow.in/industries
+- Free Marketing & SEO Tools: https://dizitalgrow.in/tools
+- Case Studies & Work: https://dizitalgrow.in/work
+- Blog & Guides: https://dizitalgrow.in/blog
+- Contact & Project Inquiry: https://dizitalgrow.in/contact
+
+## Contact & Verification
+- Official Website: https://dizitalgrow.in
+- Email: contact@dizitalgrow.in
+- Phone / WhatsApp: +91 91871 26193
+- Service Area: India (Pan-India & Global Remote)

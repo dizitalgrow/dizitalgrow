@@ -70,6 +70,7 @@ export function AdminSeoDashboard({
       });
       const data = (await res.json()) as {
         ok?: boolean;
+        storage?: "sanity" | "filesystem" | "tmp";
         settings?: SeoSettings;
         error?: string;
       };
@@ -85,7 +86,10 @@ export function AdminSeoDashboard({
       setIsDirty(false);
       setSaveMessage({
         type: "success",
-        text: "Saved & synced live metadata, JSON-LD schema, sitemap.xml, robots.txt, and /llms.txt.",
+        text:
+          data.storage === "tmp"
+            ? "Synced to active serverless instance (/tmp). Note: Add SANITY_API_TOKEN in Vercel Environment Variables so edits persist permanently across all serverless instances & redeploys."
+            : "Saved & synced live metadata, JSON-LD schema, sitemap.xml, robots.txt, and /llms.txt.",
       });
     } catch {
       setSaveMessage({
@@ -256,7 +260,14 @@ export function AdminSeoDashboard({
               </h1>
               <p className="text-xs text-[#555555]">
                 {settings.global.baseUrl} &bull; Last synced:{" "}
-                {new Date(settings.updatedAt).toLocaleString()}
+                <span suppressHydrationWarning>
+                  {new Intl.DateTimeFormat("en-IN", {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                    timeZone: "Asia/Kolkata",
+                  }).format(new Date(settings.updatedAt))}{" "}
+                  IST
+                </span>
               </p>
             </div>
 

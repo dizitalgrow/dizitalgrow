@@ -7,7 +7,7 @@ import { INDUSTRIES_DATA } from "@/constants/industries-data";
 import { TOOL_CATEGORIES, TOOLS_DATA } from "@/constants/tools-data";
 import { getDynamicSeoSettings, normalizePagePath } from "@/lib/seo/dynamic-seo";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 type Entry = MetadataRoute.Sitemap[number];
 

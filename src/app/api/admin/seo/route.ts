@@ -25,21 +25,30 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Missing settings payload." }, { status: 400 });
     }
 
-    const saved = await saveDynamicSeoSettings(body.settings);
+    const { settings: saved, storage } = await saveDynamicSeoSettings(body.settings);
 
-    // Revalidate root layout, sitemap, robots, and key service pages
+    // Revalidate root layout, sitemap, robots, llms endpoints, and all configured pages
     revalidatePath("/", "layout");
     revalidatePath("/");
     revalidatePath("/sitemap.xml");
     revalidatePath("/robots.txt");
+    revalidatePath("/llms.txt");
+    revalidatePath("/llms-full.txt");
     revalidatePath("/services");
     revalidatePath("/services/[slug]", "page");
     revalidatePath("/solutions/[slug]", "page");
     revalidatePath("/industries/[slug]", "page");
     revalidatePath("/meta-capi");
 
+    for (const page of saved.pages) {
+      if (page.path) {
+        revalidatePath(page.path);
+      }
+    }
+
     return NextResponse.json({
       ok: true,
+      storage,
       settings: saved,
       syncedAt: saved.updatedAt,
     });
