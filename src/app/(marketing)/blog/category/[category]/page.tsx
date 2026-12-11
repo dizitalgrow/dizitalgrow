@@ -39,8 +39,8 @@ export async function generateStaticParams() {
 
 /** Keep the title about 60 characters: drop "& Guides" for long category names. */
 function categoryTitle(name: string) {
-  const full = `${name} Articles & Guides | DizitalGrow`;
-  return full.length <= 60 ? full : `${name} Guides | DizitalGrow`;
+  const full = `${name} Guides for Small Business`;
+  return full.length <= 45 ? full : `${name} Guides`;
 }
 
 export async function generateMetadata({

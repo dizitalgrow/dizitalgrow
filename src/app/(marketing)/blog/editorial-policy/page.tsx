@@ -5,7 +5,7 @@ import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import Body from "@/content/editorial-policy";
 
 export const metadata: Metadata = {
-  title: "Editorial Policy & Standards | DizitalGrow",
+  title: "Editorial Policy: How We Check Our Guides",
   description:
     "Our editorial standards: rigorous research, multi-stage peer review, verified data citations, correction protocol, and human-verified AI assistance.",
   alternates: {

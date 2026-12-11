@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
+import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { getBlogPosts, getBlogPostsCount, getAllCategories } from "@/lib/sanity";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { BlogCta, CategoryChips, FeaturedPost } from "@/components/blog/BlogBits";
@@ -23,38 +23,22 @@ export async function generateMetadata({
 }: BlogPageProps): Promise<Metadata> {
   const resolvedParams = searchParams ? await searchParams : {};
   const currentPage = Number(resolvedParams.page) || 1;
-  const canonical =
-    currentPage > 1
-      ? `https://dizitalgrow.in/blog?page=${currentPage}`
-      : "https://dizitalgrow.in/blog";
-
-  return {
-    title:
-      currentPage > 1
-        ? `Blog & Digital Growth Articles — Page ${currentPage} | DizitalGrow`
-        : "Blog & Digital Growth Articles | DizitalGrow",
+  const baseMeta = await getDynamicPageSeo("/blog", {
+    title: "Small Business Marketing & Web Guides",
     description:
-      "Practical articles, frameworks, and tracking tutorials on website development, web apps, Google Ads, Meta Ads, GA4, and Meta Conversions API (CAPI).",
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      images: DEFAULT_OG_IMAGES,
-      title: "Blog & Digital Growth Articles | DizitalGrow",
-      description:
-        "Practical articles and insights on website development, web applications, Google Ads, Meta Ads, GA4 analytics, and Meta Conversions API (CAPI).",
-      url: canonical,
-      type: "website",
-      siteName: "DizitalGrow",
-      locale: "en_IN",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Blog & Digital Growth Articles | DizitalGrow",
-      description:
-        "Practical articles and insights on website development, web applications, Google Ads, Meta Ads, GA4 analytics, and Meta Conversions API (CAPI).",
-    },
-  };
+      "Plain guides for Indian small businesses on websites, Google Ads, Meta Ads, SEO, AI search and tracking. Every post cites its sources.",
+    path: "/blog",
+  });
+
+  if (currentPage > 1) {
+    return {
+      ...baseMeta,
+      title: `Small Business Marketing & Web Guides — Page ${currentPage}`,
+      alternates: { canonical: `https://dizitalgrow.in/blog?page=${currentPage}` },
+    };
+  }
+
+  return baseMeta;
 }
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {

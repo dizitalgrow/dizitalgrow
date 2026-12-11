@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { getBlogPosts } from "@/lib/sanity";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { HomeAiFaqJsonLd } from "@/components/seo/DynamicJsonLd";
 import { BlogCard } from "@/components/blog/BlogCard";
-import { faqPageJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
+import { websiteJsonLd } from "@/lib/seo/jsonld";
 import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
-import HomeBody, { faqs } from "@/content/home";
+import HomeBody from "@/content/home";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getDynamicPageSeo("/", {
@@ -23,7 +24,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={websiteJsonLd()} />
-      <JsonLd data={faqPageJsonLd(faqs)} />
+      <HomeAiFaqJsonLd />
       <HomeBody
         posts={
           posts.length > 0 ? (

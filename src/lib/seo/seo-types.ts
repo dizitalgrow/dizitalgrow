@@ -72,6 +72,9 @@ export interface SchemaSettings {
   name: string;
   alternateName: string;
   description: string;
+  logoUrl: string;
+  foundingDate: string;
+  founderName: string;
   serviceTypes: string[];
   priceRange: string;
   currency: string;

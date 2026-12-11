@@ -1,27 +1,17 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
+import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import Body from "@/content/tools/index";
 
-export const metadata: Metadata = {
-  title: "Free Online Tools: GST, SEO, Career & More | DizitalGrow",
-  description:
-    "Explore 24+ free browser-based tools for freelancers, marketers, creators, and developers. No login, zero ads, no server data collection. 100% free.",
-  alternates: {
-    canonical: "https://dizitalgrow.in/tools",
-  },
-  openGraph: {
-    images: DEFAULT_OG_IMAGES,
-    locale: "en_IN",
-    title: "Free Online Tools Directory | DizitalGrow",
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageSeo("/tools", {
+    title: "Free Online Tools: GST, SEO, Invoices & More",
     description:
-      "24 free client-side calculators, generators, and developer utilities. Fast, privacy-safe, and 100% free.",
-    url: "https://dizitalgrow.in/tools",
-    siteName: "DizitalGrow",
-    type: "website",
-  },
-};
+      "Free browser tools for business owners, freelancers, marketers and creators: GST calculator, invoice maker, SEO and social tools. No sign-up.",
+    path: "/tools",
+  });
+}
 
 export default function ToolsDirectoryPage() {
   return (

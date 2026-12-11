@@ -5,7 +5,7 @@ import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import Body from "@/content/privacy-policy";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | DizitalGrow",
+  title: "Privacy Policy",
   description:
     "Learn how DizitalGrow collects, utilizes, safeguards, and handles your data and privacy across our website, services, and free tools.",
   alternates: {

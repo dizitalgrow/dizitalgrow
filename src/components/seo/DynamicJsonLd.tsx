@@ -6,7 +6,7 @@ export async function DynamicJsonLd() {
   const baseUrl = (settings.global.baseUrl || "https://dizitalgrow.in").replace(/\/+$/, "");
   const s = settings.schema;
   const orgId = `${baseUrl}/#organization`;
-  const logoUrl = `${baseUrl}/icon.png`;
+  const logoUrl = s.logoUrl || `${baseUrl}/icon.png`;
 
   const addressNode: JsonLdNode | undefined =
     s.streetAddress || s.city || s.region || s.postalCode
@@ -30,6 +30,10 @@ export async function DynamicJsonLd() {
     logo: { "@type": "ImageObject", url: logoUrl },
     image: logoUrl,
     description: s.description,
+    ...(s.foundingDate ? { foundingDate: s.foundingDate } : {}),
+    ...(s.founderName
+      ? { founder: { "@type": "Person", name: s.founderName } }
+      : {}),
     ...(s.priceRange ? { priceRange: s.priceRange } : {}),
     ...(s.email ? { email: s.email } : {}),
     ...(s.telephone ? { telephone: s.telephone } : {}),
@@ -55,20 +59,27 @@ export async function DynamicJsonLd() {
     sameAs: [...s.sameAs, s.googleBusinessProfileUrl].filter(Boolean),
   };
 
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgNode) }}
+    />
+  );
+}
+
+/**
+ * Emits the AI Search (GEO) FAQPage schema only where mounted (Homepage),
+ * avoiding duplicate or off-topic FAQPage blocks on blog posts & inner pages.
+ */
+export async function HomeAiFaqJsonLd() {
+  const settings = await getDynamicSeoSettings();
   const faqNode = faqPageJsonLd(settings.aiSearch.faqs);
+  if (!faqNode) return null;
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgNode) }}
-      />
-      {faqNode && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqNode) }}
-        />
-      )}
-    </>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqNode) }}
+    />
   );
 }

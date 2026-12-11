@@ -1,33 +1,17 @@
 import type { Metadata } from "next";
-import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
+import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import Body from "@/content/about";
 
-export const metadata: Metadata = {
-  title: "About Us: Digital Growth for Indian Businesses | DizitalGrow",
-  description:
-    "Learn why DizitalGrow exists: making digital opportunities accessible and helping businesses grow through technology, marketing, and measurable strategies.",
-  alternates: {
-    canonical: "https://dizitalgrow.in/about",
-  },
-  openGraph: {
-    images: DEFAULT_OG_IMAGES,
-    locale: "en_IN",
-    title: "About DizitalGrow — Digital Growth Platform",
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageSeo("/about", {
+    title: "About Us: Web & Digital Marketing Agency India",
     description:
-      "To make digital opportunities more accessible and help people and businesses grow through technology and digital innovation.",
-    url: "https://dizitalgrow.in/about",
-    siteName: "DizitalGrow",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About DizitalGrow — Digital Growth Platform",
-    description:
-      "Learn how DizitalGrow simplifies the digital journey by uniting engineering, marketing, and verified telemetry.",
-  },
-};
+      "DizitalGrow is an Indian agency building websites, apps, ads and tracking for businesses across India. See who we are and how we work with clients.",
+    path: "/about",
+  });
+}
 
 export const revalidate = 3600;
 

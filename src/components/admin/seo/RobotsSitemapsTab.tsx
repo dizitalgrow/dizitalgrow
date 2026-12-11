@@ -146,12 +146,16 @@ export function RobotsSitemapsTab({
             ...bots.map((b) =>
               [
                 `User-agent: ${b.userAgent}`,
-                globalIngestionEnabled && b.allowed ? "Allow: /" : "Disallow: /",
+                ...(globalIngestionEnabled && b.allowed
+                  ? [
+                      ...robots.allowedPaths.map((p) => `Allow: ${p}`),
+                      ...robots.disallowedPaths.map((p) => `Disallow: ${p}`),
+                    ]
+                  : ["Disallow: /"]),
               ].join("\n")
             ),
             "",
             `Sitemap: ${cleanBase}/sitemap.xml`,
-            `Host: ${cleanBase}`,
           ].join("\n")}
         </pre>
       </div>

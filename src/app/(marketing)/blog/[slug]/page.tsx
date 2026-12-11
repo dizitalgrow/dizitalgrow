@@ -47,7 +47,8 @@ export async function generateMetadata({
     };
   }
 
-  const title = post.seoTitle || `${post.title} | DizitalGrow`;
+  const rawTitle = post.seoTitle || post.title;
+  const title = rawTitle.replace(/\s*\|\s*DizitalGrow\s*$/i, "").trim();
   const authorName = isRealAuthor(post.authorProfile) ? post.authorProfile.name : "DizitalGrow";
   const description =
     post.metaDescription ||

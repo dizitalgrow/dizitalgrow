@@ -11,12 +11,14 @@ import {
   FileText,
   Globe,
   LogOut,
+  RotateCcw,
   Save,
   Shield,
   TrendingUp,
   Wrench,
 } from "lucide-react";
 import type { SeoSettings } from "@/lib/seo/seo-types";
+import { DEFAULT_SEO_SETTINGS } from "@/lib/seo/seo-defaults";
 import { KeywordsTab } from "./KeywordsTab";
 import { GlobalMetadataTab } from "./GlobalMetadataTab";
 import { PageSeoTab } from "./PageSeoTab";
@@ -105,6 +107,30 @@ export function AdminSeoDashboard({
     await fetch("/api/admin/logout", { method: "POST" });
     router.push("/login");
     router.refresh();
+  }
+
+  function handleLoadDefaults() {
+    setSettings((prev) => ({
+      ...DEFAULT_SEO_SETTINGS,
+      global: {
+        ...DEFAULT_SEO_SETTINGS.global,
+        googleVerification: prev.global.googleVerification || DEFAULT_SEO_SETTINGS.global.googleVerification,
+        bingVerification: prev.global.bingVerification || DEFAULT_SEO_SETTINGS.global.bingVerification,
+      },
+      schema: {
+        ...DEFAULT_SEO_SETTINGS.schema,
+        streetAddress: prev.schema.streetAddress || DEFAULT_SEO_SETTINGS.schema.streetAddress,
+        postalCode: prev.schema.postalCode || DEFAULT_SEO_SETTINGS.schema.postalCode,
+        founderName: prev.schema.founderName || DEFAULT_SEO_SETTINGS.schema.founderName,
+        googleBusinessProfileUrl:
+          prev.schema.googleBusinessProfileUrl || DEFAULT_SEO_SETTINGS.schema.googleBusinessProfileUrl,
+      },
+    }));
+    setIsDirty(true);
+    setSaveMessage({
+      type: "success",
+      text: "Loaded all 34 pages, 23-keyword India plan, 15 AI bots, and factual FAQs. Click 'Save & Sync Live Site' to publish to Sanity.",
+    });
   }
 
   const tabs: { id: TabId; label: string; count?: number; icon: React.ReactNode }[] = [
@@ -277,6 +303,16 @@ export function AdminSeoDashboard({
                   Unsaved changes
                 </span>
               )}
+
+              <button
+                type="button"
+                onClick={handleLoadDefaults}
+                className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#E4E4E7] bg-white px-3 py-2 text-xs font-semibold text-[#333333] hover:bg-[#F4F4F5]"
+                title="Load updated 34 pages, 23 keywords, 15 AI bots, and factual FAQs while keeping your verification tokens"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Load Recommended Defaults
+              </button>
 
               <Link
                 href="/"

@@ -37,6 +37,13 @@ interface PageMetadataInput {
   noindex?: boolean;
 }
 
+function stripBrandSuffix(rawTitle: string): string {
+  return rawTitle
+    .replace(/\s*\|\s*DizitalGrow\s*$/i, "")
+    .replace(/\s*—\s*DizitalGrow\s*$/i, "")
+    .trim();
+}
+
 /**
  * Standard metadata for a page: self-referencing absolute canonical,
  * og:locale en_IN, Open Graph and Twitter cards.
@@ -52,9 +59,11 @@ export function pageMetadata({
 }: PageMetadataInput): Metadata {
   const url = absoluteUrl(path);
   const images = image ? [{ url: image, width: 1200, height: 630, alt: imageAlt || title }] : DEFAULT_OG_IMAGES;
+  const isHome = path === "/" || path === "";
+  const cleanTitle = isHome ? title : stripBrandSuffix(title);
 
   return {
-    title,
+    title: isHome ? { absolute: cleanTitle } : cleanTitle,
     description,
     alternates: { canonical: url },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),

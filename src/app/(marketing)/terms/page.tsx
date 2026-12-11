@@ -5,7 +5,7 @@ import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import Body from "@/content/terms";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | DizitalGrow",
+  title: "Terms of Service",
   description:
     "Read the terms, project agreements, and conditions governing digital services and website usage with DizitalGrow.",
   alternates: {

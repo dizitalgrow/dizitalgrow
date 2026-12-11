@@ -23,7 +23,10 @@ export function SchemaTab({ schema, baseUrl, onChange }: SchemaTabProps) {
     name: schema.name,
     alternateName: schema.alternateName || undefined,
     url: cleanBase,
+    logo: schema.logoUrl || `${cleanBase}/icon.png`,
     description: schema.description,
+    foundingDate: schema.foundingDate || undefined,
+    founder: schema.founderName ? { "@type": "Person", name: schema.founderName } : undefined,
     priceRange: schema.priceRange,
     email: schema.email,
     telephone: schema.telephone,
@@ -175,6 +178,58 @@ export function SchemaTab({ schema, baseUrl, onChange }: SchemaTabProps) {
           </div>
         </div>
 
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label className="block text-xs font-semibold text-[#222222] mb-1">
+              Logo URL
+            </label>
+            <input
+              type="url"
+              value={schema.logoUrl}
+              onChange={(e) => updateField("logoUrl", e.target.value)}
+              placeholder="https://dizitalgrow.in/icon.png"
+              className="w-full rounded-[4px] border border-[#D4D4D8] px-3 py-2 text-xs font-mono"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-[#222222] mb-1">
+              Founding Year / Date
+            </label>
+            <input
+              type="text"
+              value={schema.foundingDate}
+              onChange={(e) => updateField("foundingDate", e.target.value)}
+              placeholder="e.g. 2024"
+              className="w-full rounded-[4px] border border-[#D4D4D8] px-3 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-[#222222] mb-1">
+              Founder Name
+            </label>
+            <input
+              type="text"
+              value={schema.founderName}
+              onChange={(e) => updateField("founderName", e.target.value)}
+              placeholder="Founder full name"
+              className="w-full rounded-[4px] border border-[#D4D4D8] px-3 py-2 text-sm"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-[#222222] mb-1">
+            Street Address
+          </label>
+          <input
+            type="text"
+            value={schema.streetAddress}
+            onChange={(e) => updateField("streetAddress", e.target.value)}
+            placeholder="Office / street address"
+            className="w-full rounded-[4px] border border-[#D4D4D8] px-3 py-2 text-sm"
+          />
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2 border-t border-[#F0F0F2]">
           <div>
             <label className="block text-xs font-semibold text-[#222222] mb-1">
@@ -245,7 +300,7 @@ export function SchemaTab({ schema, baseUrl, onChange }: SchemaTabProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-[#222222] mb-1">
-              Social &amp; Profile Links (one per line)
+              Social &amp; Profile Links (one per line: LinkedIn, Facebook, X, YouTube, Clutch, GoodFirms)
             </label>
             <textarea
               rows={3}
@@ -259,6 +314,7 @@ export function SchemaTab({ schema, baseUrl, onChange }: SchemaTabProps) {
                     .filter(Boolean)
                 )
               }
+              placeholder="https://www.linkedin.com/company/dizitalgrow/&#10;https://www.instagram.com/dizitalgrow/"
               className="w-full rounded-[4px] border border-[#D4D4D8] px-3 py-2 text-xs font-mono"
             />
           </div>

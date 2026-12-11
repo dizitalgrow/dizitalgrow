@@ -198,6 +198,13 @@ export function normalizePagePath(pagePath: string): string {
     : `/${pagePath.replace(/\/+$/, "")}`;
 }
 
+function stripBrandSuffix(rawTitle: string): string {
+  return rawTitle
+    .replace(/\s*\|\s*DizitalGrow\s*$/i, "")
+    .replace(/\s*—\s*DizitalGrow\s*$/i, "")
+    .trim();
+}
+
 export async function getDynamicPageSeo(
   pagePath: string,
   fallback: PageSeoFallback
@@ -209,14 +216,21 @@ export async function getDynamicPageSeo(
   );
 
   const baseUrl = (settings.global.baseUrl || "https://dizitalgrow.in").replace(/\/+$/, "");
-  const title = override?.title || fallback.title;
+  const rawTitle = override?.title || fallback.title;
+  const isHome = normalized === "/";
+  const cleanTitle = isHome ? rawTitle : stripBrandSuffix(rawTitle);
+  const fullSocialTitle = isHome
+    ? rawTitle
+    : rawTitle.includes("DizitalGrow")
+      ? rawTitle
+      : `${cleanTitle} | ${settings.schema.name || SITE_NAME}`;
   const description = override?.description || fallback.description;
   const canonical =
     override?.canonicalUrl ||
     (normalized === "/" ? baseUrl : `${baseUrl}${normalized}`);
   const ogImageUrl = override?.ogImage || fallback.image || settings.global.defaultOgImage;
   const images = ogImageUrl
-    ? [{ url: ogImageUrl, width: 1200, height: 630, alt: fallback.imageAlt || title }]
+    ? [{ url: ogImageUrl, width: 1200, height: 630, alt: fallback.imageAlt || fullSocialTitle }]
     : DEFAULT_OG_IMAGES;
   const noIndex = override ? override.noIndex : Boolean(fallback.noindex);
   const keywords =
@@ -226,13 +240,13 @@ export async function getDynamicPageSeo(
   const twitterHandle = settings.global.twitterHandle || undefined;
 
   return {
-    title,
+    title: isHome ? { absolute: cleanTitle } : cleanTitle,
     description,
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: { canonical },
     ...(noIndex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
-      title,
+      title: fullSocialTitle,
       description,
       url: canonical,
       siteName: settings.schema.name || SITE_NAME,
@@ -242,7 +256,7 @@ export async function getDynamicPageSeo(
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullSocialTitle,
       description,
       ...(twitterHandle ? { site: twitterHandle, creator: twitterHandle } : {}),
       ...(ogImageUrl ? { images: [ogImageUrl] } : {}),

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import { TOOL_CATEGORIES, TOOLS_DATA } from "@/constants/tools-data";
 import { ToolRenderer } from "@/features/tools/components/ToolRenderer";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const category = TOOL_CATEGORIES[slug];
     const canonical = `https://dizitalgrow.in/tools/${slug}`;
     return {
-      title: `${category.name} Free Tools | DizitalGrow`,
+      title: `${category.name} Free Tools`,
       description: category.description,
       alternates: { canonical },
       openGraph: {
@@ -44,21 +45,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (TOOLS_DATA[slug]) {
     const tool = TOOLS_DATA[slug];
-    const canonical = `https://dizitalgrow.in/tools/${slug}`;
-    return {
+    return getDynamicPageSeo(`/tools/${slug}`, {
       title: tool.metaTitle,
       description: tool.metaDescription,
-      alternates: { canonical },
-      openGraph: {
-        images: DEFAULT_OG_IMAGES,
-        title: tool.metaTitle,
-        description: tool.metaDescription,
-        url: canonical,
-        siteName: "DizitalGrow",
-        locale: "en_IN",
-        type: "website",
-      },
-    };
+      path: `/tools/${slug}`,
+    });
   }
 
   return {
