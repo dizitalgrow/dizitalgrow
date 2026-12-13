@@ -27,10 +27,11 @@ async function loadDisplayFont(): Promise<ArrayBuffer | null> {
 
 /**
  * Default social image for every route that does not set its own.
- * Mirrors the Instagram look: black, lime key word, bold uppercase headline, DG mark.
+ * Mirrors the Instagram look: black, lime key word, bold uppercase headline, DG mark
+ * (white DG with the lime rising arrow from the brand icon set). Flat: no shadows.
  */
 export default async function OpengraphImage() {
-  const logo = await readFile(join(process.cwd(), "public", "logo-square.png"));
+  const logo = await readFile(join(process.cwd(), "public", "brand", "dg-mark-white-lime-1024.png"));
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
   const displayFont = await loadDisplayFont();
   const display = displayFont ? "Space Grotesk" : undefined;
@@ -50,8 +51,7 @@ export default async function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoSrc} width={64} height={64} alt="" />
+          <img src={logoSrc} width={72} height={72} alt="" />
           <div style={{ display: "flex", fontSize: 30, fontWeight: 700, fontFamily: display, color: "#FFFFFF", letterSpacing: -0.5 }}>
             DIZITAL<span style={{ color: "#D5FF40", marginLeft: 8 }}>GROW</span>
           </div>

@@ -136,7 +136,7 @@ export function InstagramBioGenerator() {
           </button>
         </div>
 
-        <div className="p-5 bg-white text-black rounded-lg border border-gray-200 max-w-sm mx-auto shadow-sm">
+        <div className="p-5 bg-white text-black rounded-lg border border-gray-200 max-w-sm mx-auto">
           <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
             <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-amber-400 via-rose-500 to-purple-600 p-0.5">
               <div className="h-full w-full rounded-full bg-white flex items-center justify-center font-bold text-xs text-gray-700">

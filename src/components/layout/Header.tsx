@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react";
 import { useEventListener, useOutsideClick, useScrollLock } from "@/hooks";
 import { BUSINESS_PROFILE } from "@/lib/seo/business";
+import { BrandMark } from "@/components/brand/BrandMark";
 
 interface MenuItem {
   title: string;
@@ -247,7 +248,10 @@ export function Header() {
     <header className={`nav${isMobileOpen ? " open" : ""}`} ref={headerRef}>
       <div className="in">
         <Link className="logo" href="/" aria-label="DizitalGrow home" onClick={closeAll}>
-          Dizital<b>Grow</b>
+          <BrandMark variant="tile" size={34} className="logo-mark" />
+          <span>
+            Dizital<b>Grow</b>
+          </span>
         </Link>
 
         <nav className="mn" aria-label="Main">

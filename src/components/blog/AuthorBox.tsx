@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { urlFor, isRealAuthor, type SanityAuthor } from "@/lib/sanity";
+import { BrandMark } from "@/components/brand/BrandMark";
 
 interface AuthorProps {
   author?: SanityAuthor | null;
@@ -22,8 +23,10 @@ function Avatar({ author, name }: { author?: SanityAuthor | null; name: string }
     <span className="avatar" aria-hidden={photoUrl ? undefined : true}>
       {photoUrl ? (
         <Image src={photoUrl} alt={author?.photo?.alt || name} width={48} height={48} unoptimized />
-      ) : (
+      ) : isRealAuthor(author) ? (
         name.charAt(0).toUpperCase()
+      ) : (
+        <BrandMark variant="light" size={36} />
       )}
     </span>
   );

@@ -142,7 +142,7 @@ export function CssGradientGenerator() {
             VISUAL CANVAS PREVIEW
           </span>
           <div
-            className="w-full h-48 rounded-[2px] border border-[#E4E4E7] shadow-inner transition-all flex items-center justify-center p-4 text-center"
+            className="w-full h-48 rounded-[2px] border border-[#E4E4E7] transition-all flex items-center justify-center p-4 text-center"
             style={{ background: getGradientCss() }}
           >
             <span className="px-3 py-1.5 rounded-[2px] bg-[#050505]/70 backdrop-blur-sm text-xs font-mono text-[#5C7A00] border border-[#E4E4E7]">

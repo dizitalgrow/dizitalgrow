@@ -12,7 +12,7 @@ export type JsonLdNode = Record<string, unknown>;
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const LOGO_URL = `${SITE_URL}/icon.png`;
+export const LOGO_URL = `${SITE_URL}/android-chrome-512x512.png`;
 
 const orgRef = { "@id": ORGANIZATION_ID };
 

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Eye, EyeOff, Lock, Mail } from "lucide-react";
+import { BrandMark } from "@/components/brand/BrandMark";
 
 export function LoginForm() {
   const router = useRouter();
@@ -67,9 +68,7 @@ export function LoginForm() {
             <div className="mt-7 mx-auto max-w-[290px] rounded-[12px] border border-[#E4E4E7] bg-white p-5">
               <div className="rounded-[8px] bg-[#050505] p-6 text-left">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] bg-[#D5FF40] text-[#050505] font-bold text-sm">
-                    DG
-                  </span>
+                  <BrandMark variant="lime" size={36} />
                   <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#D5FF40]">
                     SEO &amp; GEO
                   </span>
@@ -94,9 +93,7 @@ export function LoginForm() {
           <div className="my-auto">
             <div className="text-center mb-7">
               <div className="inline-flex items-center gap-2 mb-3">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] bg-[#050505] text-[#D5FF40] font-bold text-xs">
-                  DG
-                </span>
+                <BrandMark variant="tile" size={32} />
                 <span className="text-base font-bold tracking-tight text-[#050505]">
                   DizitalGrow
                 </span>

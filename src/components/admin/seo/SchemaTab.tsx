@@ -23,7 +23,7 @@ export function SchemaTab({ schema, baseUrl, onChange }: SchemaTabProps) {
     name: schema.name,
     alternateName: schema.alternateName || undefined,
     url: cleanBase,
-    logo: schema.logoUrl || `${cleanBase}/icon.png`,
+    logo: schema.logoUrl || `${cleanBase}/android-chrome-512x512.png`,
     description: schema.description,
     foundingDate: schema.foundingDate || undefined,
     founder: schema.founderName ? { "@type": "Person", name: schema.founderName } : undefined,
@@ -187,7 +187,7 @@ export function SchemaTab({ schema, baseUrl, onChange }: SchemaTabProps) {
               type="url"
               value={schema.logoUrl}
               onChange={(e) => updateField("logoUrl", e.target.value)}
-              placeholder="https://dizitalgrow.in/icon.png"
+              placeholder="https://dizitalgrow.in/android-chrome-512x512.png"
               className="w-full rounded-[4px] border border-[#D4D4D8] px-3 py-2 text-xs font-mono"
             />
           </div>

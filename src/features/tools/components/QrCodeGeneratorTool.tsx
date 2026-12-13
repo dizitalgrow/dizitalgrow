@@ -202,7 +202,7 @@ export function QrCodeGeneratorTool() {
 
         {/* High-contrast crisp preview container */}
         <div className="p-8 sm:p-12 bg-[#050505] border border-[#E4E4E7] rounded-[2px] flex flex-col items-center justify-center space-y-4">
-          <div className="p-6 bg-white rounded-[4px] shadow-sm max-w-[260px] w-full aspect-square flex items-center justify-center">
+          <div className="p-6 bg-white rounded-[4px] max-w-[260px] w-full aspect-square flex items-center justify-center">
             <div
               className="w-full h-full flex items-center justify-center"
               dangerouslySetInnerHTML={{ __html: svgContent }}

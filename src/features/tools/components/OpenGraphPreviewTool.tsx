@@ -9,7 +9,7 @@ export function OpenGraphPreviewTool() {
     "Build your digital presence and grow your business with website development, web apps, Meta Ads, Google Ads, SEO and conversion tracking."
   );
   const [domain, setDomain] = useState("dizitalgrow.in");
-  const [imageUrl, setImageUrl] = useState("https://dizitalgrow.in/icon.png");
+  const [imageUrl, setImageUrl] = useState("https://dizitalgrow.in/og-image.png");
 
   return (
     <div className="space-y-6">
@@ -89,7 +89,7 @@ export function OpenGraphPreviewTool() {
         </div>
 
         {/* Card Mockup */}
-        <div className="max-w-xl mx-auto border border-gray-300 bg-white rounded-lg overflow-hidden shadow-sm font-sans">
+        <div className="max-w-xl mx-auto border border-gray-300 bg-white rounded-lg overflow-hidden font-sans">
           {/* Image Banner */}
           <div className="relative aspect-[1.91/1] w-full bg-gray-100 border-b border-gray-200 flex items-center justify-center overflow-hidden">
             {imageUrl ? (

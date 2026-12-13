@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import "./globals.css";
 import { SiteChrome } from "@/components/layout/SiteChrome";
@@ -72,16 +72,16 @@ export async function generateMetadata(): Promise<Metadata> {
       description: defaultDescription,
       ...(twitterHandle ? { site: twitterHandle, creator: twitterHandle } : {}),
     },
-    icons: {
-      icon: [
-        { url: "/icon.png", type: "image/png" },
-        { url: "/favicon.ico" },
-      ],
-      shortcut: "/icon.png",
-      apple: "/icon.png",
-    },
+    // Favicon and Apple icon come from src/app/icon.png and src/app/apple-icon.png (DG icon set).
+    // /favicon.ico, /favicon.svg and the PWA icons live in /public.
+    manifest: "/site.webmanifest",
+    appleWebApp: { title: "Dizital Grow" },
   };
 }
+
+export const viewport: Viewport = {
+  themeColor: "#050505",
+};
 
 export default function RootLayout({
   children,

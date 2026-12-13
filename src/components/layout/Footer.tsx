@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BUSINESS_PROFILE } from "@/lib/seo/business";
+import { BrandMark } from "@/components/brand/BrandMark";
 
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -62,7 +63,10 @@ export function Footer() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 40 }}>
           <div className="stack g2">
             <Link className="logo" href="/">
-              Dizital<b>Grow</b>
+              <BrandMark variant="light" size={40} className="logo-mark" />
+              <span>
+                Dizital<b>Grow</b>
+              </span>
             </Link>
             <p style={{ fontSize: 15, maxWidth: 260 }}>
               We help people and businesses grow online with websites, apps, ads and tracking.

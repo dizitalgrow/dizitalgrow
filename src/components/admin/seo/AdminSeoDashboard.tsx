@@ -26,6 +26,7 @@ import { AiSearchTab } from "./AiSearchTab";
 import { SchemaTab } from "./SchemaTab";
 import { RobotsSitemapsTab } from "./RobotsSitemapsTab";
 import { ToolsHubTab } from "./ToolsHubTab";
+import { BrandMark } from "@/components/brand/BrandMark";
 
 type TabId =
   | "keywords"
@@ -180,9 +181,7 @@ export function AdminSeoDashboard({
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <Link href="/" className="inline-flex items-center gap-2.5 focus-cyber rounded-[4px]">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#D5FF40] text-[#050505] font-bold text-xs">
-                DG
-              </span>
+              <BrandMark variant="lime" size={32} />
               <div>
                 <p className="text-sm font-bold leading-none">DizitalGrow</p>
                 <p className="text-[10px] text-[#A1A1AA] mt-1">SEO &amp; AI Admin</p>

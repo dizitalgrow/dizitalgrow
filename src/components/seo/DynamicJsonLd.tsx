@@ -6,7 +6,7 @@ export async function DynamicJsonLd() {
   const baseUrl = (settings.global.baseUrl || "https://dizitalgrow.in").replace(/\/+$/, "");
   const s = settings.schema;
   const orgId = `${baseUrl}/#organization`;
-  const logoUrl = s.logoUrl || `${baseUrl}/icon.png`;
+  const logoUrl = s.logoUrl || `${baseUrl}/android-chrome-512x512.png`;
 
   const addressNode: JsonLdNode | undefined =
     s.streetAddress || s.city || s.region || s.postalCode

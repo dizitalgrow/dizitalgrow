@@ -319,7 +319,7 @@ export function InvoiceGenerator() {
         {/* Clean Invoice Paper Container */}
         <div
           id="invoice-document"
-          className="border border-[rgba(0,0,0,0.15)] bg-white text-[#0A0F1D] p-8 sm:p-12 rounded-[2px] shadow-sm max-w-4xl mx-auto space-y-8 font-sans"
+          className="border border-[rgba(0,0,0,0.15)] bg-white text-[#0A0F1D] p-8 sm:p-12 rounded-[2px] max-w-4xl mx-auto space-y-8 font-sans"
         >
           {/* Top Bar */}
           <div className="flex flex-col sm:flex-row justify-between items-start gap-4 border-b border-gray-200 pb-6">

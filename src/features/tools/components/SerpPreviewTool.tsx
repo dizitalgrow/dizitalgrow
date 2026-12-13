@@ -105,7 +105,7 @@ export function SerpPreviewTool() {
         </div>
 
         {/* Google SERP Simulated Box */}
-        <div className="p-6 bg-white rounded-[2px] border border-gray-200 shadow-sm max-w-3xl">
+        <div className="p-6 bg-white rounded-[2px] border border-gray-200 max-w-3xl">
           <div className="space-y-1.5 font-sans">
             {/* Top Favicon + Breadcrumb */}
             <div className="flex items-center gap-2 text-xs text-[#202124]">
