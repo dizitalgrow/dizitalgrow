@@ -34,7 +34,7 @@ export function FeaturedPost({ post }: { post: SanityPost }) {
   const category = blogCategoryName(post.category);
   const author = isRealAuthor(post.authorProfile) ? post.authorProfile.name : post.author || "DizitalGrow Editorial";
   const imageUrl = post.featuredImage?.asset
-    ? urlFor(post.featuredImage).width(1000).height(750).fit("crop").auto("format").url()
+    ? urlFor(post.featuredImage).width(1200).fit("max").auto("format").url()
     : null;
 
   return (
@@ -50,16 +50,25 @@ export function FeaturedPost({ post }: { post: SanityPost }) {
         color: "#3F3F46",
       }}
     >
-      <div style={{ borderRight: "1px solid #E4E4E7", background: "#0A0A0A", overflow: "hidden" }}>
+      <div
+        style={{
+          borderRight: "1px solid #E4E4E7",
+          background: "#0A0A0A",
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+        }}
+      >
         {imageUrl ? (
           <Image
             src={imageUrl}
             alt={post.featuredImage?.alt || post.title}
-            width={1000}
-            height={750}
+            width={1200}
+            height={675}
             unoptimized
             priority
-            style={{ display: "block", width: "100%", height: "100%", aspectRatio: "4 / 3", objectFit: "cover" }}
+            // 16:9 diagram: show it whole, centred on the dark panel, never cropped.
+            style={{ display: "block", width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "contain" }}
           />
         ) : (
           <div

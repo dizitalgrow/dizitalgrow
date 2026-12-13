@@ -23,7 +23,7 @@ export function BlogCard({ post, priority = false }: BlogCardProps) {
       (post.featuredImage.asset?._ref || post.featuredImage.asset?._id || post.featuredImage.asset?.url)
   );
   const imageUrl = hasImage
-    ? urlFor(post.featuredImage!).width(800).height(500).fit("crop").auto("format").url()
+    ? urlFor(post.featuredImage!).width(800).fit("max").auto("format").url()
     : null;
 
   return (
@@ -35,10 +35,13 @@ export function BlogCard({ post, priority = false }: BlogCardProps) {
             src={imageUrl}
             alt={post.featuredImage?.alt || post.title}
             width={800}
-            height={500}
+            height={450}
             unoptimized
             priority={priority}
             sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px"
+            // Featured images are 16:9 diagrams; show the whole graphic, never crop
+            // (no hover zoom either, it would clip the first and last step).
+            style={{ aspectRatio: "16 / 9", objectFit: "contain", transform: "none" }}
           />
         ) : (
           <div className="pci" aria-hidden="true" style={{ display: "grid", placeItems: "center" }}>
