@@ -330,6 +330,10 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
           }
         },
         {
+          title: "Give people a reason to open it again",
+          text: "Reordering in two taps, live order status or saved details. Send order updates, not a daily sale message. If the app only repeats your website, people will delete it."
+        },
+        {
           title: "What decides the cost",
           text: "The number of screens, logins, payments, offline use and the backend that stores the data. Many quotes leave out the backend and admin panel, so check that they are listed."
         },

@@ -130,7 +130,7 @@ export default function IndexBody() {
             {"See education →"}
           </span>
         </Link>
-        <Link className="card" href="/industries/ecommerce-retail">
+        <Link className="card" href="/solutions/ecommerce-websites">
           <span className="mono muted">
             {"D2C brands and online stores"}
           </span>
@@ -154,7 +154,7 @@ export default function IndexBody() {
             </ul>
           </div>
           <span className="more">
-            {"See ecommerce and retail →"}
+            {"See ecommerce websites →"}
           </span>
         </Link>
         <Link className="card" href="/industries/manufacturing">

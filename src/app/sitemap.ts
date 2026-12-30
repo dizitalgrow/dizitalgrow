@@ -4,7 +4,8 @@ import { categoryToSlug } from "@/lib/editorial/category-utils";
 import { SERVICE_DETAIL_PAGES } from "@/constants/site-data";
 import { SOLUTIONS_DATA } from "@/constants/solutions-data";
 import { INDUSTRIES_DATA } from "@/constants/industries-data";
-import { TOOL_CATEGORIES, TOOLS_DATA } from "@/constants/tools-data";
+import { TOOLS_DATA } from "@/constants/tools-data";
+import { REDIRECTS } from "@/lib/redirects";
 import { getDynamicSeoSettings, normalizePagePath } from "@/lib/seo/dynamic-seo";
 
 export const dynamic = "force-dynamic";
@@ -66,9 +67,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...Object.keys(INDUSTRIES_DATA).map(
       (slug): [string, Entry["changeFrequency"], number] => [`/industries/${slug}`, "monthly", 0.8]
     ),
-    ...Object.keys(TOOL_CATEGORIES).map(
-      (slug): [string, Entry["changeFrequency"], number] => [`/tools/${slug}`, "monthly", 0.7]
-    ),
     ...Object.keys(TOOLS_DATA).map(
       (slug): [string, Entry["changeFrequency"], number] => [`/tools/${slug}`, "monthly", 0.8]
     ),
@@ -80,7 +78,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Custom pages added in Page SEO Studio
   const customRoutes = settings.pages
-    .filter((p) => p.isCustom && !p.noIndex)
+    .filter((p) => p.isCustom && !p.noIndex && !REDIRECTS[normalizePagePath(p.path)])
     .map((p) => buildEntry(p.path, p.changeFrequency, p.sitemapPriority))
     .filter((e): e is Entry => e !== null);
 

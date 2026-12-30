@@ -341,6 +341,10 @@ export default function WebDevelopmentBody({ guides }: { guides?: React.ReactNod
           }
         },
         {
+          title: "How many pages do you need?",
+          text: "Most small companies start well with five to eight: home, one page for each main service, about, work and contact. Add city pages or a blog later, when you have something useful to put on them."
+        },
+        {
           title: "New website or fix the old one?",
           text: "If the site loads fast, works on phones and only the words are weak, a rewrite may be enough. If it is slow, hard to edit or not built for mobile, a rebuild usually costs less than repeated repairs. We tell you which one applies after we look at it."
         },
@@ -393,12 +397,12 @@ export default function WebDevelopmentBody({ guides }: { guides?: React.ReactNod
               {"Count every enquiry it brings."}
             </p>
           </Link>
-          <Link className="card" href="/solutions/business-websites">
+          <Link className="card" href="/solutions/landing-pages">
             <h3>
-              {"Business websites"}
+              {"Landing pages"}
             </h3>
             <p className="muted">
-              {"See the full launch package."}
+              {"Give each ad its own page."}
             </p>
           </Link>
         </div>

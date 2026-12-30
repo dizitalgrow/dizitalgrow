@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BUSINESS_PROFILE } from "@/lib/seo/business";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { BrandMark } from "@/components/brand/BrandMark";
 
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
@@ -20,12 +21,10 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     title: "Solutions",
     links: [
       { label: "All solutions", href: "/solutions" },
-      { label: "Business websites", href: "/solutions/business-websites" },
       { label: "Ecommerce websites", href: "/solutions/ecommerce-websites" },
       { label: "Landing pages", href: "/solutions/landing-pages" },
       { label: "SaaS development", href: "/solutions/saas-development" },
-      { label: "Portfolio websites", href: "/solutions/portfolio-websites" },
-      { label: "Mobile applications", href: "/solutions/mobile-applications" },
+      { label: "Personal and portfolio websites", href: "/solutions/portfolio-websites" },
     ],
   },
   {
@@ -35,7 +34,6 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
       { label: "Healthcare", href: "/industries/healthcare" },
       { label: "Real estate", href: "/industries/real-estate" },
       { label: "Education", href: "/industries/education" },
-      { label: "Ecommerce and retail", href: "/industries/ecommerce-retail" },
       { label: "Manufacturing", href: "/industries/manufacturing" },
       { label: "Professional services", href: "/industries/professional-services" },
     ],
@@ -55,7 +53,7 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
 
 /** Full-width black footer with light grey text. */
 export function Footer() {
-  const whatsapp = `https://wa.me/${BUSINESS_PROFILE.telephone.replace(/[^0-9]/g, "")}`;
+  const whatsapp = whatsappUrl();
 
   return (
     <footer className="foot">

@@ -281,8 +281,8 @@ export default function HealthcareBody() {
             {"Related"}
           </p>
           <div className="row g1">
-            <Link className="chip" href="/solutions/professional-websites">
-              {"Professional websites"}
+            <Link className="chip" href="/services/web-development">
+              {"Website development"}
             </Link>
             <Link className="chip" href="/services/seo-visibility">
               {"SEO and visibility"}

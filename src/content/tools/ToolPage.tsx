@@ -26,7 +26,7 @@ export function ToolPage({ content, categorySlug, tool }: { content: ToolPageCon
           <span aria-hidden="true">/</span>
           <Link href="/tools">Free tools</Link>
           <span aria-hidden="true">/</span>
-          <Link href={`/tools/${categorySlug}`}>{category.name}</Link>
+          <Link href={`/tools#${categorySlug}`}>{category.name}</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{name}</span>
         </nav>

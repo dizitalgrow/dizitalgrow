@@ -50,7 +50,7 @@ export default function ContactBody() {
     </section>
     <section className="wrap fill">
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,380px),1fr))", gap: "48px", alignItems: "start" }}>
-        <div style={{ border: "1px solid #E4E4E7", background: "#fff", padding: "40px" }}>
+        <div className="form-card">
           <ContactForm />
         </div>
         <div className="stack g4">

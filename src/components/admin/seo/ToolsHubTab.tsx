@@ -46,7 +46,7 @@ export function ToolsHubTab({ baseUrl }: ToolsHubTabProps) {
   const internalTools = [
     { name: "SERP Preview Tool", path: "/tools/serp-preview" },
     { name: "Meta Title Generator", path: "/tools/meta-title-generator" },
-    { name: "OpenGraph Preview", path: "/tools/opengraph-preview" },
+    { name: "OpenGraph Preview", path: "/tools/open-graph-preview" },
     { name: "UTM Link Builder", path: "/tools/utm-builder" },
     { name: "Slug Generator", path: "/tools/slug-generator" },
     { name: "All Free Tools", path: "/tools" },

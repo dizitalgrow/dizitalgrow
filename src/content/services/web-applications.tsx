@@ -380,12 +380,12 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
           text: "Each role sees only its own data. We use tested login systems, encrypted connections, backups and a log of important changes, and we test permissions before launch."
         },
         {
+          title: "What people build with us",
+          text: "Client portals where customers see progress, files and invoices. Job boards where every order has an owner and a date. Calculators that give a price range and collect the enquiry."
+        },
+        {
           title: "After launch",
-          text: "You get the code, the accounts and a walkthrough for your team. We can stay on for fixes and new features, or hand over to your own developer.",
-          link: {
-            label: "See types of web apps",
-            href: "/solutions/web-applications"
-          }
+          text: "You get the code, the accounts and a walkthrough for your team. We can stay on for fixes and new features, or hand over to your own developer."
         }
       ]}
     />

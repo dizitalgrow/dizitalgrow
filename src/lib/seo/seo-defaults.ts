@@ -18,9 +18,9 @@ DizitalGrow works with Indian small businesses, startups, clinics, real estate t
 - **Meta Conversions API (CAPI)** (https://dizitalgrow.in/meta-capi): Server-side event tracking with browser-pixel deduplication to recover lost iOS/cookie conversion signals.
 
 ## Solutions & Industries
-- **Solutions** (https://dizitalgrow.in/solutions): Personal websites, portfolio websites, professional websites (doctors, clinics, CAs, lawyers), small business websites, ecommerce stores, SaaS MVPs, and ad landing pages.
-- **Industries** (https://dizitalgrow.in/industries): Healthcare, Real Estate, Education, Ecommerce & D2C Retail, Manufacturing (B2B), and Professional Services.
-- **Free Tools** (https://dizitalgrow.in/tools): 30 free browser tools including GST Calculator, EMI Calculator, ROAS Calculator, WhatsApp Link Generator, Invoice Generator, Quotation Generator, SERP Preview, Meta Title Generator, and UTM Builder.
+- **Solutions** (https://dizitalgrow.in/solutions): Ecommerce stores, ad landing pages, SaaS MVPs, and personal and portfolio websites.
+- **Industries** (https://dizitalgrow.in/industries): Healthcare, Real Estate, Education, Manufacturing (B2B), and Professional Services (law firms, CAs, consultants).
+- **Free Tools** (https://dizitalgrow.in/tools): 27 free browser tools including GST Calculator, EMI Calculator, ROAS Calculator, WhatsApp Link Generator, Invoice Generator, Quotation Generator, SERP Preview, Meta Title Generator, and UTM Builder.
 
 ## Key Links
 - Homepage: https://dizitalgrow.in
@@ -256,9 +256,9 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       path: "/solutions",
       label: "Solutions Hub",
       category: "Core",
-      title: "Website & App Solutions by Business Type",
+      title: "Stores, Landing Pages, SaaS & Portfolio Sites",
       description:
-        "Websites, online stores, landing pages, SaaS and mobile apps for every kind of business. Pick what you want to launch and see how we build it.",
+        "Online stores, ad landing pages, SaaS products and personal websites. See which one fits your goal, what you get and how we build each one.",
       keywords: [
         "website and app development solutions India",
         "business website solutions",
@@ -382,67 +382,17 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       changeFrequency: "monthly",
     },
     {
-      path: "/solutions/personal-websites",
-      label: "Solution: Personal Websites",
-      category: "Solution",
-      title: "Personal Website Development in India",
-      description:
-        "Personal websites for consultants, founders and creators in India. Show what you know, rank for your own name and receive enquiries directly.",
-      keywords: ["personal website design India", "founder website development"],
-      canonicalUrl: "https://dizitalgrow.in/solutions/personal-websites",
-      ogImage: "https://dizitalgrow.in/opengraph-image",
-      noIndex: false,
-      sitemapPriority: 0.8,
-      changeFrequency: "monthly",
-    },
-    {
       path: "/solutions/portfolio-websites",
-      label: "Solution: Portfolio Websites",
+      label: "Solution: Personal and Portfolio Websites",
       category: "Solution",
-      title: "Portfolio Website Development in India",
+      title: "Personal & Portfolio Website Design in India",
       description:
-        "Portfolio websites for designers, architects, photographers and studios. Large images that load fast, clear project stories and an easy way to enquire.",
+        "Personal and portfolio websites for consultants, founders, designers and studios. Rank for your own name, show your best work and get enquiries directly.",
       keywords: ["portfolio website design India", "creative portfolio website"],
       canonicalUrl: "https://dizitalgrow.in/solutions/portfolio-websites",
       ogImage: "https://dizitalgrow.in/opengraph-image",
       noIndex: false,
       sitemapPriority: 0.8,
-      changeFrequency: "monthly",
-    },
-    {
-      path: "/solutions/professional-websites",
-      label: "Solution: Professional Websites",
-      category: "Solution",
-      title: "Websites for Doctors, Clinics, CAs & Lawyers",
-      description:
-        "Clear, trustworthy websites for clinics, law firms, chartered accountants and advisors, with appointment requests, local search and council rules in mind.",
-      keywords: [
-        "website design for doctors and clinics",
-        "website for CA firm",
-        "lawyer website design",
-      ],
-      canonicalUrl: "https://dizitalgrow.in/solutions/professional-websites",
-      ogImage: "https://dizitalgrow.in/opengraph-image",
-      noIndex: false,
-      sitemapPriority: 0.8,
-      changeFrequency: "monthly",
-    },
-    {
-      path: "/solutions/business-websites",
-      label: "Solution: Business Websites",
-      category: "Solution",
-      title: "Small Business Website Design in India",
-      description:
-        "Business websites that explain what you do and turn visitors into enquiries and calls. Fast, mobile-first and ready for Google.",
-      keywords: [
-        "small business website design India",
-        "website for small business",
-        "affordable website design India",
-      ],
-      canonicalUrl: "https://dizitalgrow.in/solutions/business-websites",
-      ogImage: "https://dizitalgrow.in/opengraph-image",
-      noIndex: false,
-      sitemapPriority: 0.85,
       changeFrequency: "monthly",
     },
     {
@@ -500,34 +450,6 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       changeFrequency: "monthly",
     },
     {
-      path: "/solutions/web-applications",
-      label: "Solution: Web App Workflows",
-      category: "Solution",
-      title: "Web App Development for Business Workflows",
-      description:
-        "Client portals, job tracking, dashboards and quote calculators that replace scattered spreadsheets. Built around the way your team already works.",
-      keywords: ["custom business software development India", "business workflow web app"],
-      canonicalUrl: "https://dizitalgrow.in/solutions/web-applications",
-      ogImage: "https://dizitalgrow.in/opengraph-image",
-      noIndex: false,
-      sitemapPriority: 0.8,
-      changeFrequency: "monthly",
-    },
-    {
-      path: "/solutions/mobile-applications",
-      label: "Solution: Mobile Applications",
-      category: "Solution",
-      title: "Android & iOS App Development for Business",
-      description:
-        "Android and iPhone apps for repeat orders, bookings and members. One codebase, push notifications and help with both app stores.",
-      keywords: ["Android and iOS app development India", "business mobile app"],
-      canonicalUrl: "https://dizitalgrow.in/solutions/mobile-applications",
-      ogImage: "https://dizitalgrow.in/opengraph-image",
-      noIndex: false,
-      sitemapPriority: 0.8,
-      changeFrequency: "monthly",
-    },
-    {
       path: "/industries/healthcare",
       label: "Industry: Healthcare",
       category: "Industry",
@@ -577,24 +499,6 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
         "coaching institute marketing",
       ],
       canonicalUrl: "https://dizitalgrow.in/industries/education",
-      ogImage: "https://dizitalgrow.in/opengraph-image",
-      noIndex: false,
-      sitemapPriority: 0.8,
-      changeFrequency: "monthly",
-    },
-    {
-      path: "/industries/ecommerce-retail",
-      label: "Industry: D2C & Ecommerce",
-      category: "Industry",
-      title: "D2C & Ecommerce Marketing Agency India",
-      description:
-        "Online stores, Google Shopping and Meta ads for Indian retail and D2C brands, with server-side tracking so every order is counted.",
-      keywords: [
-        "D2C marketing agency India",
-        "ecommerce marketing agency India",
-        "Google Shopping ads agency",
-      ],
-      canonicalUrl: "https://dizitalgrow.in/industries/ecommerce-retail",
       ogImage: "https://dizitalgrow.in/opengraph-image",
       noIndex: false,
       sitemapPriority: 0.8,
@@ -793,7 +697,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
     {
       id: "kw-11",
       query: "small business website design India",
-      targetPage: "/solutions/business-websites",
+      targetPage: "/services/web-development",
       intent: "Commercial",
       priority: "P2",
       monthlyVolume: "Verify in Keyword Planner",
@@ -829,7 +733,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
     {
       id: "kw-14",
       query: "website design for doctors and clinics",
-      targetPage: "/solutions/professional-websites",
+      targetPage: "/industries/professional-services",
       intent: "Commercial",
       priority: "P3",
       monthlyVolume: "Verify in Keyword Planner",
@@ -877,7 +781,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
     {
       id: "kw-18",
       query: "D2C marketing agency India",
-      targetPage: "/industries/ecommerce-retail",
+      targetPage: "/solutions/ecommerce-websites",
       intent: "Commercial",
       priority: "P3",
       monthlyVolume: "Verify in Keyword Planner",

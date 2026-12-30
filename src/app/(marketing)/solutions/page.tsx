@@ -7,9 +7,9 @@ import Body, { faqs } from "@/content/solutions/index";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getDynamicPageSeo("/solutions", {
-    title: "Website & App Solutions by Business Type",
+    title: "Stores, Landing Pages, SaaS & Portfolio Sites",
     description:
-      "Websites, online stores, landing pages, SaaS and mobile apps for every kind of business. Pick what you want to launch and see how we build it.",
+      "Online stores, ad landing pages, SaaS products and personal websites. See which one fits your goal, what you get and how we build each one.",
     path: "/solutions",
   });
 }
@@ -23,7 +23,7 @@ export default function SolutionsDirectoryPage() {
         data={collectionPageJsonLd({
           name: "Website and app solutions",
           description:
-            "Websites, online stores, landing pages, SaaS and mobile apps for every kind of business. Pick what you want to launch and see how we build it.",
+            "Online stores, ad landing pages, SaaS products and personal websites. See which one fits your goal, what you get and how we build each one.",
           path: "/solutions",
           items: Object.entries(SOLUTIONS_DATA).map(([slug, item]) => ({ name: item.title, path: `/solutions/${slug}` })),
         })}

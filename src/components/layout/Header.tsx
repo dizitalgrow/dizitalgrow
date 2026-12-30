@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react";
 import { useEventListener, useOutsideClick, useScrollLock } from "@/hooks";
-import { BUSINESS_PROFILE } from "@/lib/seo/business";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { BrandMark } from "@/components/brand/BrandMark";
 
 interface MenuItem {
@@ -62,22 +62,17 @@ const MENUS: MegaMenu[] = [
     width: 940,
     groups: [
       {
-        label: "Websites",
+        label: "Sell online",
         items: [
-          { title: "Business websites", description: "Look credible and get found", href: "/solutions/business-websites" },
           { title: "Ecommerce websites", description: "Sell online with a smooth checkout", href: "/solutions/ecommerce-websites" },
           { title: "Landing pages", description: "One page, one offer, more leads", href: "/solutions/landing-pages" },
-          { title: "Portfolio websites", description: "Show your best work", href: "/solutions/portfolio-websites" },
-          { title: "Personal websites", description: "Your name and story, online", href: "/solutions/personal-websites" },
-          { title: "Professional websites", description: "For doctors, lawyers and consultants", href: "/solutions/professional-websites" },
         ],
       },
       {
-        label: "Apps and software",
+        label: "Launch something",
         items: [
           { title: "SaaS development", description: "From first version to paying users", href: "/solutions/saas-development" },
-          { title: "Web apps", description: "Custom tools that save hours", href: "/solutions/web-applications" },
-          { title: "Mobile apps", description: "Apps built around your customers", href: "/solutions/mobile-applications" },
+          { title: "Personal and portfolio websites", description: "Your name, your work, your enquiries", href: "/solutions/portfolio-websites" },
         ],
       },
     ],
@@ -105,7 +100,6 @@ const MENUS: MegaMenu[] = [
       {
         label: "Trade and services",
         items: [
-          { title: "Ecommerce and retail", description: "More orders, fewer abandoned carts", href: "/industries/ecommerce-retail" },
           { title: "Manufacturing", description: "Sites that win B2B buyers", href: "/industries/manufacturing" },
           { title: "Professional services", description: "Credible sites for CAs, lawyers and firms", href: "/industries/professional-services" },
         ],
@@ -242,7 +236,7 @@ export function Header() {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpenMenu(null);
   };
 
-  const whatsapp = `https://wa.me/${BUSINESS_PROFILE.telephone.replace(/[^0-9]/g, "")}`;
+  const whatsapp = whatsappUrl();
 
   return (
     <header className={`nav${isMobileOpen ? " open" : ""}`} ref={headerRef}>

@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
-import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
-import { TOOL_CATEGORIES, TOOLS_DATA } from "@/constants/tools-data";
+import { TOOLS_DATA } from "@/constants/tools-data";
 import { ToolRenderer } from "@/features/tools/components/ToolRenderer";
-import { TOOL_CATEGORY_PAGES } from "@/content/tools/categories";
 import { TOOL_PAGES } from "@/content/tools/pages";
-import { ToolCategoryPage } from "@/content/tools/ToolCategoryPage";
 import { ToolPage } from "@/content/tools/ToolPage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, collectionPageJsonLd, faqPageJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbJsonLd, faqPageJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 
 /** Career tools serve job seekers and students. */
 const CAREER_CATEGORY = "career-students";
@@ -19,32 +16,11 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const categorySlugs = Object.keys(TOOL_CATEGORIES).map((slug) => ({ slug }));
-  const toolSlugs = Object.keys(TOOLS_DATA).map((slug) => ({ slug }));
-  return [...categorySlugs, ...toolSlugs];
+  return Object.keys(TOOLS_DATA).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-
-  if (TOOL_CATEGORIES[slug]) {
-    const category = TOOL_CATEGORIES[slug];
-    const canonical = `https://dizitalgrow.in/tools/${slug}`;
-    return {
-      title: category.metaTitle,
-      description: category.description,
-      alternates: { canonical },
-      openGraph: {
-        images: DEFAULT_OG_IMAGES,
-        title: `${category.metaTitle} | DizitalGrow`,
-        description: category.description,
-        url: canonical,
-        siteName: "DizitalGrow",
-        locale: "en_IN",
-        type: "website",
-      },
-    };
-  }
 
   if (TOOLS_DATA[slug]) {
     const tool = TOOLS_DATA[slug];
@@ -60,36 +36,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function ToolOrCategoryPage({ params }: PageProps) {
+export default async function ToolDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const path = `/tools/${slug}`;
-
-  const category = TOOL_CATEGORIES[slug];
-  if (category) {
-    return (
-      <>
-        <JsonLd data={breadcrumbJsonLd([{ name: "Free tools", path: "/tools" }, { name: category.name }], path)} />
-        <JsonLd
-          data={collectionPageJsonLd({
-            name: category.metaTitle,
-            description: category.description,
-            path,
-            items: category.toolSlugs.map((tool) => ({ name: TOOLS_DATA[tool].title, path: `/tools/${tool}` })),
-          })}
-        />
-        <JsonLd data={faqPageJsonLd(TOOL_CATEGORY_PAGES[slug].faqs)} />
-        <ToolCategoryPage slug={slug} />
-      </>
-    );
-  }
 
   const tool = TOOLS_DATA[slug];
   const content = TOOL_PAGES[slug];
   if (!tool || !content) {
     notFound();
   }
-
-  const toolCategory = TOOL_CATEGORIES[tool.categorySlug];
 
   return (
     <>
@@ -106,7 +61,6 @@ export default async function ToolOrCategoryPage({ params }: PageProps) {
         data={breadcrumbJsonLd(
           [
             { name: "Free tools", path: "/tools" },
-            ...(toolCategory ? [{ name: toolCategory.name, path: `/tools/${tool.categorySlug}` }] : []),
             { name: tool.title },
           ],
           path

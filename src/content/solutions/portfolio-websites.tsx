@@ -12,7 +12,11 @@ export const faqs: FaqItem[] = [
     "answer": "No. Images are resized and compressed automatically for each screen."
   },
   {
-    "question": "Can I add projects myself?",
+    question: "Do I need a website if I have LinkedIn?",
+    answer: "LinkedIn helps people find you there. A website gives you a home of your own that no platform can change."
+  },
+  {
+    "question": "Can I add projects and articles myself?",
     "answer": "Yes, through a simple CMS with image upload."
   },
   {
@@ -20,8 +24,8 @@ export const faqs: FaqItem[] = [
     "answer": "Yes, with contrast checked for your photos in both modes."
   },
   {
-    question: "How much does a portfolio website cost?",
-    answer: "The number of project layouts and any special galleries decide it. We quote after seeing the work you want to show."
+    question: "How much does a personal or portfolio website cost?",
+    answer: "The number of page layouts decides it, plus any galleries, articles or booking. We quote after seeing what you want to show."
   },
   {
     question: "Can I protect client work with a password?",
@@ -48,17 +52,17 @@ export default function PortfolioWebsitesBody() {
             {"/"}
           </span>
           <span aria-current="page" style={{ color: "#0A0A0A" }}>
-            {"Portfolio websites"}
+            {"Personal and portfolio websites"}
           </span>
         </nav>
         <h1>
-          {"Portfolio websites that let your work "}
+          {"A website for your name and "}
           <span className="hl">
-            {"speak"}
+            {"your work"}
           </span>
         </h1>
         <p className="lead">
-          {"Fast project galleries for designers, architects, studios and agencies, with a simple way for clients to enquire."}
+          {"For consultants, founders, designers and studios who want people to find them, trust them and get in touch."}
         </p>
         <div className="row g2">
           <Link className="btn p" href="/contact">
@@ -139,12 +143,12 @@ export default function PortfolioWebsitesBody() {
     <section className="sec sand sx-who">
       <div className="wrap stack g5">
         <h2>
-          {"Who portfolio websites are for"}
+          {"Who these websites are for"}
         </h2>
         <div className="grid3">
           <div className="card">
             <h3>
-              {"Architects and interior designers"}
+              {"Architects and designers"}
             </h3>
             <p className="muted">
               {"Big, sharp photos that still load quickly."}
@@ -152,10 +156,10 @@ export default function PortfolioWebsitesBody() {
           </div>
           <div className="card">
             <h3>
-              {"UI/UX and product designers"}
+              {"Consultants, founders and creators"}
             </h3>
             <p className="muted">
-              {"Deep case studies with problem, process and result."}
+              {"One home for your ideas, services, talks and press, found under your own name."}
             </p>
           </div>
           <div className="card">
@@ -173,11 +177,11 @@ export default function PortfolioWebsitesBody() {
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
           <h2>
-            {"What portfolio websites give you"}
+            {"What your website gives you"}
           </h2>
           <ul className="list">
             <li>
-              {"Your best work is the first thing people see"}
+              {"People find you when they search your name"}
             </li>
             <li>
               {"Big images without slow pages"}
@@ -242,7 +246,7 @@ export default function PortfolioWebsitesBody() {
     <section className="sec ink sx-bento">
       <div className="wrap stack g5">
         <h2>
-          {"Included in every portfolio website"}
+          {"Included in every website"}
         </h2>
         <div className="grid4">
           <Tile>
@@ -274,7 +278,7 @@ export default function PortfolioWebsitesBody() {
               {"Search"}
             </h3>
             <p className="muted">
-              {"CreativeWork schema for Google."}
+              {"Person and project markup that links your name to your work."}
             </p>
           </Tile>
         </div>
@@ -283,7 +287,7 @@ export default function PortfolioWebsitesBody() {
     <section className="sec sx-steps">
       <div className="wrap stack g5">
         <h2>
-          {"How we build your portfolio website"}
+          {"How we build it"}
         </h2>
         <div className="grid4">
           <div className="step">
@@ -336,7 +340,7 @@ export default function PortfolioWebsitesBody() {
     <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
-          {"Why build your portfolio website with DizitalGrow"}
+          {"Why build it with DizitalGrow"}
         </h2>
         <div className="grid4">
           <div className="card">
@@ -367,8 +371,12 @@ export default function PortfolioWebsitesBody() {
       </div>
     </section>
     <Detail
-      title="Portfolio advice before you build"
+      title="Advice before you build"
       items={[
+        {
+          title: "Personal site or portfolio?",
+          text: "If clients buy your advice, lead with who you help and what you know. If they judge your past work, lead with projects. The same site can do both, but one has to come first."
+        },
         {
           title: "Show fewer projects, explained better",
           text: "Three to six projects with a short story each work harder than thirty thumbnails. Say what the client needed, what you did and what changed.",

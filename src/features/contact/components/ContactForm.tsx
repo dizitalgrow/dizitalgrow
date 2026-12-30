@@ -1,25 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { contactSchema, type ContactFormData, GOAL_OPTIONS, BUDGET_OPTIONS } from "../schemas";
-import { submitContactEnquiry } from "../actions";
-import { sendEmailEnquiry, isEmailJSConfigured } from "@/lib/emailjs";
-import { VERIFIED_EMAIL } from "@/constants/navigation";
+import { sendGAEvent } from "@/components/analytics/GoogleAnalytics";
+import { sendEmailEnquiry } from "@/lib/emailjs";
 import { BUSINESS_PROFILE } from "@/lib/seo/business";
+import { whatsappUrl } from "@/lib/whatsapp";
+import { submitContactEnquiry } from "../actions";
+import { suggestedNeed } from "../need";
+import { contactSchema, type ContactFormData, GOAL_OPTIONS, BUDGET_OPTIONS } from "../schemas";
 
-/** Project enquiry form: validated in the browser, sent by EmailJS and the server action. */
+/** The enquiry as a WhatsApp message, for when the form can't send it. */
+function asMessage(data: ContactFormData) {
+  return [
+    `Hi DizitalGrow, I'm ${data.name}.`,
+    `I need: ${data.goal}`,
+    data.businessOrOrg && `Business: ${data.businessOrOrg}`,
+    data.description,
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** Project enquiry form. It only says "sent" once the email has really gone out. */
 export function ContactForm() {
   const [sentTo, setSentTo] = useState<string | null>(null);
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [unsent, setUnsent] = useState<ContactFormData | null>(null);
 
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting, submitCount },
+    getValues,
+    setValue,
+    formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
@@ -35,51 +51,32 @@ export function ContactForm() {
     },
   });
 
-  const hasErrors = submitCount > 0 && Object.keys(errors).length > 0;
+  // Preselect what the visitor was reading about. They can change it.
+  useEffect(() => {
+    const need = suggestedNeed(window.location.search);
+    if (need && !getValues("goal")) setValue("goal", need);
+  }, [getValues, setValue]);
 
   const onSubmit = async (data: ContactFormData) => {
-    setServerError(null);
-    if (data.websiteHoneypot) {
-      setServerError("Spam submission detected.");
+    setUnsent(null);
+    try {
+      const checked = await submitContactEnquiry(data);
+      if (!checked.success) throw new Error(checked.message);
+      await sendEmailEnquiry({ ...data, description: data.description || "No message given" });
+    } catch (error) {
+      console.error("[Contact form] The enquiry was not sent.", error);
+      setUnsent(data);
       return;
     }
-
-    try {
-      if (isEmailJSConfigured()) {
-        await sendEmailEnquiry({
-          name: data.name,
-          email: data.email,
-          phoneOrWhatsApp: data.phoneOrWhatsApp,
-          businessOrOrg: data.businessOrOrg,
-          goal: data.goal,
-          description: data.description,
-          budget: data.budget,
-        });
-      }
-
-      const serverResult = await submitContactEnquiry(data);
-      if (!serverResult.success) {
-        throw new Error(serverResult.message || "Failed to process enquiry.");
-      }
-
-      setSentTo(data.name.trim().split(/\s+/)[0] || "there");
-      reset();
-    } catch (err: unknown) {
-      console.error("[Contact Form Error]", err);
-      setServerError(
-        err instanceof Error
-          ? err.message
-          : `We could not send your enquiry. Please email us at ${VERIFIED_EMAIL}.`
-      );
-    }
+    sendGAEvent("generate_lead", { method: "form", need: data.goal });
+    setSentTo(data.name.trim().split(/\s+/)[0]);
+    reset();
   };
 
   if (sentTo) {
     return (
       <div className="sent stack g2" role="status">
-        <h2 className="no-label" style={{ fontSize: 28 }}>
-          Thanks, {sentTo}. We got your message.
-        </h2>
+        <h2 style={{ fontSize: 28 }}>Thanks, {sentTo}. We got your message.</h2>
         <p style={{ color: "#0A0A0A" }}>
           We reply within one business day. If it&apos;s urgent, message us on WhatsApp at {BUSINESS_PROFILE.telephoneDisplay}.
         </p>
@@ -90,111 +87,112 @@ export function ContactForm() {
     );
   }
 
-  const err = (message?: string) => (message ? <span className="err">{message}</span> : null);
+  /** Links a field to its error, for screen readers. */
+  const describe = (name: keyof ContactFormData) => ({
+    "aria-invalid": Boolean(errors[name]),
+    "aria-describedby": errors[name] ? `${name}-error` : undefined,
+  });
+  const err = (name: keyof ContactFormData) =>
+    errors[name]?.message ? (
+      <span className="err" id={`${name}-error`} role="alert">
+        {errors[name].message}
+      </span>
+    ) : null;
 
   return (
     <form className="stack g3" aria-label="Project enquiry" noValidate onSubmit={handleSubmit(onSubmit)}>
-      <h2 className="no-label" style={{ fontSize: 28 }}>
-        Project enquiry
-      </h2>
-      {hasErrors && (
-        <p className="err" role="alert">
-          Please fix the fields marked below.
-        </p>
-      )}
-      {serverError && (
-        <p className="err" role="alert">
-          {serverError}
-        </p>
-      )}
-
       <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
         <label htmlFor="websiteHoneypot">Leave this empty</label>
         <input id="websiteHoneypot" type="text" tabIndex={-1} autoComplete="off" {...register("websiteHoneypot")} />
       </div>
 
-      <div className="grid2" style={{ gap: 16 }}>
-        <div className="field">
-          <label htmlFor="c-name">Your name *</label>
-          <input id="c-name" autoComplete="name" aria-invalid={Boolean(errors.name)} {...register("name")} />
-          {err(errors.name?.message)}
-        </div>
-        <div className="field">
-          <label htmlFor="c-mail">Email *</label>
-          <input id="c-mail" type="email" autoComplete="email" aria-invalid={Boolean(errors.email)} {...register("email")} />
-          {err(errors.email?.message)}
-        </div>
-        <div className="field">
-          <label htmlFor="c-ph">Phone or WhatsApp *</label>
-          <input
-            id="c-ph"
-            type="tel"
-            autoComplete="tel"
-            aria-invalid={Boolean(errors.phoneOrWhatsApp)}
-            {...register("phoneOrWhatsApp")}
-          />
-          {err(errors.phoneOrWhatsApp?.message)}
-        </div>
-        <div className="field">
-          <label htmlFor="c-biz">Business name</label>
-          <input id="c-biz" autoComplete="organization" {...register("businessOrOrg")} />
-        </div>
-      </div>
-
-      <div className="field">
-        <label htmlFor="c-goal">What do you need? *</label>
-        <select id="c-goal" aria-invalid={Boolean(errors.goal)} {...register("goal")}>
-          <option value="">Choose one</option>
+      <fieldset className="field picks" aria-describedby={errors.goal ? "goal-error" : undefined}>
+        <legend>What do you need?</legend>
+        <div>
           {GOAL_OPTIONS.map((option) => (
-            <option key={option}>{option}</option>
+            <label key={option}>
+              <input type="radio" value={option} {...register("goal")} />
+              <span>{option}</span>
+            </label>
           ))}
-        </select>
-        {err(errors.goal?.message)}
+        </div>
+        {err("goal")}
+      </fieldset>
+
+      <div className="field">
+        <label htmlFor="c-name">Your name</label>
+        <input id="c-name" autoComplete="name" {...describe("name")} {...register("name")} />
+        {err("name")}
+      </div>
+      <div className="form-pair">
+        <div className="field">
+          <label htmlFor="c-ph">Phone or WhatsApp</label>
+          <input id="c-ph" type="tel" autoComplete="tel" {...describe("phoneOrWhatsApp")} {...register("phoneOrWhatsApp")} />
+          {err("phoneOrWhatsApp")}
+        </div>
+        <div className="field">
+          <label htmlFor="c-mail">Email</label>
+          <input id="c-mail" type="email" autoComplete="email" {...describe("email")} {...register("email")} />
+          {err("email")}
+        </div>
       </div>
 
       <div className="field">
-        <label htmlFor="c-msg">Tell us a little more *</label>
+        <label htmlFor="c-msg">Anything we should know? (optional)</label>
         <textarea
           id="c-msg"
-          placeholder="What do you sell, and what should the project achieve?"
-          aria-invalid={Boolean(errors.description)}
+          placeholder="What you sell, your website or Instagram link, any deadline"
+          {...describe("description")}
           {...register("description")}
         />
-        {err(errors.description?.message)}
+        {err("description")}
       </div>
 
-      <div className="field">
-        <label htmlFor="c-bud">Budget (optional)</label>
-        <select id="c-bud" {...register("budget")}>
-          {BUDGET_OPTIONS.map((option) => (
-            <option key={option}>{option}</option>
-          ))}
-        </select>
+      <details className="more-f">
+        <summary>Add business name and budget (optional)</summary>
+        <div className="form-pair">
+          <div className="field">
+            <label htmlFor="c-biz">Business name</label>
+            <input id="c-biz" autoComplete="organization" {...register("businessOrOrg")} />
+          </div>
+          <div className="field">
+            <label htmlFor="c-bud">Budget</label>
+            <select id="c-bud" {...register("budget")}>
+              {BUDGET_OPTIONS.map((option) => (
+                <option key={option}>{option}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <div className="stack g1">
+        <label className="agree" htmlFor="c-agree">
+          <input id="c-agree" type="checkbox" {...describe("privacyConsent")} {...register("privacyConsent")} />
+          <span>
+            DizitalGrow may use these details to reply about my project. <Link href="/privacy-policy">Privacy policy</Link>
+          </span>
+        </label>
+        {err("privacyConsent")}
       </div>
 
-      <label
-        htmlFor="c-agree"
-        className="row g2"
-        style={{ flexWrap: "nowrap", alignItems: "flex-start", fontSize: 14, color: "#555555" }}
-      >
-        <input
-          id="c-agree"
-          type="checkbox"
-          style={{ width: 20, height: 20, marginTop: 2, accentColor: "#0A0A0A", flex: "none" }}
-          {...register("privacyConsent")}
-        />
-        <span>
-          I agree that DizitalGrow may use these details to reply about my project, as described in the{" "}
-          <Link href="/privacy-policy">Privacy Policy</Link>.
-        </span>
-      </label>
-      {err(errors.privacyConsent?.message)}
+      {unsent && (
+        <div className="unsent stack g2" role="alert">
+          <p>
+            <b>Your enquiry was not sent.</b> Nothing you typed is lost. Send it on WhatsApp instead, or email{" "}
+            <a href={`mailto:${BUSINESS_PROFILE.email}`}>{BUSINESS_PROFILE.email}</a>.
+          </p>
+          <a className="btn p" href={whatsappUrl(asMessage(unsent))} target="_blank" rel="noopener noreferrer">
+            Send it on WhatsApp
+          </a>
+        </div>
+      )}
 
-      <button type="submit" className="btn p" style={{ width: "100%" }} disabled={isSubmitting}>
-        {isSubmitting ? "Sending…" : "Send enquiry →"}
+      <button type="submit" className="btn p lg" disabled={isSubmitting}>
+        {isSubmitting ? "Sending…" : unsent ? "Try again" : "Send enquiry"}
       </button>
-      <p className="mono muted" style={{ textAlign: "center" }}>
-        Spam-protected · Reply within 1 business day
+      <p className="muted" style={{ fontSize: 15 }}>
+        Free first call. We reply within one business day.
       </p>
     </form>
   );

@@ -88,7 +88,7 @@ export function getContextualInternalLinks(category = "", tags: string[] = []): 
   // 4. Free Growth Tools
   links.push({
     label: "Free marketing and SEO tools",
-    href: "/tools/marketing-seo",
+    href: "/tools#marketing-seo",
     description: "UTM builders, slug generators and ad calculators.",
     badge: "Free tool",
   });

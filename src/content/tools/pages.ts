@@ -353,7 +353,7 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
       "profit-margin-calculator"
     ],
     cta: {
-      href: "/solutions/business-websites",
+      href: "/services/web-development",
       label: "business websites"
     }
   },
@@ -469,7 +469,7 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
       "invoice-generator"
     ],
     cta: {
-      href: "/solutions/business-websites",
+      href: "/services/web-development",
       label: "business websites"
     }
   },
@@ -990,172 +990,6 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
       label: "Meta Ads management"
     }
   },
-  "json-formatter": {
-    name: "JSON formatter",
-    h1: [
-      "JSON formatter and ",
-      "validator"
-    ],
-    lead: "Format messy JSON, minify it, and spot the exact line of any syntax error.",
-    steps: [
-      "Paste JSON",
-      "Format or minify",
-      "Fix errors at the marked line"
-    ],
-    detail: [
-      {
-        title: "Common reasons JSON fails",
-        text: "Look for a comma after the last item, single quotes in place of double quotes, a missing bracket, or comments left in the file. JSON does not allow any of them."
-      },
-      {
-        title: "Format for reading, minify for sending",
-        text: "Use the formatted version when you debug or review. Use the minified version in an API request or a config that a machine reads, since it is smaller.",
-        link: {
-          label: "See web app development",
-          href: "/services/web-applications"
-        }
-      }
-    ],
-    faqs: [
-      {
-        question: "Is it safe to paste private data?",
-        answer: "It runs in your browser and sends nothing, but avoid pasting live secret keys anywhere."
-      },
-      {
-        question: "Why does valid JavaScript fail?",
-        answer: "JSON needs double quotes and no trailing commas."
-      },
-      {
-        question: "What does JSON stand for?",
-        answer: "JavaScript Object Notation. It is a text format that most programming languages and APIs can read."
-      },
-      {
-        question: "Does formatting change my data?",
-        answer: "No. It only changes spaces and line breaks. Keys, values and order stay the same."
-      },
-      {
-        question: "Is it free?",
-        answer: "Yes. No sign-up, no limits and no ads."
-      }
-    ],
-    related: [
-      "css-gradient-generator",
-      "box-shadow-generator",
-      "qr-code-generator"
-    ],
-    cta: {
-      href: "/services/web-applications",
-      label: "web applications"
-    }
-  },
-  "css-gradient-generator": {
-    name: "CSS gradient generator",
-    h1: [
-      "CSS gradient ",
-      "generator"
-    ],
-    lead: "Design linear and radial gradients visually and copy clean CSS.",
-    steps: [
-      "Pick type and angle",
-      "Add colour stops",
-      "Copy the CSS"
-    ],
-    detail: [
-      {
-        title: "Keep text readable on a gradient",
-        text: "Check your text against both the lightest and the darkest part of the gradient. If it fails at one end, narrow the range of colours or put the text on a solid panel."
-      },
-      {
-        title: "Avoid the muddy middle",
-        text: "Two colours from opposite sides of the colour wheel can turn grey where they meet. Add a third stop between them, or pick colours that sit closer together."
-      }
-    ],
-    faqs: [
-      {
-        question: "Do gradients slow a page?",
-        answer: "No. CSS gradients are lighter than image files."
-      },
-      {
-        question: "Do CSS gradients work in every browser?",
-        answer: "Yes. Linear and radial gradients work in all current browsers without prefixes."
-      },
-      {
-        question: "Can I use a gradient on text?",
-        answer: "Yes, with background-clip set to text and a transparent text colour. Always set a plain fallback colour."
-      },
-      {
-        question: "Is it free?",
-        answer: "Yes. No sign-up, no limits and no ads."
-      },
-      {
-        question: "Is my data saved?",
-        answer: "No. The tool runs in your browser and nothing you type is sent to our servers."
-      }
-    ],
-    related: [
-      "json-formatter",
-      "box-shadow-generator",
-      "qr-code-generator"
-    ],
-    cta: {
-      href: "/services/web-development",
-      label: "website development"
-    }
-  },
-  "box-shadow-generator": {
-    name: "Box shadow generator",
-    h1: [
-      "CSS box shadow ",
-      "generator"
-    ],
-    lead: "Set offset, blur, spread and opacity visually, then copy the CSS.",
-    steps: [
-      "Move the sliders",
-      "Preview on the card",
-      "Copy the CSS"
-    ],
-    detail: [
-      {
-        title: "Shadows should explain height",
-        text: "A shadow tells people that something sits above the page, like a menu or a dialog. If every card has one, it stops meaning anything. Use a border or background for the rest."
-      },
-      {
-        title: "Softer usually looks better",
-        text: "Low opacity with a larger blur looks closer to real light than a dark, hard edge. Keep the light coming from the same direction across the whole page."
-      }
-    ],
-    faqs: [
-      {
-        question: "What is an inset shadow?",
-        answer: "A shadow drawn inside the box instead of outside."
-      },
-      {
-        question: "What do the four box-shadow numbers mean?",
-        answer: "Horizontal offset, vertical offset, blur and spread, in that order. The colour comes after them."
-      },
-      {
-        question: "Can one element have two shadows?",
-        answer: "Yes. Separate them with a comma. The first one sits on top."
-      },
-      {
-        question: "Is it free?",
-        answer: "Yes. No sign-up, no limits and no ads."
-      },
-      {
-        question: "Is my data saved?",
-        answer: "No. The tool runs in your browser and nothing you type is sent to our servers."
-      }
-    ],
-    related: [
-      "json-formatter",
-      "css-gradient-generator",
-      "qr-code-generator"
-    ],
-    cta: {
-      href: "/services/web-development",
-      label: "website development"
-    }
-  },
   "qr-code-generator": {
     name: "QR code generator",
     h1: [
@@ -1205,9 +1039,8 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
       }
     ],
     related: [
-      "json-formatter",
-      "css-gradient-generator",
-      "box-shadow-generator",
+      "utm-builder",
+      "word-counter",
       "whatsapp-link-generator"
     ],
     cta: {
@@ -1664,7 +1497,7 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
       "profit-margin-calculator"
     ],
     cta: {
-      href: "/solutions/web-applications",
+      href: "/services/web-applications",
       label: "custom calculators and web apps",
       title: "Want a calculator like this on your site?",
       text: "We build loan, quote and price calculators that send the enquiry straight to your team."

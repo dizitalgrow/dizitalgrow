@@ -133,8 +133,6 @@ export const SERVICE_READING: Record<string, string[]> = {
 };
 
 export const SOLUTION_READING: Record<string, string[]> = {
-  "web-applications": [C.apps, C.ai],
-  "mobile-applications": [C.apps],
   "saas-development": [C.apps, C.ai],
   "landing-pages": [C.google, C.meta],
   "ecommerce-websites": [C.web, C.meta],
@@ -148,7 +146,6 @@ export const TOOL_CATEGORY_READING: Record<string, string[]> = {
   "marketing-seo": [C.seo, C.google],
   "creators-social-media": [C.meta, C.growth],
   "business-freelancers": [C.web, C.ai],
-  "developer-utilities": [C.web],
   "everyday-calculators": [C.growth, C.web],
   "career-students": [],
 };

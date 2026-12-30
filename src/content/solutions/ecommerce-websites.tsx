@@ -392,6 +392,14 @@ export default function EcommerceWebsitesBody() {
           text: "Surprise delivery charges, forced sign-up, slow pages and unclear returns. Show the full price early, let people buy as a guest, and offer UPI, cards and cash on delivery if you can handle it."
         },
         {
+          title: "Product pages do the selling",
+          text: "Show real photos, size or fit help, delivery time, return rules and honest reviews. If a customer has to ask on Instagram, the page is missing something."
+        },
+        {
+          title: "Repeat customers pay for the ads",
+          text: "The first order often makes little profit once ads and shipping are paid. Reorder reminders and bundles bring people back without another click to pay for."
+        },
+        {
           title: "Know your margin before you advertise",
           text: "Work out what is left after product cost, shipping, returns and fees. That number tells you how much you can spend to win an order.",
           link: {

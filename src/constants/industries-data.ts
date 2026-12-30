@@ -127,8 +127,8 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       { name: "Conversion Tracking", href: "/services/conversion-tracking", description: "Measure phone calls and appointment bookings accurately." },
     ],
     relatedSolutions: [
-      { name: "Professional Websites", href: "/solutions/professional-websites", description: "Credibility platforms for medical specialists." },
-      { name: "Web Applications", href: "/solutions/web-applications", description: "Interactive patient portals and booking workflows." },
+      { name: "Professional Websites", href: "/industries/professional-services", description: "Credibility platforms for medical specialists." },
+      { name: "Web Applications", href: "/services/web-applications", description: "Interactive patient portals and booking workflows." },
     ],
     faqs: [
       {
@@ -259,77 +259,13 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       { name: "SEO & Digital Visibility", href: "/services/seo-visibility", description: "Rank course pages organically on Google." },
     ],
     relatedSolutions: [
-      { name: "Business Websites", href: "/solutions/business-websites", description: "Commercial websites for training institutes." },
+      { name: "Business Websites", href: "/services/web-development", description: "Commercial websites for training institutes." },
       { name: "Landing Pages", href: "/solutions/landing-pages", description: "Dedicated admission campaign landing pages." },
     ],
     faqs: [
       {
         question: "Can we track student inquiries separately for each academic department or course?",
         answer: "Yes. We configure dedicated conversion tags and form parameters for each course, allowing your admissions team to know exactly which program generated each inquiry.",
-      },
-    ],
-  },
-
-  "ecommerce-retail": {
-    slug: "ecommerce-retail",
-    title: "Ecommerce & Retail",
-    eyebrow: "D2C BRANDS & DIGITAL STOREFRONTS",
-    h1: "Digital Solutions for Ecommerce Brands and Retail Storefronts",
-    metaTitle: "Ecommerce Development & Digital Advertising | DizitalGrow",
-    metaDescription:
-      "Full-stack e-commerce storefront development, server-side Meta CAPI tracking, Google Shopping ad management, and purchase conversion rate optimization.",
-    heroDescription:
-      "Digital retail is fiercely competitive. We build lightning-fast e-commerce storefronts, deploy server-side Meta Conversions API (CAPI) to recover lost purchase signals, and manage high-ROI advertising campaigns that scale consumer brands profitably.",
-    industryChallenges: [
-      "High cart abandonment rates on mobile devices caused by slow checkouts and cluttered UI.",
-      "Ad tracking loss where browser blockers and iOS privacy settings conceal up to 30% of sales attribution.",
-      "Rising cost-per-acquisition (CPA) on Meta and Google without accurate purchase signal feedback.",
-      "Catalog inventory synchronization bottlenecks between offline physical stores and online channels.",
-    ],
-    digitalRequirements: [
-      {
-        title: "Sub-Second Storefront Architecture",
-        description: "Instant product page transitions and smooth image swapping that keep shoppers engaged.",
-      },
-      {
-        title: "Server-Side Meta CAPI & GA4 Telemetry",
-        description: "Dual-channel purchase event dispatch with deduplication, ensuring every rupee of revenue is attributed.",
-      },
-      {
-        title: "Google Shopping & Catalog Ad Feeds",
-        description: "Structured Google Merchant Center and Meta Catalog feeds for automated dynamic retargeting.",
-      },
-      {
-        title: "Frictionless Mobile Checkout",
-        description: "Fast multi-gateway payment (UPI, Cards, NetBanking, COD) with automatic address autofill.",
-      },
-    ],
-    recommendedFeatures: [
-      "Sticky 'Add to Cart' and instant checkout bar on mobile viewports",
-      "Dynamic product bundle and volume discount calculators",
-      "Customer review integration with photo verification",
-      "Automated order tracking via WhatsApp and SMS integration",
-      "Product and Offer structured schema for rich Google search listings",
-    ],
-    howWeHelp: [
-      { step: "01", title: "Catalog & UX Audit", description: "We analyze drop-off rates across product pages, cart drawers, and checkout steps." },
-      { step: "02", title: "High-Speed Storefront Engineering", description: "We develop a sub-second Next.js e-commerce platform with optimized image delivery." },
-      { step: "03", title: "Server-Side Telemetry Deployment", description: "We configure Meta CAPI and Enhanced Conversions with complete event deduplication." },
-      { step: "04", title: "Acquisition Scaling", description: "We launch and optimize Google Shopping, Search, and Meta Advantage+ campaigns." },
-    ],
-    relatedServices: [
-      { name: "Meta Ads", href: "/services/meta-ads", description: "Scale D2C sales with catalog ads and creative hook testing." },
-      { name: "Meta Conversions API", href: "/meta-capi", description: "Protect your e-commerce ad attribution from browser blockers." },
-      { name: "Conversion Tracking", href: "/services/conversion-tracking", description: "Verify revenue, cart additions, and checkout steps." },
-    ],
-    relatedSolutions: [
-      { name: "Ecommerce Websites", href: "/solutions/ecommerce-websites", description: "Fast, conversion-focused online storefronts." },
-      { name: "Mobile Applications", href: "/solutions/mobile-applications", description: "Dedicated mobile shopping apps for repeat loyalty." },
-    ],
-    faqs: [
-      {
-        question: "How does server-side Meta CAPI help our online store?",
-        answer: "Browser ad blockers and iOS privacy controls frequently prevent client-side pixels from reporting purchases. CAPI sends verified purchase events directly from your server to Meta, restoring attribution and feeding smart bidding algorithms with complete data.",
       },
     ],
   },
@@ -387,8 +323,8 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
       { name: "Google Ads", href: "/services/google-ads", description: "Target procurement searches for industrial machinery and supplies." },
     ],
     relatedSolutions: [
-      { name: "Business Websites", href: "/solutions/business-websites", description: "Commercial websites built for corporate credibility." },
-      { name: "Web Applications", href: "/solutions/web-applications", description: "Custom procurement portals and RFQ tracking tools." },
+      { name: "Business Websites", href: "/services/web-development", description: "Commercial websites built for corporate credibility." },
+      { name: "Web Applications", href: "/services/web-applications", description: "Custom procurement portals and RFQ tracking tools." },
     ],
     faqs: [
       {
@@ -665,12 +601,12 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     relatedSolutions: [
       {
         name: "Professional Websites",
-        href: "/solutions/professional-websites",
+        href: "/industries/professional-services",
         description: "Websites tailored specifically for licensed professionals, law firms, and CAs.",
       },
       {
         name: "Business Websites",
-        href: "/solutions/business-websites",
+        href: "/services/web-development",
         description: "Commercial platforms for corporate advisory and B2B services.",
       },
     ],

@@ -79,18 +79,6 @@ const SocialMediaContentCalendar = dynamic(
   () => import("./SocialMediaContentCalendar").then((m) => m.SocialMediaContentCalendar),
   { ssr: false, loading: ToolSkeleton }
 );
-const JsonFormatterTool = dynamic(
-  () => import("./JsonFormatterTool").then((m) => m.JsonFormatterTool),
-  { ssr: false, loading: ToolSkeleton }
-);
-const CssGradientGenerator = dynamic(
-  () => import("./CssGradientGenerator").then((m) => m.CssGradientGenerator),
-  { ssr: false, loading: ToolSkeleton }
-);
-const BoxShadowGenerator = dynamic(
-  () => import("./BoxShadowGenerator").then((m) => m.BoxShadowGenerator),
-  { ssr: false, loading: ToolSkeleton }
-);
 const QrCodeGeneratorTool = dynamic(
   () => import("./QrCodeGeneratorTool").then((m) => m.QrCodeGeneratorTool),
   { ssr: false, loading: ToolSkeleton }
@@ -172,12 +160,6 @@ export function ToolRenderer({ slug }: ToolRendererProps) {
       return <YouTubeDescriptionBuilder />;
     case "social-media-content-calendar":
       return <SocialMediaContentCalendar />;
-    case "json-formatter":
-      return <JsonFormatterTool />;
-    case "css-gradient-generator":
-      return <CssGradientGenerator />;
-    case "box-shadow-generator":
-      return <BoxShadowGenerator />;
     case "qr-code-generator":
       return <QrCodeGeneratorTool />;
     case "percentage-calculator":

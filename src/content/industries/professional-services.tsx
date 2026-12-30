@@ -269,16 +269,16 @@ export default function ProfessionalServicesBody() {
           text: "Which documents do I need, how long will it take, and what does it cost? A short, correct answer on your site shows more skill than a list of awards."
         },
         {
+          title: "Write for a worried reader",
+          text: "People often look for a lawyer or accountant when something has gone wrong. Say what you handle, what happens at the first meeting and what to bring."
+        },
+        {
           title: "Referrals still check your website",
           text: "When someone recommends you, the next step is a search for your name. Make sure they find current partners, clear services and a phone number that someone answers."
         },
         {
           title: "Stay within your council's rules",
-          text: "The Bar Council of India and ICAI restrict advertising. We keep to information, avoid client names and claims, and you approve the text before it is published.",
-          link: {
-            label: "See professional websites",
-            href: "/solutions/professional-websites"
-          }
+          text: "The Bar Council of India and ICAI restrict advertising. We keep to information, avoid client names and claims, and you approve the text before it is published."
         }
       ]}
     />
@@ -292,9 +292,6 @@ export default function ProfessionalServicesBody() {
             {"Related"}
           </p>
           <div className="row g1">
-            <Link className="chip" href="/solutions/professional-websites">
-              {"Professional websites"}
-            </Link>
             <Link className="chip" href="/services/seo-visibility">
               {"SEO"}
             </Link>

@@ -11,7 +11,6 @@ import { DEFAULT_OG_IMAGES, SITE_LOCALE, SITE_NAME } from "./site";
 const DATA_DIR = path.join(process.cwd(), "data");
 const SETTINGS_PATH = path.join(DATA_DIR, "seo-settings.json");
 const TMP_SETTINGS_PATH = path.join(os.tmpdir(), "dizitalgrow-seo-settings.json");
-const PUBLIC_DIR = path.join(process.cwd(), "public");
 const SANITY_DOC_ID = "dizitalgrow-seo-settings";
 
 const globalForSeo = globalThis as unknown as {
@@ -161,17 +160,6 @@ export async function saveDynamicSeoSettings(
   try {
     await fs.mkdir(DATA_DIR, { recursive: true });
     await fs.writeFile(SETTINGS_PATH, serialized, "utf8");
-    try {
-      await fs.mkdir(PUBLIC_DIR, { recursive: true });
-      await fs.writeFile(path.join(PUBLIC_DIR, "llms.txt"), merged.aiSearch.llmsTxt, "utf8");
-      await fs.writeFile(
-        path.join(PUBLIC_DIR, "llms-full.txt"),
-        buildLlmsFullTxt(merged),
-        "utf8"
-      );
-    } catch {
-      // public/ may be read-only; /llms.txt & /llms-full.txt route handlers serve live data
-    }
     return { settings: merged, storage: "filesystem" };
   } catch {
     // 3. Fallback to /tmp on read-only serverless filesystems (e.g. Vercel)

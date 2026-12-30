@@ -294,8 +294,8 @@ export default function ManufacturingBody() {
             {"Related"}
           </p>
           <div className="row g1">
-            <Link className="chip" href="/solutions/business-websites">
-              {"Business websites"}
+            <Link className="chip" href="/services/web-development">
+              {"Website development"}
             </Link>
             <Link className="chip" href="/services/seo-visibility">
               {"SEO"}

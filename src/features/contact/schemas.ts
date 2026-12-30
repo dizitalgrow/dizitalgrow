@@ -24,28 +24,23 @@ export const contactSchema = z.object({
   name: z
     .string()
     .min(2, { message: "Please enter your name." })
-    .max(100, { message: "Name cannot exceed 100 characters" }),
+    .max(100, { message: "Please shorten your name." }),
   email: z
     .string()
-    .min(1, { message: "Email is required" })
-    .email({ message: "Please enter a valid email address" }),
+    .min(1, { message: "Please enter your email." })
+    .email({ message: "Please check the email address." }),
   phoneOrWhatsApp: z
     .string()
-    .min(7, { message: "Please enter a valid phone or WhatsApp number" })
-    .max(20, { message: "Phone number too long" })
+    .min(7, { message: "Please enter your phone or WhatsApp number." })
+    .max(20, { message: "That number looks too long." })
     .regex(/^[+0-9\s-()]+$/, {
-      message: "Please enter a valid phone format (e.g. +91 98765 43210)",
+      message: "Use numbers only, such as +91 98765 43210.",
     }),
   businessOrOrg: z.string().max(120).optional().or(z.literal("")),
   goal: z
     .string()
     .min(1, { message: "Please choose what you need." }),
-  description: z
-    .string()
-    .min(10, {
-      message: "Please tell us a little more (at least 10 characters).",
-    })
-    .max(3000, { message: "Description cannot exceed 3000 characters" }),
+  description: z.string().max(3000, { message: "Please keep this under 3,000 characters." }).optional().or(z.literal("")),
   budget: z.string().optional().or(z.literal("")),
   privacyConsent: z.boolean().refine((val) => val === true, {
     message: "Please tick the box so we can reply.",
@@ -55,6 +50,3 @@ export const contactSchema = z.object({
 });
 
 export type ContactFormData = z.infer<typeof contactSchema>;
-
-// Backward compatibility alias for legacy components
-export const HELP_WITH_OPTIONS = GOAL_OPTIONS;

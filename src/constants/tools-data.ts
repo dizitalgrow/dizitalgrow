@@ -60,7 +60,7 @@ export const TOOL_CATEGORIES: Record<string, ToolCategory> = {
     tagline: "Search previews, UTM builders and metadata generators",
     metaTitle: "Free SEO, UTM and Ad Calculator Tools",
     description:
-      "Free marketing tools: SERP and Open Graph previews, meta title generator, UTM and WhatsApp link builders, and ROAS and ad budget calculators.",
+      "Free marketing tools: SERP and Open Graph previews, meta title generator, UTM, WhatsApp and QR code makers, and ROAS and ad budget calculators.",
     toolSlugs: [
       "meta-title-generator",
       "serp-preview",
@@ -68,6 +68,7 @@ export const TOOL_CATEGORIES: Record<string, ToolCategory> = {
       "slug-generator",
       "open-graph-preview",
       "whatsapp-link-generator",
+      "qr-code-generator",
       "roas-calculator",
       "ad-budget-calculator",
     ],
@@ -85,20 +86,6 @@ export const TOOL_CATEGORIES: Record<string, ToolCategory> = {
       "youtube-description-builder",
       "social-media-content-calendar",
       "word-counter",
-    ],
-  },
-  "developer-utilities": {
-    slug: "developer-utilities",
-    name: "Developer Utilities",
-    tagline: "Code generators, CSS builders and data formatters",
-    metaTitle: "Free JSON, CSS and QR Code Tools",
-    description:
-      "Free developer tools that run in your browser: a JSON formatter and validator, CSS gradient and box shadow generators, and a QR code generator.",
-    toolSlugs: [
-      "json-formatter",
-      "css-gradient-generator",
-      "box-shadow-generator",
-      "qr-code-generator",
     ],
   },
   "everyday-calculators": {
@@ -579,92 +566,11 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     relatedServiceName: "Meta Ads Management",
   },
 
-  "json-formatter": {
-    slug: "json-formatter",
-    title: "JSON Formatter",
-    categorySlug: "developer-utilities",
-    categoryName: "Developer Utilities",
-    tagline: "Validate, beautify, and minify JSON data with error detection",
-    metaTitle: "JSON Formatter and Validator Online",
-    metaDescription:
-      "Format, validate and minify JSON in your browser. See where a syntax error is and fix it. Free online JSON formatter, no upload and no sign-up.",
-    h1: "JSON Formatter & Validator",
-    description:
-      "Format messy JSON strings into clean, indented, readable structures, or minify JSON for compact network payloads. Includes instant syntax validation and points out the exact character location of parse errors.",
-    instructions: [
-      "Paste your raw JSON into the input editor.",
-      "Click 'Format (Beautify)' for indented 2-space readability, or 'Minify' for compressed single-line output.",
-      "Review any syntax error messages with line numbers if invalid.",
-      "Copy formatted output or clear the editor with one click.",
-    ],
-    exampleUseCases: [
-      "Developers debugging API responses and webhook payloads.",
-      "Engineers validating schema markup and configuration files.",
-    ],
-    relatedToolSlugs: ["css-gradient-generator", "box-shadow-generator"],
-    relatedServiceSlug: "web-applications",
-    relatedServiceName: "Web Application Development",
-  },
-
-  "css-gradient-generator": {
-    slug: "css-gradient-generator",
-    title: "CSS Gradient Generator",
-    categorySlug: "developer-utilities",
-    categoryName: "Developer Utilities",
-    tagline: "Interactive CSS linear and radial gradient builder",
-    metaTitle: "CSS Gradient Generator: Linear and Radial",
-    metaDescription:
-      "Make linear and radial CSS gradients. Pick colours, angle and stops, watch the preview and copy the CSS. Free gradient generator, no sign-up.",
-    h1: "CSS Gradient Generator",
-    description:
-      "Design subtle, high-performance CSS gradients visually. Adjust angle controls, customize color stops, switch between linear and radial types, and copy clean CSS code compatible with all modern browsers.",
-    instructions: [
-      "Select gradient type: Linear or Radial.",
-      "Adjust the angle slider (0° to 360°).",
-      "Pick your start and end colors using the color pickers.",
-      "Preview in real-time and copy the generated CSS snippet.",
-    ],
-    exampleUseCases: [
-      "Web designers building modern hero background accents.",
-      "Developers creating lightweight CSS background styles without heavy images.",
-    ],
-    relatedToolSlugs: ["box-shadow-generator", "json-formatter"],
-    relatedServiceSlug: "web-development",
-    relatedServiceName: "Website Development",
-  },
-
-  "box-shadow-generator": {
-    slug: "box-shadow-generator",
-    title: "Box Shadow Generator",
-    categorySlug: "developer-utilities",
-    categoryName: "Developer Utilities",
-    tagline: "Design clean, elevation CSS box shadows visually",
-    metaTitle: "CSS Box Shadow Generator with Live Preview",
-    metaDescription:
-      "Set the offset, blur, spread, colour and opacity of a CSS box shadow, see it live and copy the code. Free box shadow generator, no sign-up.",
-    h1: "CSS Box Shadow Generator",
-    description:
-      "Design clean, functional CSS box shadows without guessing pixel offsets. Control X and Y offsets, blur radius, spread, opacity, and inset shadows, then copy cross-browser CSS code.",
-    instructions: [
-      "Adjust horizontal (X) and vertical (Y) offsets.",
-      "Set blur radius and spread distance.",
-      "Choose shadow color and alpha transparency.",
-      "Toggle inset shadow if desired, and copy the clean CSS rule.",
-    ],
-    exampleUseCases: [
-      "UI developers engineering clean elevation for dropdowns and cards.",
-      "Designers testing subtle, accessible shadow depths.",
-    ],
-    relatedToolSlugs: ["css-gradient-generator", "qr-code-generator"],
-    relatedServiceSlug: "web-development",
-    relatedServiceName: "Website Development",
-  },
-
   "qr-code-generator": {
     slug: "qr-code-generator",
     title: "QR Code Generator",
-    categorySlug: "developer-utilities",
-    categoryName: "Developer Utilities",
+    categorySlug: "marketing-seo",
+    categoryName: "Marketing & SEO",
     tagline: "Generate clean, downloadable SVG and PNG QR codes",
     metaTitle: "QR Code Generator: Free SVG and PNG Download",
     metaDescription:

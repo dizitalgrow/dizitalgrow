@@ -6,6 +6,7 @@ import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 import { AudienceWord } from "@/features/home/components/AudienceWord";
 import { LeadDemo } from "@/features/home/components/LeadDemo";
+import { ProblemPicker } from "@/features/home/components/ProblemPicker";
 import { ProcessStack } from "@/features/home/components/ProcessStack";
 import { ServiceMenu } from "@/features/home/components/ServiceMenu";
 import { ToolLoop } from "@/features/home/components/ToolLoop";
@@ -28,13 +29,6 @@ export const faqs: FaqItem[] = [
     "question": "Can you fix tracking on a site someone else built?",
     "answer": "Yes. We audit your Pixel, GA4 and tags, then repair what's broken without rebuilding the site."
   }
-];
-
-const PROBLEMS = [
-  { title: "No one finds you", text: "People search for what you sell. Your name doesn't show up." },
-  { title: "Visitors leave", text: "The site is slow or unclear, so they close the tab." },
-  { title: "Ads burn money", text: "You pay for clicks. The phone stays quiet." },
-  { title: "Numbers don't add up", text: "You can't tell which ad or search brought a sale." },
 ];
 
 const AUDIENCES = [
@@ -85,17 +79,13 @@ export default function HomeBody({ posts }: { posts?: ReactNode }) {
         <LeadDemo />
       </section>
 
-      <section className="sec sx-problems">
+      <section className="sec">
         <div className="wrap stack g5">
-          <h2>Having a website is not the same as getting customers from it.</h2>
-          <div className="grid4">
-            {PROBLEMS.map((item) => (
-              <div className="card" key={item.title}>
-                <h3>{item.title}</h3>
-                <p className="muted">{item.text}</p>
-              </div>
-            ))}
+          <div className="sec-head">
+            <h2>What&apos;s going wrong right now?</h2>
+            <p className="lead">Pick the one that sounds like you. We&apos;ll show you what we would check first.</p>
           </div>
+          <ProblemPicker />
         </div>
       </section>
 
@@ -225,7 +215,7 @@ export default function HomeBody({ posts }: { posts?: ReactNode }) {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec" id="faq">
         <div className="wrap grid2">
           <div className="stack g3">
             <h2>Before you ask.</h2>

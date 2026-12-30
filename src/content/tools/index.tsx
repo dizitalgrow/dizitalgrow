@@ -5,7 +5,7 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { HeroStage } from "@/components/sections/HeroStage";
 import type { FaqItem } from "@/components/ui/Faq";
 import { TOOL_CATEGORIES, TOOL_COUNT } from "@/constants/tools-data";
-import { TOOL_CATEGORY_PAGES } from "./categories";
+import { TOOL_BLURBS, TOOL_CATEGORY_PAGES } from "./categories";
 import { TOOL_PAGES } from "./pages";
 
 export const faqs: FaqItem[] = [
@@ -69,14 +69,12 @@ export default function IndexBody() {
             <div className="stack g2">
               <h2>{category.name}</h2>
               <p className="muted">{category.short}</p>
-              <Link className="btn sm" href={`/tools/${slug}`}>
-                See all {TOOL_CATEGORIES[slug].toolSlugs.length}
-              </Link>
             </div>
             <div className="grid3">
               {TOOL_CATEGORIES[slug].toolSlugs.map((tool) => (
                 <Link className="card" href={`/tools/${tool}`} key={tool}>
                   <h3>{TOOL_PAGES[tool].name}</h3>
+                  <p className="muted">{TOOL_BLURBS[tool]}</p>
                   <span className="more">Open tool</span>
                 </Link>
               ))}
@@ -85,7 +83,6 @@ export default function IndexBody() {
         </section>
       ))}
       <Detail
-        sand
         title="Where to start"
         items={[
           {
