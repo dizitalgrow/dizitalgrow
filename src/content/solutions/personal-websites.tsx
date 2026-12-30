@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -20,7 +23,7 @@ export const faqs: FaqItem[] = [
 export default function PersonalWebsitesBody() {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -39,9 +42,6 @@ export default function PersonalWebsitesBody() {
             {"Personal websites"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Solution 01 · Personal brand"}
-        </span>
         <h1>
           {"Personal websites that win you "}
           <span className="hl">
@@ -60,6 +60,7 @@ export default function PersonalWebsitesBody() {
           </a>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true">
         <div className="mock">
           <div className="bar3">
@@ -88,8 +89,9 @@ export default function PersonalWebsitesBody() {
           </div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-who">
       <div className="wrap stack g5">
         <h2>
           {"Who personal websites are for"}
@@ -125,9 +127,6 @@ export default function PersonalWebsitesBody() {
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"Why it pays off"}
-          </p>
           <h2>
             {"What personal websites give you"}
           </h2>
@@ -152,9 +151,6 @@ export default function PersonalWebsitesBody() {
           </p>
           <div style={{ border: "1px solid #E4E4E7", background: "#fff" }}>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"01"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Home"}
@@ -165,9 +161,6 @@ export default function PersonalWebsitesBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"02"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"About"}
@@ -178,9 +171,6 @@ export default function PersonalWebsitesBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"03"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Services"}
@@ -191,9 +181,6 @@ export default function PersonalWebsitesBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"04"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Writing"}
@@ -204,9 +191,6 @@ export default function PersonalWebsitesBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"05"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Contact"}
@@ -220,48 +204,48 @@ export default function PersonalWebsitesBody() {
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-bento">
       <div className="wrap stack g5">
         <h2>
           {"Included in every personal website"}
         </h2>
         <div className="grid4">
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          <Tile>
+            <h3>
               {"Clean type"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Strong, readable type that signals authority."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Fast"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Static pages that load in under a second."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Findable"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Person schema linking your real profiles."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Easy to update"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"A simple CMS for posts and pages."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-steps">
       <div className="wrap stack g5">
         <h2>
           {"How we build your personal website"}
@@ -314,16 +298,13 @@ export default function PersonalWebsitesBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why build your personal website with DizitalGrow"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Your voice, not a template"}
             </h3>
@@ -332,9 +313,6 @@ export default function PersonalWebsitesBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Ready for search"}
             </h3>
@@ -343,9 +321,6 @@ export default function PersonalWebsitesBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Simple to update"}
             </h3>
@@ -359,9 +334,6 @@ export default function PersonalWebsitesBody() {
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Personal websites questions"}
           </h2>
@@ -383,24 +355,11 @@ export default function PersonalWebsitesBody() {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Ready to own your name online?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Tell us what you want to be known for. We'll plan the pages around it."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Ready to own your name online?"}
+      text={"Tell us what you want to be known for. We'll plan the pages around it."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

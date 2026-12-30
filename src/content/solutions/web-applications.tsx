@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -20,7 +23,7 @@ export const faqs: FaqItem[] = [
 export default function WebApplicationsBody() {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -39,9 +42,6 @@ export default function WebApplicationsBody() {
             {"Web applications"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Solution 08 · Business software"}
-        </span>
         <h1>
           {"Business software that fits how your team "}
           <span className="hl">
@@ -60,6 +60,7 @@ export default function WebApplicationsBody() {
           </a>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true">
         <div className="mock">
           <div className="bar3">
@@ -123,8 +124,9 @@ export default function WebApplicationsBody() {
           </div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-who">
       <div className="wrap stack g5">
         <h2>
           {"Who web applications are for"}
@@ -160,9 +162,6 @@ export default function WebApplicationsBody() {
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"Why it pays off"}
-          </p>
           <h2>
             {"What web applications give you"}
           </h2>
@@ -187,9 +186,6 @@ export default function WebApplicationsBody() {
           </p>
           <div style={{ border: "1px solid #E4E4E7", background: "#fff" }}>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"01"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Login"}
@@ -200,9 +196,6 @@ export default function WebApplicationsBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"02"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Dashboard"}
@@ -213,9 +206,6 @@ export default function WebApplicationsBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"03"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Records"}
@@ -226,9 +216,6 @@ export default function WebApplicationsBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"04"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Reports"}
@@ -239,9 +226,6 @@ export default function WebApplicationsBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"05"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Settings"}
@@ -255,48 +239,48 @@ export default function WebApplicationsBody() {
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-bento">
       <div className="wrap stack g5">
         <h2>
           {"Included in every web application"}
         </h2>
         <div className="grid4">
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          <Tile>
+            <h3>
               {"Tables"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Sorting, filters and pagination for busy teams."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Live updates"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Changes show instantly for everyone."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Access control"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Each person sees only their data."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Backups"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Automatic backups and audit trails."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-steps">
       <div className="wrap stack g5">
         <h2>
           {"How we build your web application"}
@@ -349,16 +333,13 @@ export default function WebApplicationsBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why build your web application with DizitalGrow"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Built around your process"}
             </h3>
@@ -367,9 +348,6 @@ export default function WebApplicationsBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Access for the right people"}
             </h3>
@@ -378,9 +356,6 @@ export default function WebApplicationsBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Reports without spreadsheets"}
             </h3>
@@ -394,9 +369,6 @@ export default function WebApplicationsBody() {
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Web applications questions"}
           </h2>
@@ -418,24 +390,11 @@ export default function WebApplicationsBody() {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Tired of running on spreadsheets?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Show us your current process. We'll sketch the app that replaces it."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Tired of running on spreadsheets?"}
+      text={"Show us your current process. We'll sketch the app that replaces it."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

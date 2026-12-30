@@ -1,0 +1,55 @@
+/*
+ * DizitalGrow colours for the React Bits components. Unlayered on purpose: the
+ * components bring their own unlayered styles, which would win over design.css.
+ * No shadows anywhere on this site.
+ */
+.dg .tile { padding: clamp(24px, 2.6vw, 36px); border-radius: 24px; background-color: #F7F7F7; box-shadow: none; }
+.dg .tile:nth-child(4n + 2) { background-color: #D5FF40; }
+.dg .tile:nth-child(4n + 3) { background-color: #050505; }
+.dg .tile:nth-child(4n + 3) h3 { color: #FFFFFF; }
+.dg .tile:nth-child(4n + 3) .muted { color: #C4C4C8; }
+.dg .tile:nth-child(4n + 2) .muted { color: #262626; }
+.dg .ink .tile { background-color: #161616; }
+.dg .ink .tile h3 { color: #FFFFFF; }
+.dg .ink .tile .muted { color: #C4C4C8; }
+.dg .ink .tile:nth-child(4n + 2) { background-color: #D5FF40; }
+.dg .ink .tile:nth-child(4n + 2) h3 { color: #050505; }
+.dg .ink .tile:nth-child(4n + 2) .muted { color: #262626; }
+.dg .tile .spotlight-card__border { display: none; }
+/* A lime light does not show on lime, so that tile gets a white one. */
+.dg .tile:nth-child(4n + 2) .spotlight-card__light { filter: brightness(0) invert(1); }
+
+.dg .steps-stack .scroll-stack__inner { padding-inline: 0; }
+.dg .scroll-stack-card.ps { height: auto; min-height: 320px; display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 3.2vw, 44px); border-radius: 24px; background: #F4F4F5; color: #3F3F46; box-shadow: none; }
+.dg .scroll-stack-card.ps.lime { background: #D5FF40; color: #262626; }
+.dg .scroll-stack-card.ps.ink { background: #050505; color: #C4C4C8; }
+.dg .ps.ink h2,
+.dg .ps.ink h3,
+.dg .ps.ink .ps-n,
+.dg .ps.ink .ps-lead,
+.dg .ps.ink .mono { color: #FFFFFF; }
+.dg .ps.ink .muted { color: #C4C4C8; }
+.dg .ps.lime .muted { color: #262626; }
+.dg .ps h3 { font-size: clamp(34px, 4vw, 60px); letter-spacing: -0.04em; line-height: 1; }
+.dg .ps > p { font-size: 19px; }
+.dg .ps ul:not(.list) { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: auto 0 0; padding: 0; }
+.dg .ps ul:not(.list) li { padding: 8px 16px; border: 1px solid currentColor; border-radius: 999px; font-weight: 600; font-size: 15px; }
+.dg .scroll-stack-card.ps.wide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px clamp(32px, 5vw, 80px); align-content: center; min-height: 420px; }
+.dg .ps.wide h2 { font-size: clamp(30px, 3.4vw, 50px); }
+.dg .ps-n { font: 800 28px/1 var(--font-head), sans-serif; color: #050505; }
+.dg .ps-lead { font-size: 20px; font-weight: 600; color: #050505; }
+.dg .ps.ink .list li::before { background: #D5FF40; }
+
+.dg .svc-menu { height: auto; }
+.dg .svc-menu .flowing-menu__item { flex: none; height: clamp(76px, 8.4vw, 124px); }
+.dg .svc-menu .flowing-menu__label { font-family: var(--font-head), sans-serif; font-variation-settings: "opsz" 96; font-weight: 800; font-size: clamp(28px, 4.6vw, 68px); letter-spacing: -0.04em; }
+.dg .svc-menu .flowing-menu__part-text { font-family: var(--font-head), sans-serif; font-weight: 800; font-size: clamp(26px, 4.2vw, 62px); }
+.dg .svc-menu .flowing-menu__link { padding: 0; gap: 0; color: #050505; }
+.dg .svc-menu .flowing-menu__index { min-width: 0; }
+.dg .svc-menu .flowing-menu__meta { opacity: 1; color: #555555; font-size: 16px; line-height: 1.45; width: 300px; }
+@media (max-width: 860px) {
+  .dg .svc-menu .flowing-menu__meta { display: none; }
+}
+
+.dg .aud-word .text-rotate-highlight { border-radius: 16px; padding-inline: 0.22em; box-shadow: none; }
+.dg .logoloop__content { border-radius: 999px; }

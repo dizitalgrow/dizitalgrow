@@ -1,10 +1,11 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 
 export default function WorkBody() {
   return (
     <>
-    <section className="wrap stack g3" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
+    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -34,19 +35,19 @@ export default function WorkBody() {
         </p>
       </div>
     </section>
-    <section className="wrap stack g5" style={{ paddingBottom: "96px" }}>
-      <article style={{ border: "1px solid #E4E4E7", background: "#fff" }}>
-        <div className="row g2" style={{ justifyContent: "space-between", padding: "16px 24px", borderBottom: "1px solid #E4E4E7", background: "#F7F7F7" }}>
+    <section className="wrap cases">
+      <article className="case">
+        <div className="case-top">
           <span className="mono">
-            {"Concept 1 · Healthcare"}
+            {"Healthcare"}
           </span>
           <span className="chip l">
             {"Concept demonstration"}
           </span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,340px),1fr))", gap: "32px", padding: "32px" }}>
+        <div className="case-in">
           <div className="stack g3">
-            <h2 style={{ fontSize: "30px" }}>
+            <h2>
               {"Patient portal for a diagnostic centre"}
             </h2>
             <div>
@@ -81,7 +82,7 @@ export default function WorkBody() {
             </div>
           </div>
           <div className="stack g3">
-            <div aria-hidden="true">
+            <div className="case-pic" aria-hidden="true">
               <div className="mock">
                 <div className="bar3">
                   <i></i>
@@ -164,18 +165,18 @@ export default function WorkBody() {
           </div>
         </div>
       </article>
-      <article style={{ border: "1px solid #E4E4E7", background: "#fff" }}>
-        <div className="row g2" style={{ justifyContent: "space-between", padding: "16px 24px", borderBottom: "1px solid #E4E4E7", background: "#F7F7F7" }}>
+      <article className="case">
+        <div className="case-top">
           <span className="mono">
-            {"Concept 2 · Ecommerce"}
+            {"Ecommerce"}
           </span>
           <span className="chip l">
             {"Concept demonstration"}
           </span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,340px),1fr))", gap: "32px", padding: "32px" }}>
+        <div className="case-in">
           <div className="stack g3">
-            <h2 style={{ fontSize: "30px" }}>
+            <h2>
               {"D2C store with server-side tracking"}
             </h2>
             <div>
@@ -207,7 +208,7 @@ export default function WorkBody() {
             </div>
           </div>
           <div className="stack g3">
-            <div aria-hidden="true">
+            <div className="case-pic" aria-hidden="true">
               <div className="mock">
                 <div className="bar3">
                   <i></i>
@@ -291,18 +292,18 @@ export default function WorkBody() {
           </div>
         </div>
       </article>
-      <article style={{ border: "1px solid #E4E4E7", background: "#fff" }}>
-        <div className="row g2" style={{ justifyContent: "space-between", padding: "16px 24px", borderBottom: "1px solid #E4E4E7", background: "#F7F7F7" }}>
+      <article className="case">
+        <div className="case-top">
           <span className="mono">
-            {"Concept 3 · Manufacturing"}
+            {"Manufacturing"}
           </span>
           <span className="chip l">
             {"Concept demonstration"}
           </span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,340px),1fr))", gap: "32px", padding: "32px" }}>
+        <div className="case-in">
           <div className="stack g3">
-            <h2 style={{ fontSize: "30px" }}>
+            <h2>
               {"Corporate site and RFP engine"}
             </h2>
             <div>
@@ -334,7 +335,7 @@ export default function WorkBody() {
             </div>
           </div>
           <div className="stack g3">
-            <div aria-hidden="true">
+            <div className="case-pic" aria-hidden="true">
               <div className="mock">
                 <div className="bar3">
                   <i></i>
@@ -385,16 +386,13 @@ export default function WorkBody() {
         </div>
       </article>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-why">
       <div className="wrap stack g5">
         <h2>
           {"What every build has in common"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Plan before code"}
             </h3>
@@ -403,9 +401,6 @@ export default function WorkBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Tested on real phones"}
             </h3>
@@ -414,9 +409,6 @@ export default function WorkBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Tracking included"}
             </h3>
@@ -425,9 +417,6 @@ export default function WorkBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"04"}
-            </span>
             <h3>
               {"Clear labels"}
             </h3>
@@ -438,24 +427,11 @@ export default function WorkBody() {
         </div>
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Have a similar problem?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Tell us about it. We will show you how we would solve it before you commit."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Have a similar problem?"}
+      text={"Tell us about it. We will show you how we would solve it before you commit."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

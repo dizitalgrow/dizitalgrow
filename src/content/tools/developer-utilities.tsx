@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function DeveloperUtilitiesBody() {
   return (
     <>
-    <section className="wrap stack g3" style={{ paddingTop: "56px", paddingBottom: "64px" }}>
+    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "64px" }}>
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -35,9 +35,6 @@ export default function DeveloperUtilitiesBody() {
     <section className="sec sm sand">
       <div className="wrap grid3">
         <Link className="card" href="/tools/json-formatter">
-          <span className="num">
-            {"01"}
-          </span>
           <h3>
             {"JSON formatter"}
           </h3>
@@ -49,9 +46,6 @@ export default function DeveloperUtilitiesBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/css-gradient-generator">
-          <span className="num">
-            {"02"}
-          </span>
           <h3>
             {"CSS gradient generator"}
           </h3>
@@ -63,9 +57,6 @@ export default function DeveloperUtilitiesBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/box-shadow-generator">
-          <span className="num">
-            {"03"}
-          </span>
           <h3>
             {"Box shadow generator"}
           </h3>
@@ -77,9 +68,6 @@ export default function DeveloperUtilitiesBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/qr-code-generator">
-          <span className="num">
-            {"04"}
-          </span>
           <h3>
             {"QR code generator"}
           </h3>
@@ -117,9 +105,6 @@ export default function DeveloperUtilitiesBody() {
           </div>
         </div>
         <Link className="card" href="/solutions/web-applications">
-          <p className="mono muted">
-            {"Custom tools"}
-          </p>
           <h3>
             {"Want a tool like this for your business?"}
           </h3>

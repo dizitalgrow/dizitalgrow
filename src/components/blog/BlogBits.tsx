@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import Image from "next/image";
 import { isRealAuthor, urlFor, type SanityPost } from "@/lib/sanity";
 import { blogCategoryName } from "@/constants/blog-categories";
@@ -103,21 +104,13 @@ export function FeaturedPost({ post }: { post: SanityPost }) {
 export function BlogCta() {
   const whatsapp = `https://wa.me/${BUSINESS_PROFILE.telephone.replace(/[^0-9]/g, "")}`;
   return (
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>Rather have us do it?</h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          If a guide shows a job you would rather hand over, tell us. We will tell you what it takes.
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: 8 }}>
-          <Link className="btn p" href="/contact">
-            Discuss your project
-          </Link>
-          <a className="btn" href={whatsapp} target="_blank" rel="noopener noreferrer">
-            Chat on WhatsApp
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title="Rather have us do it?"
+      text="If a guide shows a job you would rather hand over, tell us. We will tell you what it takes."
+      links={[
+        { label: "Discuss your project", href: "/contact" },
+        { label: "Chat on WhatsApp", href: whatsapp },
+      ]}
+    />
   );
 }

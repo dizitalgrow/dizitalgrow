@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -20,7 +23,7 @@ export const faqs: FaqItem[] = [
 export default function RealEstateBody() {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -39,9 +42,6 @@ export default function RealEstateBody() {
             {"Real estate"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Industry · Real estate"}
-        </span>
         <h1>
           {"Websites and ads that book real "}
           <span className="hl">
@@ -60,6 +60,7 @@ export default function RealEstateBody() {
           </Link>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true">
         <div className="mock">
           <div className="bar3">
@@ -88,41 +89,30 @@ export default function RealEstateBody() {
           </div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-problems">
       <div className="wrap stack g5">
         <h2>
           {"What holds real estate businesses back"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <p>
               {"Ad leads who never pick up the phone"}
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <p>
               {"Heavy renders slowing pages on mobile"}
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <p>
               {"Buyers can't compare units easily"}
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"04"}
-            </span>
             <p>
               {"No link between ad spend and site visits"}
             </p>
@@ -130,48 +120,48 @@ export default function RealEstateBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-bento">
       <div className="wrap stack g5">
         <h2>
           {"What a real estate website needs"}
         </h2>
         <div className="grid2">
-          <div className="card">
+          <Tile>
             <h3>
               {"Project landing pages"}
             </h3>
             <p className="muted">
               {"One page per launch, built to book site visits."}
             </p>
-          </div>
-          <div className="card">
+          </Tile>
+          <Tile>
             <h3>
               {"Floor plans and layouts"}
             </h3>
             <p className="muted">
               {"Zoomable plans for 2 BHK, 3 BHK and villas, with pricing."}
             </p>
-          </div>
-          <div className="card">
+          </Tile>
+          <Tile>
             <h3>
               {"Targeted lead campaigns"}
             </h3>
             <p className="muted">
               {"Meta and Google ads aimed at serious buyers."}
             </p>
-          </div>
-          <div className="card">
+          </Tile>
+          <Tile>
             <h3>
               {"Site visit tracking"}
             </h3>
             <p className="muted">
               {"Server-side events that tell ads which leads visited."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-steps">
       <div className="wrap stack g5">
         <h2>
           {"How we help real estate teams"}
@@ -224,16 +214,13 @@ export default function RealEstateBody() {
         </div>
       </div>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why real estate teams choose DizitalGrow"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"A page for every project"}
             </h3>
@@ -242,9 +229,6 @@ export default function RealEstateBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Leads checked fast"}
             </h3>
@@ -253,9 +237,6 @@ export default function RealEstateBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Site visits tracked"}
             </h3>
@@ -269,9 +250,6 @@ export default function RealEstateBody() {
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Real estate questions"}
           </h2>
@@ -293,24 +271,11 @@ export default function RealEstateBody() {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Launching a project?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Share the location, units and price band. We'll plan the pre-launch page and campaign."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Launching a project?"}
+      text={"Share the location, units and price band. We'll plan the pre-launch page and campaign."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

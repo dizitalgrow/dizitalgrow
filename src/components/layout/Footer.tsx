@@ -60,7 +60,7 @@ export function Footer() {
   return (
     <footer className="foot">
       <div className="wrap" style={{ paddingTop: 72, paddingBottom: 32 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 40 }}>
+        <div className="foot-cols">
           <div className="stack g2">
             <Link className="logo" href="/">
               <BrandMark variant="light" size={40} className="logo-mark" />

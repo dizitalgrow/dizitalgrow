@@ -1,10 +1,12 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
 
 export default function IndexBody() {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "72px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "72px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -47,6 +49,7 @@ export default function IndexBody() {
           </Link>
         </nav>
       </div>
+      <HeroStage>
       <div className="grid2" style={{ gap: "16px" }}>
         <div className="panel" style={{  }}>
           <p className="big">
@@ -73,15 +76,16 @@ export default function IndexBody() {
           </p>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sm sand">
+    <section className="sec sm sand sx-tools">
       <div className="wrap stack g4">
         <div className="row g3" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
           <div className="stack g1">
             <span className="mono muted">
-              {"Category 01 · 4 tools"}
+              {"4 tools"}
             </span>
-            <h2 style={{ fontSize: "32px" }}>
+            <h2>
               {"Career and students"}
             </h2>
             <p className="muted">
@@ -128,14 +132,14 @@ export default function IndexBody() {
         </div>
       </div>
     </section>
-    <section className="sec sm">
+    <section className="sec sm sx-tools">
       <div className="wrap stack g4">
         <div className="row g3" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
           <div className="stack g1">
             <span className="mono muted">
-              {"Category 02 · 4 tools"}
+              {"4 tools"}
             </span>
-            <h2 style={{ fontSize: "32px" }}>
+            <h2>
               {"Business and freelancers"}
             </h2>
             <p className="muted">
@@ -182,14 +186,14 @@ export default function IndexBody() {
         </div>
       </div>
     </section>
-    <section className="sec sm sand">
+    <section className="sec sm sand sx-tools">
       <div className="wrap stack g4">
         <div className="row g3" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
           <div className="stack g1">
             <span className="mono muted">
-              {"Category 03 · 5 tools"}
+              {"5 tools"}
             </span>
-            <h2 style={{ fontSize: "32px" }}>
+            <h2>
               {"Marketing and SEO"}
             </h2>
             <p className="muted">
@@ -244,14 +248,14 @@ export default function IndexBody() {
         </div>
       </div>
     </section>
-    <section className="sec sm">
+    <section className="sec sm sx-tools">
       <div className="wrap stack g4">
         <div className="row g3" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
           <div className="stack g1">
             <span className="mono muted">
-              {"Category 04 · 4 tools"}
+              {"4 tools"}
             </span>
-            <h2 style={{ fontSize: "32px" }}>
+            <h2>
               {"Creators and social media"}
             </h2>
             <p className="muted">
@@ -298,14 +302,14 @@ export default function IndexBody() {
         </div>
       </div>
     </section>
-    <section className="sec sm sand">
+    <section className="sec sm sand sx-tools">
       <div className="wrap stack g4">
         <div className="row g3" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
           <div className="stack g1">
             <span className="mono muted">
-              {"Category 05 · 4 tools"}
+              {"4 tools"}
             </span>
-            <h2 style={{ fontSize: "32px" }}>
+            <h2>
               {"Developer utilities"}
             </h2>
             <p className="muted">
@@ -352,14 +356,14 @@ export default function IndexBody() {
         </div>
       </div>
     </section>
-    <section className="sec sm">
+    <section className="sec sm sx-tools">
       <div className="wrap stack g4">
         <div className="row g3" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
           <div className="stack g1">
             <span className="mono muted">
-              {"Category 06 · 3 tools"}
+              {"3 tools"}
             </span>
-            <h2 style={{ fontSize: "32px" }}>
+            <h2>
               {"Everyday calculators"}
             </h2>
             <p className="muted">
@@ -398,24 +402,11 @@ export default function IndexBody() {
         </div>
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Need a calculator built for your business?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"We build custom calculators, quote engines and client portals that fit your workflow."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Talk about a custom tool"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Need a calculator built for your business?"}
+      text={"We build custom calculators, quote engines and client portals that fit your workflow."}
+      links={[{ label: "Talk about a custom tool", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

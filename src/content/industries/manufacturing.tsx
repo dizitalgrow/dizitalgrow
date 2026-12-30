@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -20,7 +23,7 @@ export const faqs: FaqItem[] = [
 export default function ManufacturingBody() {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -39,9 +42,6 @@ export default function ManufacturingBody() {
             {"Manufacturing"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Industry · Manufacturing"}
-        </span>
         <h1>
           {"Websites that show your factory's real "}
           <span className="hl">
@@ -60,6 +60,7 @@ export default function ManufacturingBody() {
           </Link>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true">
         <div className="mock">
           <div className="bar3">
@@ -90,41 +91,30 @@ export default function ManufacturingBody() {
           </div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-problems">
       <div className="wrap stack g5">
         <h2>
           {"What holds manufacturing businesses back"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <p>
               {"A big plant with a small-looking website"}
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <p>
               {"Buyers want spec sheets you don't publish"}
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <p>
               {"RFQs arrive with half the details missing"}
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"04"}
-            </span>
             <p>
               {"Export buyers can't find you on Google"}
             </p>
@@ -132,48 +122,48 @@ export default function ManufacturingBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-bento">
       <div className="wrap stack g5">
         <h2>
           {"What a manufacturing website needs"}
         </h2>
         <div className="grid2">
-          <div className="card">
+          <Tile>
             <h3>
               {"Spec catalogues"}
             </h3>
             <p className="muted">
               {"Capacities, tolerances, certifications and materials, organised."}
             </p>
-          </div>
-          <div className="card">
+          </Tile>
+          <Tile>
             <h3>
               {"RFQ forms"}
             </h3>
             <p className="muted">
               {"Multi-step forms for volume, material and delivery needs."}
             </p>
-          </div>
-          <div className="card">
+          </Tile>
+          <Tile>
             <h3>
               {"Plant showcase"}
             </h3>
             <p className="muted">
               {"Photos and video walkthroughs of your floor."}
             </p>
-          </div>
-          <div className="card">
+          </Tile>
+          <Tile>
             <h3>
               {"Download vault"}
             </h3>
             <p className="muted">
               {"Data sheets, certificates and CAD files."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-steps">
       <div className="wrap stack g5">
         <h2>
           {"How we help manufacturing teams"}
@@ -226,16 +216,13 @@ export default function ManufacturingBody() {
         </div>
       </div>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why manufacturing teams choose DizitalGrow"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Specs buyers can find"}
             </h3>
@@ -244,9 +231,6 @@ export default function ManufacturingBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"RFQs reach the right engineer"}
             </h3>
@@ -255,9 +239,6 @@ export default function ManufacturingBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Trust for export buyers"}
             </h3>
@@ -271,9 +252,6 @@ export default function ManufacturingBody() {
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Manufacturing questions"}
           </h2>
@@ -295,24 +273,11 @@ export default function ManufacturingBody() {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Ready to look as big online as you are?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Tell us your products and buyers. We'll plan the catalogue and RFQ flow."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Ready to look as big online as you are?"}
+      text={"Tell us your products and buyers. We'll plan the catalogue and RFQ flow."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

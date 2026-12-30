@@ -77,7 +77,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     <>
       <JsonLd data={collectionJsonLd} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Blog" }], "/blog")} />
-      <section className="wrap stack g3" style={{ paddingTop: 56 }}>
+      <section className="wrap stack g3 sx-top blog-top">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">Home</Link>
           <span aria-hidden="true">/</span>

@@ -13,6 +13,10 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "scratch/**",
+    ".claude/**",
+    // Vendored from reactbits.dev, kept close to upstream.
+    "src/components/react-bits/**",
+    ".taste-skill/**",
   ]),
 ]);
 

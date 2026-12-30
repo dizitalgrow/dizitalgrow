@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function MarketingSeoBody() {
   return (
     <>
-    <section className="wrap stack g3" style={{ paddingTop: "56px", paddingBottom: "64px" }}>
+    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "64px" }}>
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -35,9 +35,6 @@ export default function MarketingSeoBody() {
     <section className="sec sm sand">
       <div className="wrap grid3">
         <Link className="card" href="/tools/meta-title-generator">
-          <span className="num">
-            {"01"}
-          </span>
           <h3>
             {"Meta title generator"}
           </h3>
@@ -49,9 +46,6 @@ export default function MarketingSeoBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/serp-preview">
-          <span className="num">
-            {"02"}
-          </span>
           <h3>
             {"SERP preview"}
           </h3>
@@ -63,9 +57,6 @@ export default function MarketingSeoBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/utm-builder">
-          <span className="num">
-            {"03"}
-          </span>
           <h3>
             {"UTM builder"}
           </h3>
@@ -77,9 +68,6 @@ export default function MarketingSeoBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/slug-generator">
-          <span className="num">
-            {"04"}
-          </span>
           <h3>
             {"Slug generator"}
           </h3>
@@ -91,9 +79,6 @@ export default function MarketingSeoBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/open-graph-preview">
-          <span className="num">
-            {"05"}
-          </span>
           <h3>
             {"Open Graph preview"}
           </h3>
@@ -131,9 +116,6 @@ export default function MarketingSeoBody() {
           </div>
         </div>
         <Link className="card" href="/solutions/web-applications">
-          <p className="mono muted">
-            {"Custom tools"}
-          </p>
           <h3>
             {"Want a tool like this for your business?"}
           </h3>

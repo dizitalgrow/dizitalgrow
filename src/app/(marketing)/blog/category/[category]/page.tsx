@@ -94,7 +94,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Blog", path: "/blog" }, { name: categoryName }], path)} />
-      <section className="wrap stack g3" style={{ paddingTop: 56 }}>
+      <section className="wrap stack g3 sx-top blog-top">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">Home</Link>
           <span aria-hidden="true">/</span>

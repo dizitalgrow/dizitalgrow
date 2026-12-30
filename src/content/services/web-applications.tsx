@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -24,7 +27,7 @@ export const faqs: FaqItem[] = [
 export default function WebApplicationsBody({ guides }: { guides?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -43,9 +46,6 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
             {"Web application development"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Build · Web application development"}
-        </span>
         <h1>
           {"Web apps built around how you "}
           <span className="hl">
@@ -64,6 +64,7 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
           </a>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true">
         <div className="mock">
           <div className="bar3">
@@ -127,13 +128,11 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
           </div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-problems">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"What goes wrong"}
-          </p>
           <h2>
             {"Signs your team has outgrown spreadsheets"}
           </h2>
@@ -174,79 +173,58 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-bento">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"What you get"}
-          </p>
           <h2>
             {"What we build into your web app"}
           </h2>
         </div>
         <div className="grid4">
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"01"}
-            </span>
+          <Tile>
             <h3>
               {"Secure logins with roles"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"Staff, clients and admins each see only what they should."}
             </p>
-          </div>
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"02"}
-            </span>
+          </Tile>
+          <Tile>
             <h3>
               {"Automatic alerts"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"Status updates go out without anyone typing them."}
             </p>
-          </div>
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"03"}
-            </span>
+          </Tile>
+          <Tile>
             <h3>
               {"Live dashboards"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"Your key numbers on one screen, always current."}
             </p>
-          </div>
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"04"}
-            </span>
+          </Tile>
+          <Tile>
             <h3>
               {"Room to grow"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"Built to handle more users without a rebuild."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-who">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"Who it's for"}
-          </p>
           <h2>
             {"Teams that get the most from a custom app"}
           </h2>
         </div>
         <div className="grid3">
-          <div className="card" style={{ background: "#fff" }}>
-            <p className="mono muted">
-              {"Profile 01"}
-            </p>
+          <div className="card">
             <h3>
               {"Startups"}
             </h3>
@@ -254,10 +232,7 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
               {"Founders who need an MVP with clean code."}
             </p>
           </div>
-          <div className="card" style={{ background: "#fff" }}>
-            <p className="mono muted">
-              {"Profile 02"}
-            </p>
+          <div className="card">
             <h3>
               {"B2B service firms"}
             </h3>
@@ -265,10 +240,7 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
               {"Agencies and consultancies that want a client portal."}
             </p>
           </div>
-          <div className="card" style={{ background: "#fff" }}>
-            <p className="mono muted">
-              {"Profile 03"}
-            </p>
+          <div className="card">
             <h3>
               {"Operating businesses"}
             </h3>
@@ -279,12 +251,9 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-steps">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono" style={{ color: "#D5FF40" }}>
-            {"How we do it"}
-          </p>
           <h2>
             {"How a web app project runs"}
           </h2>
@@ -340,16 +309,13 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
         </Link>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why choose DizitalGrow for web application development"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"We map your workflow first"}
             </h3>
@@ -358,9 +324,6 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Secure from day one"}
             </h3>
@@ -369,9 +332,6 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Small first release"}
             </h3>
@@ -380,9 +340,6 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"04"}
-            </span>
             <h3>
               {"You own the code"}
             </h3>
@@ -396,9 +353,6 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Questions about custom web apps"}
           </h2>
@@ -409,12 +363,12 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand">
+    <section className="sec sm sand sx-next">
       <div className="wrap stack g4">
         <h2>
           {"Other ways to extend your app"}
         </h2>
-        <div className="grid3">
+        <div className="grid3 links">
           <Link className="card" href="/services/mobile-apps">
             <h3>
               {"Mobile apps"}
@@ -422,9 +376,6 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
             <p className="muted">
               {"Take it to phones too."}
             </p>
-            <span className="more">
-              {"Go →"}
-            </span>
           </Link>
           <Link className="card" href="/solutions/saas-development">
             <h3>
@@ -433,9 +384,6 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
             <p className="muted">
               {"Turn it into a product you sell."}
             </p>
-            <span className="more">
-              {"Go →"}
-            </span>
           </Link>
           <Link className="card" href="/services/conversion-tracking">
             <h3>
@@ -444,32 +392,16 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
             <p className="muted">
               {"Measure sign-ups and usage."}
             </p>
-            <span className="more">
-              {"Go →"}
-            </span>
           </Link>
         </div>
         {guides}
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Got a process that needs its own software?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Walk us through how your team works today. We'll sketch the app that fits it."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Got a process that needs its own software?"}
+      text={"Walk us through how your team works today. We'll sketch the app that fits it."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -24,7 +27,7 @@ export const faqs: FaqItem[] = [
 export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -43,9 +46,6 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
             {"Meta Ads"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Reach · Meta Ads"}
-        </span>
         <h1>
           {"Facebook and Instagram ads that bring "}
           <span className="hl">
@@ -64,6 +64,7 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
           </a>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true">
         <div className="mock">
           <div className="bar3">
@@ -91,13 +92,11 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
           </div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-problems">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"What goes wrong"}
-          </p>
           <h2>
             {"Where Facebook and Instagram budgets leak"}
           </h2>
@@ -138,79 +137,58 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-bento">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"What you get"}
-          </p>
           <h2>
             {"What our Meta Ads management covers"}
           </h2>
         </div>
         <div className="grid4">
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"01"}
-            </span>
+          <Tile>
             <h3>
               {"Leads sent to WhatsApp or your CRM"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"No copying from Ads Manager by hand."}
             </p>
-          </div>
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"02"}
-            </span>
+          </Tile>
+          <Tile>
             <h3>
               {"Creative testing"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"New hooks and visuals tried each cycle, losers paused."}
             </p>
-          </div>
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"03"}
-            </span>
+          </Tile>
+          <Tile>
             <h3>
               {"Conversions API included"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"Server-side tracking so blocked sales still count."}
             </p>
-          </div>
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"04"}
-            </span>
+          </Tile>
+          <Tile>
             <h3>
               {"Weekly budget checks"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"Money moves to what works, away from what doesn't."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-who">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"Who it's for"}
-          </p>
           <h2>
             {"Who Meta Ads suit best"}
           </h2>
         </div>
         <div className="grid3">
-          <div className="card" style={{ background: "#fff" }}>
-            <p className="mono muted">
-              {"Profile 01"}
-            </p>
+          <div className="card">
             <h3>
               {"Ecommerce stores"}
             </h3>
@@ -218,10 +196,7 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
               {"Brands that need profitable sales and catalogue retargeting."}
             </p>
           </div>
-          <div className="card" style={{ background: "#fff" }}>
-            <p className="mono muted">
-              {"Profile 02"}
-            </p>
+          <div className="card">
             <h3>
               {"Local and professional services"}
             </h3>
@@ -229,10 +204,7 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
               {"Businesses that want daily consultation requests."}
             </p>
           </div>
-          <div className="card" style={{ background: "#fff" }}>
-            <p className="mono muted">
-              {"Profile 03"}
-            </p>
+          <div className="card">
             <h3>
               {"Startups"}
             </h3>
@@ -243,12 +215,9 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-steps">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono" style={{ color: "#D5FF40" }}>
-            {"How we do it"}
-          </p>
           <h2>
             {"How we plan and run your campaigns"}
           </h2>
@@ -304,16 +273,13 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
         </Link>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why choose DizitalGrow for Meta Ads"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Tracking before spending"}
             </h3>
@@ -322,9 +288,6 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"New creatives every month"}
             </h3>
@@ -333,9 +296,6 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Budget checked weekly"}
             </h3>
@@ -344,9 +304,6 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"04"}
-            </span>
             <h3>
               {"Plain reports"}
             </h3>
@@ -360,9 +317,6 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Questions about Facebook and Instagram ads"}
           </h2>
@@ -373,12 +327,12 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand">
+    <section className="sec sm sand sx-next">
       <div className="wrap stack g4">
         <h2>
           {"Make Meta Ads work harder with"}
         </h2>
-        <div className="grid3">
+        <div className="grid3 links">
           <Link className="card" href="/meta-capi">
             <h3>
               {"Meta Conversions API"}
@@ -386,9 +340,6 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
             <p className="muted">
               {"Why our tracking is different."}
             </p>
-            <span className="more">
-              {"Go →"}
-            </span>
           </Link>
           <Link className="card" href="/services/google-ads">
             <h3>
@@ -397,9 +348,6 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
             <p className="muted">
               {"Catch people already searching."}
             </p>
-            <span className="more">
-              {"Go →"}
-            </span>
           </Link>
           <Link className="card" href="/solutions/landing-pages">
             <h3>
@@ -408,32 +356,16 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
             <p className="muted">
               {"Send ad clicks to a focused page."}
             </p>
-            <span className="more">
-              {"Go →"}
-            </span>
           </Link>
         </div>
         {guides}
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Want ads that pay for themselves?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Share your offer and your budget. We'll show you how we'd run the first month."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Want ads that pay for themselves?"}
+      text={"Share your offer and your budget. We'll show you how we'd run the first month."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

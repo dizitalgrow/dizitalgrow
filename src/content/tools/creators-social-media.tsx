@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function CreatorsSocialMediaBody() {
   return (
     <>
-    <section className="wrap stack g3" style={{ paddingTop: "56px", paddingBottom: "64px" }}>
+    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "64px" }}>
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -35,9 +35,6 @@ export default function CreatorsSocialMediaBody() {
     <section className="sec sm sand">
       <div className="wrap grid3">
         <Link className="card" href="/tools/instagram-bio-generator">
-          <span className="num">
-            {"01"}
-          </span>
           <h3>
             {"Instagram bio generator"}
           </h3>
@@ -49,9 +46,6 @@ export default function CreatorsSocialMediaBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/caption-formatter">
-          <span className="num">
-            {"02"}
-          </span>
           <h3>
             {"Caption formatter"}
           </h3>
@@ -63,9 +57,6 @@ export default function CreatorsSocialMediaBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/youtube-description-builder">
-          <span className="num">
-            {"03"}
-          </span>
           <h3>
             {"YouTube description builder"}
           </h3>
@@ -77,9 +68,6 @@ export default function CreatorsSocialMediaBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/social-media-content-calendar">
-          <span className="num">
-            {"04"}
-          </span>
           <h3>
             {"Content calendar"}
           </h3>
@@ -117,9 +105,6 @@ export default function CreatorsSocialMediaBody() {
           </div>
         </div>
         <Link className="card" href="/solutions/web-applications">
-          <p className="mono muted">
-            {"Custom tools"}
-          </p>
           <h3>
             {"Want a tool like this for your business?"}
           </h3>

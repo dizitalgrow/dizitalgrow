@@ -1,10 +1,12 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import ScrollStack, { ScrollStackItem } from "@/components/react-bits/ScrollStack";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 
 export default function ProcessBody() {
   return (
     <>
-    <section className="wrap stack g3" style={{ paddingTop: "56px", paddingBottom: "72px" }}>
+    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "72px" }}>
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -26,16 +28,17 @@ export default function ProcessBody() {
         {"Every website, app and ad setup follows the same order. You always know what we're doing, what stage we're in, and when it ships."}
       </p>
     </section>
-    <section className="wrap stack g4" style={{ paddingBottom: "96px" }}>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: "32px", border: "1px solid #E4E4E7", background: "#fff", padding: "40px" }}>
+    <section className="wrap pstages">
+      <ScrollStack className="steps-stack" useWindowScroll smoothScroll={false} itemDistance={150} itemStackDistance={16} stackPosition="104px" itemScale={0.02} baseScale={0.92} dimAmount={0} holdDistance={40}>
+      <ScrollStackItem itemClassName="ps wide sand">
         <div className="stack g2">
-          <span style={{ font: "700 72px/1 var(--font-head)", color: "#0A0A0A" }}>
-            {"01"}
+          <span className="ps-n">
+            {"1"}
           </span>
-          <h2 style={{ fontSize: "30px" }}>
+          <h2>
             {"Discovery and audit"}
           </h2>
-          <p style={{ font: "600 17px var(--font-body)", color: "#0A0A0A" }}>
+          <p className="ps-lead">
             {"We learn your goal before we touch any code."}
           </p>
           <p className="muted">
@@ -61,16 +64,16 @@ export default function ProcessBody() {
             </li>
           </ul>
         </div>
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: "32px", border: "1px solid #E4E4E7", background: "#F7F7F7", padding: "40px" }}>
+      </ScrollStackItem>
+      <ScrollStackItem itemClassName="ps wide lime">
         <div className="stack g2">
-          <span style={{ font: "700 72px/1 var(--font-head)", color: "#0A0A0A" }}>
-            {"02"}
+          <span className="ps-n">
+            {"2"}
           </span>
-          <h2 style={{ fontSize: "30px" }}>
+          <h2>
             {"Strategy and scope"}
           </h2>
-          <p style={{ font: "600 17px var(--font-body)", color: "#0A0A0A" }}>
+          <p className="ps-lead">
             {"A written plan with a fixed price and dates."}
           </p>
           <p className="muted">
@@ -96,16 +99,16 @@ export default function ProcessBody() {
             </li>
           </ul>
         </div>
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: "32px", border: "1px solid #E4E4E7", background: "#fff", padding: "40px" }}>
+      </ScrollStackItem>
+      <ScrollStackItem itemClassName="ps wide ink">
         <div className="stack g2">
-          <span style={{ font: "700 72px/1 var(--font-head)", color: "#0A0A0A" }}>
-            {"03"}
+          <span className="ps-n">
+            {"3"}
           </span>
-          <h2 style={{ fontSize: "30px" }}>
+          <h2>
             {"Design and build"}
           </h2>
-          <p style={{ font: "600 17px var(--font-body)", color: "#0A0A0A" }}>
+          <p className="ps-lead">
             {"We build it and test it on real phones."}
           </p>
           <p className="muted">
@@ -131,16 +134,16 @@ export default function ProcessBody() {
             </li>
           </ul>
         </div>
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: "32px", border: "1px solid #E4E4E7", background: "#F7F7F7", padding: "40px" }}>
+      </ScrollStackItem>
+      <ScrollStackItem itemClassName="ps wide sand">
         <div className="stack g2">
-          <span style={{ font: "700 72px/1 var(--font-head)", color: "#0A0A0A" }}>
-            {"04"}
+          <span className="ps-n">
+            {"4"}
           </span>
-          <h2 style={{ fontSize: "30px" }}>
+          <h2>
             {"Testing"}
           </h2>
-          <p style={{ font: "600 17px var(--font-body)", color: "#0A0A0A" }}>
+          <p className="ps-lead">
             {"Everything is checked before it goes live."}
           </p>
           <p className="muted">
@@ -166,16 +169,16 @@ export default function ProcessBody() {
             </li>
           </ul>
         </div>
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: "32px", border: "1px solid #E4E4E7", background: "#fff", padding: "40px" }}>
+      </ScrollStackItem>
+      <ScrollStackItem itemClassName="ps wide lime">
         <div className="stack g2">
-          <span style={{ font: "700 72px/1 var(--font-head)", color: "#0A0A0A" }}>
-            {"05"}
+          <span className="ps-n">
+            {"5"}
           </span>
-          <h2 style={{ fontSize: "30px" }}>
+          <h2>
             {"Launch and support"}
           </h2>
-          <p style={{ font: "600 17px var(--font-body)", color: "#0A0A0A" }}>
+          <p className="ps-lead">
             {"Go live, then keep improving."}
           </p>
           <p className="muted">
@@ -201,9 +204,10 @@ export default function ProcessBody() {
             </li>
           </ul>
         </div>
-      </div>
+      </ScrollStackItem>
+      </ScrollStack>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-who">
       <div className="wrap stack g5">
         <h2>
           {"What you can count on"}
@@ -236,24 +240,11 @@ export default function ProcessBody() {
         </div>
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Ready for step one?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Tell us what you're building or fixing. We reply with an honest first view within one business day."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Start with a free call"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Ready for step one?"}
+      text={"Tell us what you're building or fixing. We reply with an honest first view within one business day."}
+      links={[{ label: "Start with a free call", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

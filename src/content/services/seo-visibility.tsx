@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -24,7 +27,7 @@ export const faqs: FaqItem[] = [
 export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -43,9 +46,6 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
             {"SEO and visibility"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Reach · SEO and visibility"}
-        </span>
         <h1>
           {"Get found on Google without paying per "}
           <span className="hl">
@@ -64,6 +64,7 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
           </a>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true">
         <div className="mock">
           <div className="bar3">
@@ -92,13 +93,11 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
           </div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-problems">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"What goes wrong"}
-          </p>
           <h2>
             {"Why your site doesn't show up on Google"}
           </h2>
@@ -139,79 +138,58 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-bento">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"What you get"}
-          </p>
           <h2>
             {"What our SEO work covers"}
           </h2>
         </div>
         <div className="grid4">
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"01"}
-            </span>
+          <Tile>
             <h3>
               {"Visits that don't cost per click"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"Organic traffic that builds month after month."}
             </p>
-          </div>
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"02"}
-            </span>
+          </Tile>
+          <Tile>
             <h3>
               {"A clean technical base"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"Fast pages, tidy sitemap and valid schema."}
             </p>
-          </div>
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"03"}
-            </span>
+          </Tile>
+          <Tile>
             <h3>
               {"A stronger Google Business Profile"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"For businesses that serve a city or region."}
             </p>
-          </div>
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"04"}
-            </span>
+          </Tile>
+          <Tile>
             <h3>
               {"Content that answers questions"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"Written so people and AI search both understand it."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-who">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"Who it's for"}
-          </p>
           <h2>
             {"Who benefits most from SEO"}
           </h2>
         </div>
         <div className="grid3">
-          <div className="card" style={{ background: "#fff" }}>
-            <p className="mono muted">
-              {"Profile 01"}
-            </p>
+          <div className="card">
             <h3>
               {"Local and regional businesses"}
             </h3>
@@ -219,10 +197,7 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
               {"Firms that want to win their city's searches."}
             </p>
           </div>
-          <div className="card" style={{ background: "#fff" }}>
-            <p className="mono muted">
-              {"Profile 02"}
-            </p>
+          <div className="card">
             <h3>
               {"Consultants and authors"}
             </h3>
@@ -230,10 +205,7 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
               {"Experts who want steady sign-ups from search."}
             </p>
           </div>
-          <div className="card" style={{ background: "#fff" }}>
-            <p className="mono muted">
-              {"Profile 03"}
-            </p>
+          <div className="card">
             <h3>
               {"Niche B2B providers"}
             </h3>
@@ -244,12 +216,9 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-steps">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono" style={{ color: "#D5FF40" }}>
-            {"How we do it"}
-          </p>
           <h2>
             {"Our SEO method, month by month"}
           </h2>
@@ -305,16 +274,13 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
         </Link>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why choose DizitalGrow for SEO and visibility"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Technical fixes first"}
             </h3>
@@ -323,9 +289,6 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Content your customers ask for"}
             </h3>
@@ -334,9 +297,6 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Local SEO included"}
             </h3>
@@ -345,9 +305,6 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"04"}
-            </span>
             <h3>
               {"Honest timelines"}
             </h3>
@@ -361,9 +318,6 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Questions about SEO"}
           </h2>
@@ -374,12 +328,12 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand">
+    <section className="sec sm sand sx-next">
       <div className="wrap stack g4">
         <h2>
           {"SEO works best alongside"}
         </h2>
-        <div className="grid3">
+        <div className="grid3 links">
           <Link className="card" href="/services/web-development">
             <h3>
               {"Website development"}
@@ -387,9 +341,6 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
             <p className="muted">
               {"Start with an SEO-ready build."}
             </p>
-            <span className="more">
-              {"Go →"}
-            </span>
           </Link>
           <Link className="card" href="/services/google-ads">
             <h3>
@@ -398,9 +349,6 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
             <p className="muted">
               {"Cover the gap while rankings grow."}
             </p>
-            <span className="more">
-              {"Go →"}
-            </span>
           </Link>
           <Link className="card" href="/blog">
             <h3>
@@ -409,32 +357,16 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
             <p className="muted">
               {"See how we write useful guides."}
             </p>
-            <span className="more">
-              {"Go →"}
-            </span>
           </Link>
         </div>
         {guides}
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Want customers to find you first?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Send us your website. We'll tell you the three fixes that matter most."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Want customers to find you first?"}
+      text={"Send us your website. We'll tell you the three fixes that matter most."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

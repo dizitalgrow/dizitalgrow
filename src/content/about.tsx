@@ -1,10 +1,12 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
 
 export default function AboutBody() {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -17,9 +19,6 @@ export default function AboutBody() {
             {"About"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"About DizitalGrow"}
-        </span>
         <h1>
           {"We build, advertise and measure, "}
           <span className="hl">
@@ -30,6 +29,7 @@ export default function AboutBody() {
           {"DizitalGrow started because we kept seeing the same thing: good businesses let down by websites, ads and analytics that never talked to each other."}
         </p>
       </div>
+      <HeroStage>
       <div aria-label="Diagram: one team covers build, reach and measure" style={{ border: "1px solid #E4E4E7", background: "#fff", padding: "32px" }} className="stack g2">
         <p className="mono muted">
           {"One team, three jobs"}
@@ -65,14 +65,12 @@ export default function AboutBody() {
           </p>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-belief">
       <div className="wrap grid2">
         <div className="card">
-          <p className="mono muted">
-            {"Our vision"}
-          </p>
-          <h2 style={{ fontSize: "30px" }}>
+          <h2>
             {"Help people and businesses grow online."}
           </h2>
           <p className="muted">
@@ -80,10 +78,7 @@ export default function AboutBody() {
           </p>
         </div>
         <div className="card">
-          <p className="mono muted">
-            {"Our mission"}
-          </p>
-          <h2 style={{ fontSize: "30px" }}>
+          <h2>
             {"Keep it simple and honest."}
           </h2>
           <p className="muted">
@@ -92,12 +87,9 @@ export default function AboutBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <div className="stack g2" style={{ maxWidth: "760px" }}>
-          <p className="mono muted">
-            {"Why we exist"}
-          </p>
           <h2>
             {"The problem is the handover."}
           </h2>
@@ -107,9 +99,6 @@ export default function AboutBody() {
         </div>
         <div className="grid3">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Developer alone"}
             </h3>
@@ -118,9 +107,6 @@ export default function AboutBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Marketer alone"}
             </h3>
@@ -129,9 +115,6 @@ export default function AboutBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Analyst alone"}
             </h3>
@@ -150,9 +133,6 @@ export default function AboutBody() {
     <section className="sec ink">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono" style={{ color: "#D5FF40" }}>
-            {"Who you work with"}
-          </p>
           <h2>
             {"Small team. Direct access."}
           </h2>
@@ -188,21 +168,15 @@ export default function AboutBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"What we won't compromise"}
-          </p>
           <h2>
             {"Three values"}
           </h2>
         </div>
         <div className="grid3">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Tell the truth"}
             </h3>
@@ -211,9 +185,6 @@ export default function AboutBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Build to last"}
             </h3>
@@ -222,9 +193,6 @@ export default function AboutBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Count what matters"}
             </h3>
@@ -235,8 +203,8 @@ export default function AboutBody() {
         </div>
       </div>
     </section>
-    <section className="sec sm sand">
-      <div className="wrap grid3">
+    <section className="sec sm sand sx-next">
+      <div className="wrap grid3 links">
         <Link className="card" href="/process">
           <h3>
             {"How a project runs"}
@@ -272,24 +240,11 @@ export default function AboutBody() {
         </Link>
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Let's talk about your business."}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Share where you are and where you want to be. We'll give you an honest view."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Let's talk about your business."}
+      text={"Share where you are and where you want to be. We'll give you an honest view."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./design.css" layer(components);
+@import "../components/react-bits/brand.css";
 
 /*
  * Light design tokens. The visual system itself lives in design.css (taken from

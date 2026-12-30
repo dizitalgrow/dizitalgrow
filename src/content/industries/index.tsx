@@ -1,10 +1,11 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 
 export default function IndexBody() {
   return (
     <>
-    <section className="wrap stack g3" style={{ paddingTop: "56px", paddingBottom: "72px" }}>
+    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "72px" }}>
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -26,13 +27,13 @@ export default function IndexBody() {
         {"A patient, a parent and a procurement manager decide differently. We shape the site, ads and tracking around how your customers choose."}
       </p>
     </section>
-    <section className="sec sm sand">
-      <div className="wrap grid3">
+    <section className="sec sm sand sx-next">
+      <div className="wrap grid3 links">
         <Link className="card" href="/industries/healthcare">
           <span className="mono muted">
-            {"01 · Clinics, labs and doctors"}
+            {"Clinics, labs and doctors"}
           </span>
-          <h3 style={{ fontSize: "26px" }}>
+          <h3>
             {"Healthcare"}
           </h3>
           <p className="muted">
@@ -57,9 +58,9 @@ export default function IndexBody() {
         </Link>
         <Link className="card" href="/industries/real-estate">
           <span className="mono muted">
-            {"02 · Builders, brokers and agents"}
+            {"Builders, brokers and agents"}
           </span>
-          <h3 style={{ fontSize: "26px" }}>
+          <h3>
             {"Real estate"}
           </h3>
           <p className="muted">
@@ -84,9 +85,9 @@ export default function IndexBody() {
         </Link>
         <Link className="card" href="/industries/education">
           <span className="mono muted">
-            {"03 · Schools, colleges and academies"}
+            {"Schools, colleges and academies"}
           </span>
-          <h3 style={{ fontSize: "26px" }}>
+          <h3>
             {"Education"}
           </h3>
           <p className="muted">
@@ -111,9 +112,9 @@ export default function IndexBody() {
         </Link>
         <Link className="card" href="/industries/ecommerce-retail">
           <span className="mono muted">
-            {"04 · D2C brands and online stores"}
+            {"D2C brands and online stores"}
           </span>
-          <h3 style={{ fontSize: "26px" }}>
+          <h3>
             {"Ecommerce and retail"}
           </h3>
           <p className="muted">
@@ -138,9 +139,9 @@ export default function IndexBody() {
         </Link>
         <Link className="card" href="/industries/manufacturing">
           <span className="mono muted">
-            {"05 · Industrial and B2B firms"}
+            {"Industrial and B2B firms"}
           </span>
-          <h3 style={{ fontSize: "26px" }}>
+          <h3>
             {"Manufacturing"}
           </h3>
           <p className="muted">
@@ -165,9 +166,9 @@ export default function IndexBody() {
         </Link>
         <Link className="card" href="/industries/professional-services">
           <span className="mono muted">
-            {"06 · Consultants, lawyers and advisors"}
+            {"Consultants, lawyers and advisors"}
           </span>
-          <h3 style={{ fontSize: "26px" }}>
+          <h3>
             {"Professional services"}
           </h3>
           <p className="muted">
@@ -192,16 +193,13 @@ export default function IndexBody() {
         </Link>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
           {"What changes from one industry to the next"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"The buying journey"}
             </h3>
@@ -210,9 +208,6 @@ export default function IndexBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"The rules"}
             </h3>
@@ -221,9 +216,6 @@ export default function IndexBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"The numbers that matter"}
             </h3>
@@ -251,24 +243,11 @@ export default function IndexBody() {
         </div>
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Tell us how your customers buy"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"We will suggest the pages, ads and tracking that fit your industry."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Tell us how your customers buy"}
+      text={"We will suggest the pages, ads and tracking that fit your industry."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

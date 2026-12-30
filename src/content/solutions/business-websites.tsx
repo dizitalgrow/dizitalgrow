@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -24,7 +27,7 @@ export const faqs: FaqItem[] = [
 export default function BusinessWebsitesBody() {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -43,9 +46,6 @@ export default function BusinessWebsitesBody() {
             {"Business websites"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Solution 04 · Lead generation"}
-        </span>
         <h1>
           {"Business websites that explain and "}
           <span className="hl">
@@ -64,6 +64,7 @@ export default function BusinessWebsitesBody() {
           </Link>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true">
         <div className="mock">
           <div className="bar3">
@@ -92,8 +93,9 @@ export default function BusinessWebsitesBody() {
           </div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-who">
       <div className="wrap stack g5">
         <h2>
           {"Companies that need a business website"}
@@ -129,9 +131,6 @@ export default function BusinessWebsitesBody() {
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"Recommended pages"}
-          </p>
           <h2>
             {"The pages a business site needs"}
           </h2>
@@ -141,9 +140,6 @@ export default function BusinessWebsitesBody() {
         </div>
         <div style={{ border: "1px solid #E4E4E7", background: "#fff" }}>
           <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-            <span className="num">
-              {"01"}
-            </span>
             <div>
               <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                 {"Home"}
@@ -154,9 +150,6 @@ export default function BusinessWebsitesBody() {
             </div>
           </div>
           <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-            <span className="num">
-              {"02"}
-            </span>
             <div>
               <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                 {"Services"}
@@ -167,9 +160,6 @@ export default function BusinessWebsitesBody() {
             </div>
           </div>
           <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-            <span className="num">
-              {"03"}
-            </span>
             <div>
               <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                 {"About"}
@@ -180,9 +170,6 @@ export default function BusinessWebsitesBody() {
             </div>
           </div>
           <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-            <span className="num">
-              {"04"}
-            </span>
             <div>
               <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                 {"Work"}
@@ -193,9 +180,6 @@ export default function BusinessWebsitesBody() {
             </div>
           </div>
           <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-            <span className="num">
-              {"05"}
-            </span>
             <div>
               <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                 {"Contact"}
@@ -208,48 +192,48 @@ export default function BusinessWebsitesBody() {
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-bento">
       <div className="wrap stack g5">
         <h2>
           {"Features in every business website"}
         </h2>
         <div className="grid4">
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          <Tile>
+            <h3>
               {"Speed"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Pages built to pass Core Web Vitals on phones."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Search"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Titles, headings, schema and sitemap from day one."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Security"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"HTTPS, spam-protected forms, minimal plugins."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Tracking"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Every form and WhatsApp click counted in GA4."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-steps">
       <div className="wrap stack g5">
         <h2>
           {"Our build steps for business sites"}
@@ -302,16 +286,13 @@ export default function BusinessWebsitesBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why companies pick DizitalGrow for their site"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Written for buyers"}
             </h3>
@@ -320,9 +301,6 @@ export default function BusinessWebsitesBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Ready for ads and SEO"}
             </h3>
@@ -331,9 +309,6 @@ export default function BusinessWebsitesBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Fast on any phone"}
             </h3>
@@ -342,9 +317,6 @@ export default function BusinessWebsitesBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"04"}
-            </span>
             <h3>
               {"Easy to grow"}
             </h3>
@@ -358,9 +330,6 @@ export default function BusinessWebsitesBody() {
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Business website questions"}
           </h2>
@@ -395,24 +364,11 @@ export default function BusinessWebsitesBody() {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Want a site that brings in work?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Tell us about your business and buyers. We'll map the pages you need."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Want a site that brings in work?"}
+      text={"Tell us about your business and buyers. We'll map the pages you need."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

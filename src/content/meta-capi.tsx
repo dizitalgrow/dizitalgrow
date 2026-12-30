@@ -1,5 +1,7 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -24,7 +26,7 @@ export const faqs: FaqItem[] = [
 export default function MetaCapiBody() {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -43,9 +45,7 @@ export default function MetaCapiBody() {
             {"Meta Conversions API"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Server-side tracking"}
-        </span>
+
         <h1>
           {"Meta Conversions API "}
           <span className="hl">
@@ -64,6 +64,7 @@ export default function MetaCapiBody() {
           </a>
         </div>
       </div>
+      <HeroStage>
       <div className="panel stack g2">
         <p className="mono lbl">
           {"Without CAPI · illustration"}
@@ -99,13 +100,12 @@ export default function MetaCapiBody() {
           {"Bar lengths are illustrative, not client data."}
         </p>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand" id="how">
+    <section className="sec sand sx-who" id="how">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"In plain words"}
-          </p>
+
           <h2>
             {"Two messengers, one sale"}
           </h2>
@@ -127,7 +127,7 @@ export default function MetaCapiBody() {
               {"Your server tells Meta about each real lead or order. Browsers can't block it."}
             </p>
           </div>
-          <div className="card" style={{ background: "#D5FF40" }}>
+          <div className="card">
             <h3>
               {"The event ID links them"}
             </h3>
@@ -141,9 +141,7 @@ export default function MetaCapiBody() {
     <section className="sec">
       <div className="wrap grid2">
         <div className="stack g3">
-          <p className="mono muted">
-            {"Why it matters"}
-          </p>
+
           <h2>
             {"Better data, smarter ads"}
           </h2>
@@ -163,9 +161,7 @@ export default function MetaCapiBody() {
           </ul>
         </div>
         <div className="stack g3">
-          <p className="mono muted">
-            {"What we need from you"}
-          </p>
+
           <h2>
             {"Three things to start"}
           </h2>
@@ -186,9 +182,7 @@ export default function MetaCapiBody() {
     <section className="sec sm ink">
       <div className="wrap split">
         <div className="stack g2">
-          <p className="mono" style={{ color: "#D5FF40" }}>
-            {"Honest expectations"}
-          </p>
+
           <h2>
             {"CAPI fixes data. It doesn't fix a weak offer."}
           </h2>
@@ -198,16 +192,14 @@ export default function MetaCapiBody() {
         </p>
       </div>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why let DizitalGrow set up CAPI"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
+
             <h3>
               {"Tested end to end"}
             </h3>
@@ -216,9 +208,7 @@ export default function MetaCapiBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
+
             <h3>
               {"Works with your stack"}
             </h3>
@@ -227,9 +217,7 @@ export default function MetaCapiBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
+
             <h3>
               {"Privacy handled"}
             </h3>
@@ -238,9 +226,7 @@ export default function MetaCapiBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"04"}
-            </span>
+
             <h3>
               {"Clear handover"}
             </h3>
@@ -254,9 +240,7 @@ export default function MetaCapiBody() {
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
+
           <h2>
             {"Meta CAPI questions"}
           </h2>
@@ -264,8 +248,8 @@ export default function MetaCapiBody() {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand">
-      <div className="wrap grid3">
+    <section className="sec sm sand sx-next">
+      <div className="wrap grid3 links">
         <Link className="card" href="/services/conversion-tracking">
           <h3>
             {"Conversion tracking"}
@@ -273,9 +257,7 @@ export default function MetaCapiBody() {
           <p className="muted">
             {"GA4 and Google Ads, set up the same careful way."}
           </p>
-          <span className="more">
-            {"Go →"}
-          </span>
+
         </Link>
         <Link className="card" href="/services/meta-ads">
           <h3>
@@ -284,9 +266,7 @@ export default function MetaCapiBody() {
           <p className="muted">
             {"Campaigns that use this clean data."}
           </p>
-          <span className="more">
-            {"Go →"}
-          </span>
+
         </Link>
         <Link className="card" href="/blog/meta-pixel-vs-conversions-api">
           <h3>
@@ -301,24 +281,11 @@ export default function MetaCapiBody() {
         </Link>
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Find out what your Pixel is missing."}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"We inspect your Pixel, server events and GA4 tags, then show you the gaps."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Request a CAPI audit"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Find out what your Pixel is missing."}
+      text={"We inspect your Pixel, server events and GA4 tags, then show you the gaps."}
+      links={[{ label: "Request a CAPI audit", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

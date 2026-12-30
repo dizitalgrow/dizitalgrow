@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -20,7 +23,7 @@ export const faqs: FaqItem[] = [
 export default function MobileApplicationsBody() {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -39,9 +42,6 @@ export default function MobileApplicationsBody() {
             {"Mobile applications"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Solution 09 · iOS and Android"}
-        </span>
         <h1>
           {"Mobile apps people keep on their "}
           <span className="hl">
@@ -60,6 +60,7 @@ export default function MobileApplicationsBody() {
           </a>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true" style={{ padding: "12px 0" }}>
         <div style={{ width: "240px", margin: "0 auto", border: "1px solid #E4E4E7", borderRadius: "28px", background: "#fff", padding: "14px 12px 20px" }}>
           <div style={{ width: "60px", height: "6px", background: "#0A0A0A", borderRadius: "3px", margin: "0 auto 14px" }}></div>
@@ -77,8 +78,9 @@ export default function MobileApplicationsBody() {
           <div className="ln lime" style={{ height: "36px" }}></div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-who">
       <div className="wrap stack g5">
         <h2>
           {"Who mobile applications are for"}
@@ -114,9 +116,6 @@ export default function MobileApplicationsBody() {
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"Why it pays off"}
-          </p>
           <h2>
             {"What mobile applications give you"}
           </h2>
@@ -141,9 +140,6 @@ export default function MobileApplicationsBody() {
           </p>
           <div style={{ border: "1px solid #E4E4E7", background: "#fff" }}>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"01"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Onboarding"}
@@ -154,9 +150,6 @@ export default function MobileApplicationsBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"02"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Home feed"}
@@ -167,9 +160,6 @@ export default function MobileApplicationsBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"03"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Core feature"}
@@ -180,9 +170,6 @@ export default function MobileApplicationsBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"04"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Notifications"}
@@ -193,9 +180,6 @@ export default function MobileApplicationsBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"05"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Profile"}
@@ -209,48 +193,48 @@ export default function MobileApplicationsBody() {
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-bento">
       <div className="wrap stack g5">
         <h2>
           {"Included in every mobile application"}
         </h2>
         <div className="grid4">
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          <Tile>
+            <h3>
               {"Native feel"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Follows Apple and Android design rules."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Push"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"APNs and Firebase Cloud Messaging."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Secure"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Tokens stored with device encryption."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Store-ready"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Meets App Store and Play Store guidelines."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-steps">
       <div className="wrap stack g5">
         <h2>
           {"How we build your mobile application"}
@@ -303,16 +287,13 @@ export default function MobileApplicationsBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why build your mobile application with DizitalGrow"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Push alerts that bring people back"}
             </h3>
@@ -321,9 +302,6 @@ export default function MobileApplicationsBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Works on weak networks"}
             </h3>
@@ -332,9 +310,6 @@ export default function MobileApplicationsBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Published for you"}
             </h3>
@@ -348,9 +323,6 @@ export default function MobileApplicationsBody() {
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Mobile applications questions"}
           </h2>
@@ -372,24 +344,11 @@ export default function MobileApplicationsBody() {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Ready to be on your customers' phones?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Tell us what users need to do in the app. We'll map the screens."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Ready to be on your customers' phones?"}
+      text={"Tell us what users need to do in the app. We'll map the screens."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

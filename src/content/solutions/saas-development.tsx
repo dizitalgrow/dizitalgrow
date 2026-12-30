@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -20,7 +23,7 @@ export const faqs: FaqItem[] = [
 export default function SaasDevelopmentBody() {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -39,9 +42,6 @@ export default function SaasDevelopmentBody() {
             {"SaaS development"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Solution 07 · Software products"}
-        </span>
         <h1>
           {"SaaS products built to launch and "}
           <span className="hl">
@@ -60,6 +60,7 @@ export default function SaasDevelopmentBody() {
           </a>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true">
         <div className="mock">
           <div className="bar3">
@@ -123,8 +124,9 @@ export default function SaasDevelopmentBody() {
           </div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-who">
       <div className="wrap stack g5">
         <h2>
           {"Who SaaS products are for"}
@@ -160,9 +162,6 @@ export default function SaasDevelopmentBody() {
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"Why it pays off"}
-          </p>
           <h2>
             {"What SaaS products give you"}
           </h2>
@@ -187,9 +186,6 @@ export default function SaasDevelopmentBody() {
           </p>
           <div style={{ border: "1px solid #E4E4E7", background: "#fff" }}>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"01"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Marketing page"}
@@ -200,9 +196,6 @@ export default function SaasDevelopmentBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"02"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Sign-up and login"}
@@ -213,9 +206,6 @@ export default function SaasDevelopmentBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"03"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Dashboard"}
@@ -226,9 +216,6 @@ export default function SaasDevelopmentBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"04"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Billing"}
@@ -239,9 +226,6 @@ export default function SaasDevelopmentBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"05"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Team and settings"}
@@ -255,48 +239,48 @@ export default function SaasDevelopmentBody() {
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-bento">
       <div className="wrap stack g5">
         <h2>
           {"Included in every SaaS product"}
         </h2>
         <div className="grid4">
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          <Tile>
+            <h3>
               {"Security"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Sessions, OAuth and two-factor login."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Data"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Indexed database with safe migrations."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Billing events"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Trials, renewals and cancellations handled."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Usage"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Activation and feature usage tracked."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-steps">
       <div className="wrap stack g5">
         <h2>
           {"How we build your SaaS product"}
@@ -349,16 +333,13 @@ export default function SaasDevelopmentBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why build your SaaS product with DizitalGrow"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Lean first version"}
             </h3>
@@ -367,9 +348,6 @@ export default function SaasDevelopmentBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Billing and roles included"}
             </h3>
@@ -378,9 +356,6 @@ export default function SaasDevelopmentBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Code you own"}
             </h3>
@@ -394,9 +369,6 @@ export default function SaasDevelopmentBody() {
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"SaaS development questions"}
           </h2>
@@ -418,24 +390,11 @@ export default function SaasDevelopmentBody() {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Have a software idea?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Tell us the problem it solves and who pays. We'll scope the first version."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Have a software idea?"}
+      text={"Tell us the problem it solves and who pays. We'll scope the first version."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -24,7 +27,7 @@ export const faqs: FaqItem[] = [
 export default function MobileAppsBody({ guides }: { guides?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -43,9 +46,6 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
             {"Mobile app development"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Build · Mobile app development"}
-        </span>
         <h1>
           {"One app for Android and "}
           <span className="hl">
@@ -64,6 +64,7 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
           </a>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true" style={{ padding: "12px 0" }}>
         <div style={{ width: "240px", margin: "0 auto", border: "1px solid #E4E4E7", borderRadius: "28px", background: "#fff", padding: "14px 12px 20px" }}>
           <div style={{ width: "60px", height: "6px", background: "#0A0A0A", borderRadius: "3px", margin: "0 auto 14px" }}></div>
@@ -81,13 +82,11 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
           <div className="ln lime" style={{ height: "36px" }}></div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-problems">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"What goes wrong"}
-          </p>
           <h2>
             {"What stops a business from having its own app"}
           </h2>
@@ -128,79 +127,58 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-bento">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"What you get"}
-          </p>
           <h2>
             {"Inside every app we ship"}
           </h2>
         </div>
         <div className="grid4">
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"01"}
-            </span>
+          <Tile>
             <h3>
               {"One codebase, two stores"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"The same app runs well on Android and iPhone."}
             </p>
-          </div>
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"02"}
-            </span>
+          </Tile>
+          <Tile>
             <h3>
               {"Push notifications"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"Send offers and updates straight to customers."}
             </p>
-          </div>
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"03"}
-            </span>
+          </Tile>
+          <Tile>
             <h3>
               {"Works on weak networks"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"Key screens load even with patchy internet."}
             </p>
-          </div>
-          <div className="stack g2" style={{ borderTop: "1px solid #E4E4E7", paddingTop: "20px" }}>
-            <span className="mono" style={{ background: "#D5FF40", border: "1px solid #E4E4E7", width: "fit-content", padding: "2px 8px" }}>
-              {"04"}
-            </span>
+          </Tile>
+          <Tile>
             <h3>
               {"Store launch handled"}
             </h3>
-            <p className="muted" style={{ fontSize: "15px" }}>
+            <p className="muted">
               {"We prepare listings and handle review feedback."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-who">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"Who it's for"}
-          </p>
           <h2>
             {"Businesses that benefit from an app"}
           </h2>
         </div>
         <div className="grid3">
-          <div className="card" style={{ background: "#fff" }}>
-            <p className="mono muted">
-              {"Profile 01"}
-            </p>
+          <div className="card">
             <h3>
               {"D2C brands and retailers"}
             </h3>
@@ -208,10 +186,7 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
               {"Stores that want repeat buyers."}
             </p>
           </div>
-          <div className="card" style={{ background: "#fff" }}>
-            <p className="mono muted">
-              {"Profile 02"}
-            </p>
+          <div className="card">
             <h3>
               {"Booking and on-demand services"}
             </h3>
@@ -219,10 +194,7 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
               {"Businesses that need scheduling and live status."}
             </p>
           </div>
-          <div className="card" style={{ background: "#fff" }}>
-            <p className="mono muted">
-              {"Profile 03"}
-            </p>
+          <div className="card">
             <h3>
               {"SaaS products"}
             </h3>
@@ -233,12 +205,9 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-steps">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono" style={{ color: "#D5FF40" }}>
-            {"How we do it"}
-          </p>
           <h2>
             {"Steps from idea to app store"}
           </h2>
@@ -294,16 +263,13 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
         </Link>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why choose DizitalGrow for mobile app development"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"One codebase, two stores"}
             </h3>
@@ -312,9 +278,6 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Store submission handled"}
             </h3>
@@ -323,9 +286,6 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Analytics built in"}
             </h3>
@@ -334,9 +294,6 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"04"}
-            </span>
             <h3>
               {"Support after launch"}
             </h3>
@@ -350,9 +307,6 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Questions about mobile apps"}
           </h2>
@@ -363,12 +317,12 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand">
+    <section className="sec sm sand sx-next">
       <div className="wrap stack g4">
         <h2>
           {"Connect your app with"}
         </h2>
-        <div className="grid3">
+        <div className="grid3 links">
           <Link className="card" href="/services/web-applications">
             <h3>
               {"Web applications"}
@@ -376,9 +330,6 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
             <p className="muted">
               {"Add an admin panel in the browser."}
             </p>
-            <span className="more">
-              {"Go →"}
-            </span>
           </Link>
           <Link className="card" href="/services/meta-ads">
             <h3>
@@ -387,9 +338,6 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
             <p className="muted">
               {"Get your first installs."}
             </p>
-            <span className="more">
-              {"Go →"}
-            </span>
           </Link>
           <Link className="card" href="/services/conversion-tracking">
             <h3>
@@ -398,32 +346,16 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
             <p className="muted">
               {"See what users actually do."}
             </p>
-            <span className="more">
-              {"Go →"}
-            </span>
           </Link>
         </div>
         {guides}
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Thinking about an app?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Tell us who will use it and what they need to do. We'll tell you if an app is the right call."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Thinking about an app?"}
+      text={"Tell us who will use it and what they need to do. We'll tell you if an app is the right call."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

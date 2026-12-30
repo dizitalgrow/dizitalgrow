@@ -24,7 +24,7 @@ export const faqs: FaqItem[] = [
 export default function GstCalculatorBody({ tool }: { tool?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap stack g3" style={{ paddingTop: "56px", paddingBottom: "48px" }}>
+    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "48px" }}>
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -98,9 +98,6 @@ export default function GstCalculatorBody({ tool }: { tool?: React.ReactNode }) 
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"GST calculator questions"}
           </h2>

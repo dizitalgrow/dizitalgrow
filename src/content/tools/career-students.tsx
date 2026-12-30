@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function CareerStudentsBody() {
   return (
     <>
-    <section className="wrap stack g3" style={{ paddingTop: "56px", paddingBottom: "64px" }}>
+    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "64px" }}>
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -35,9 +35,6 @@ export default function CareerStudentsBody() {
     <section className="sec sm sand">
       <div className="wrap grid3">
         <Link className="card" href="/tools/linkedin-headline-generator">
-          <span className="num">
-            {"01"}
-          </span>
           <h3>
             {"LinkedIn headline generator"}
           </h3>
@@ -49,9 +46,6 @@ export default function CareerStudentsBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/linkedin-about-builder">
-          <span className="num">
-            {"02"}
-          </span>
           <h3>
             {"LinkedIn about builder"}
           </h3>
@@ -63,9 +57,6 @@ export default function CareerStudentsBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/resume-summary-builder">
-          <span className="num">
-            {"03"}
-          </span>
           <h3>
             {"Resume summary builder"}
           </h3>
@@ -77,9 +68,6 @@ export default function CareerStudentsBody() {
           </span>
         </Link>
         <Link className="card" href="/tools/portfolio-content-planner">
-          <span className="num">
-            {"04"}
-          </span>
           <h3>
             {"Portfolio content planner"}
           </h3>
@@ -117,9 +105,6 @@ export default function CareerStudentsBody() {
           </div>
         </div>
         <Link className="card" href="/solutions/web-applications">
-          <p className="mono muted">
-            {"Custom tools"}
-          </p>
           <h3>
             {"Want a tool like this for your business?"}
           </h3>

@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -20,7 +23,7 @@ export const faqs: FaqItem[] = [
 export default function LandingPagesBody() {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -39,9 +42,6 @@ export default function LandingPagesBody() {
             {"Landing pages"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Solution 06 · Ad campaigns"}
-        </span>
         <h1>
           {"Landing pages built for your "}
           <span className="hl">
@@ -60,6 +60,7 @@ export default function LandingPagesBody() {
           </a>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true">
         <div className="mock">
           <div className="bar3">
@@ -90,8 +91,9 @@ export default function LandingPagesBody() {
           </div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-who">
       <div className="wrap stack g5">
         <h2>
           {"Who landing pages are for"}
@@ -127,9 +129,6 @@ export default function LandingPagesBody() {
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"Why it pays off"}
-          </p>
           <h2>
             {"What landing pages give you"}
           </h2>
@@ -154,9 +153,6 @@ export default function LandingPagesBody() {
           </p>
           <div style={{ border: "1px solid #E4E4E7", background: "#fff" }}>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"01"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"The landing page"}
@@ -167,9 +163,6 @@ export default function LandingPagesBody() {
               </div>
             </div>
             <div className="row g3" style={{ padding: "18px 24px", borderBottom: "1px solid #E4E4E7", flexWrap: "nowrap" }}>
-              <span className="num">
-                {"02"}
-              </span>
               <div>
                 <p style={{ font: "700 18px var(--font-head)", color: "#0A0A0A" }}>
                   {"Thank-you page"}
@@ -183,48 +176,48 @@ export default function LandingPagesBody() {
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-bento">
       <div className="wrap stack g5">
         <h2>
           {"Included in every landing page"}
         </h2>
         <div className="grid4">
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          <Tile>
+            <h3>
               {"Light"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"No extra scripts slowing it down."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Tracked"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Enhanced Conversions and Meta CAPI events."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"UTMs kept"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Campaign and keyword saved with each lead."}
             </p>
-          </div>
-          <div className="stack g2">
-            <p className="mono" style={{ color: "#D5FF40" }}>
+          </Tile>
+          <Tile>
+            <h3>
               {"Instant leads"}
-            </p>
-            <p style={{ color: "#D4D4D8" }}>
+            </h3>
+            <p className="muted">
               {"Sent to WhatsApp or your CRM right away."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-steps">
       <div className="wrap stack g5">
         <h2>
           {"How we build your landing page"}
@@ -277,16 +270,13 @@ export default function LandingPagesBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why build your landing page with DizitalGrow"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Matches the ad"}
             </h3>
@@ -295,9 +285,6 @@ export default function LandingPagesBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Loads in under two seconds"}
             </h3>
@@ -306,9 +293,6 @@ export default function LandingPagesBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Leads go straight to you"}
             </h3>
@@ -322,9 +306,6 @@ export default function LandingPagesBody() {
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Landing pages questions"}
           </h2>
@@ -346,24 +327,11 @@ export default function LandingPagesBody() {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Stop paying for clicks that bounce."}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Share your ad and your offer. We'll design the page that matches it."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Stop paying for clicks that bounce."}
+      text={"Share your ad and your offer. We'll design the page that matches it."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

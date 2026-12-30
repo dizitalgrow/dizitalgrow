@@ -46,3 +46,9 @@ screenshots/
 screenshots_local/
 /screenshots/
 /screenshots_local/
+
+# third-party design skill (121 MB): reinstall with `npx skills add Leonxlnx/taste-skill`
+.claude/skills/design-taste-frontend/
+.claude/skills/taste-copywriting/
+.taste-skill/
+skills-lock.json

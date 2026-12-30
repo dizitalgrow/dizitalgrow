@@ -20,7 +20,7 @@ export const faqs: FaqItem[] = [
 export default function InvoiceGeneratorBody({ tool }: { tool?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap stack g3" style={{ paddingTop: "56px", paddingBottom: "48px" }}>
+    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "48px" }}>
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -66,7 +66,7 @@ export default function InvoiceGeneratorBody({ tool }: { tool?: React.ReactNode 
       </div>
     </section>
     {tool}
-    <section className="sec sand">
+    <section className="sec sand sx-steps">
       <div className="wrap stack g5">
         <h2>
           {"How to use the invoice generator"}
@@ -102,9 +102,6 @@ export default function InvoiceGeneratorBody({ tool }: { tool?: React.ReactNode 
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Invoice generator questions"}
           </h2>
@@ -129,9 +126,6 @@ export default function InvoiceGeneratorBody({ tool }: { tool?: React.ReactNode 
     <section className="sec sm ink">
       <div className="wrap split">
         <div className="stack g2">
-          <p className="mono" style={{ color: "#D5FF40" }}>
-            {"Made by DizitalGrow"}
-          </p>
           <h2>
             {"Beyond the invoice generator"}
           </h2>

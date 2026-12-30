@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -24,7 +25,7 @@ export const faqs: FaqItem[] = [
 export default function IndexBody() {
   return (
     <>
-    <section className="wrap stack g3" style={{ paddingTop: "56px", paddingBottom: "80px" }}>
+    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "80px" }}>
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -82,21 +83,18 @@ export default function IndexBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
-      <div className="wrap stack g6">
+    <section className="sec sx-next">
+      <div className="wrap stack groups">
         <div className="stack g4">
           <div className="row g3" style={{ alignItems: "baseline" }}>
-            <span className="chip l">
-              {"01 · Build"}
-            </span>
-            <h2 style={{ fontSize: "32px" }}>
+            <h2>
               {"Things people use"}
             </h2>
           </div>
           <p className="muted" style={{ maxWidth: "640px" }}>
             {"Websites and apps that load fast and lead to a call, message or sale."}
           </p>
-          <div className="grid3">
+          <div className="grid3 links">
             <Link className="card" href="/services/web-development">
               <h3>
                 {"Website development"}
@@ -134,17 +132,14 @@ export default function IndexBody() {
         </div>
         <div className="stack g4">
           <div className="row g3" style={{ alignItems: "baseline" }}>
-            <span className="chip l">
-              {"02 · Reach"}
-            </span>
-            <h2 style={{ fontSize: "32px" }}>
+            <h2>
               {"Getting the right people there"}
             </h2>
           </div>
           <p className="muted" style={{ maxWidth: "640px" }}>
             {"Paid and free ways to put you in front of buyers."}
           </p>
-          <div className="grid3">
+          <div className="grid3 links">
             <Link className="card" href="/services/meta-ads">
               <h3>
                 {"Meta Ads"}
@@ -182,17 +177,14 @@ export default function IndexBody() {
         </div>
         <div className="stack g4">
           <div className="row g3" style={{ alignItems: "baseline" }}>
-            <span className="chip l">
-              {"03 · Measure"}
-            </span>
-            <h2 style={{ fontSize: "32px" }}>
+            <h2>
               {"Knowing what paid off"}
             </h2>
           </div>
           <p className="muted" style={{ maxWidth: "640px" }}>
             {"Tracking you can trust, so budget goes where it works."}
           </p>
-          <div className="grid3">
+          <div className="grid3 links">
             <Link className="card" href="/services/conversion-tracking">
               <h3>
                 {"Conversion tracking"}
@@ -233,9 +225,6 @@ export default function IndexBody() {
     <section className="sec sand" id="choose">
       <div className="wrap stack g5">
         <div className="stack g2">
-          <p className="mono muted">
-            {"Where to start"}
-          </p>
           <h2>
             {"Which service do you need first?"}
           </h2>
@@ -292,16 +281,13 @@ export default function IndexBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-why">
       <div className="wrap stack g5">
         <h2>
           {"What you get when one team does it all"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"One plan"}
             </h3>
@@ -310,9 +296,6 @@ export default function IndexBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"No blame game"}
             </h3>
@@ -321,9 +304,6 @@ export default function IndexBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Fewer meetings"}
             </h3>
@@ -332,9 +312,6 @@ export default function IndexBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"04"}
-            </span>
             <h3>
               {"Start small"}
             </h3>
@@ -348,9 +325,6 @@ export default function IndexBody() {
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Questions about our services"}
           </h2>
@@ -358,24 +332,11 @@ export default function IndexBody() {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Not sure where to begin?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Tell us your goal. We'll point you to the one service that moves it most."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Not sure where to begin?"}
+      text={"Tell us your goal. We'll point you to the one service that moves it most."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

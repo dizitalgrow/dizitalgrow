@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function EverydayCalculatorsBody() {
   return (
     <>
-    <section className="wrap stack g3" style={{ paddingTop: "56px", paddingBottom: "64px" }}>
+    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "64px" }}>
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -22,9 +22,6 @@ export default function EverydayCalculatorsBody() {
           {"Everyday calculators"}
         </span>
       </nav>
-      <span className="tag mono">
-        {"Category template"}
-      </span>
       <h1>
         {"Free GST, discount and percentage "}
         <span className="hl">
@@ -97,9 +94,6 @@ export default function EverydayCalculatorsBody() {
           </div>
         </div>
         <Link className="card" href="/solutions/business-websites">
-          <p className="mono muted">
-            {"From the people who made these"}
-          </p>
           <h3>
             {"Want a calculator on your own website?"}
           </h3>

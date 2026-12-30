@@ -1,5 +1,8 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { HeroStage } from "@/components/sections/HeroStage";
+import { Tile } from "@/components/sections/Tile";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
 export const faqs: FaqItem[] = [
@@ -20,7 +23,7 @@ export const faqs: FaqItem[] = [
 export default function EducationBody() {
   return (
     <>
-    <section className="wrap split" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -39,9 +42,6 @@ export default function EducationBody() {
             {"Education"}
           </span>
         </nav>
-        <span className="tag mono">
-          {"Industry · Education"}
-        </span>
         <h1>
           {"Websites that fill "}
           <span className="hl">
@@ -60,6 +60,7 @@ export default function EducationBody() {
           </Link>
         </div>
       </div>
+      <HeroStage>
       <div aria-hidden="true">
         <div className="mock">
           <div className="bar3">
@@ -90,41 +91,30 @@ export default function EducationBody() {
           </div>
         </div>
       </div>
+      </HeroStage>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-problems">
       <div className="wrap stack g5">
         <h2>
           {"What holds education businesses back"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <p>
               {"Fees and syllabus buried on old sites"}
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <p>
               {"Admission windows are short and busy"}
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <p>
               {"Parents can't see real outcomes"}
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"04"}
-            </span>
             <p>
               {"Enquiries from every course land in one pile"}
             </p>
@@ -132,48 +122,48 @@ export default function EducationBody() {
         </div>
       </div>
     </section>
-    <section className="sec">
+    <section className="sec sx-bento">
       <div className="wrap stack g5">
         <h2>
           {"What a education website needs"}
         </h2>
         <div className="grid2">
-          <div className="card">
+          <Tile>
             <h3>
               {"Course pages"}
             </h3>
             <p className="muted">
               {"Modules, eligibility, faculty and career paths, easy to scan."}
             </p>
-          </div>
-          <div className="card">
+          </Tile>
+          <Tile>
             <h3>
               {"Admission funnels"}
             </h3>
             <p className="muted">
               {"Multi-step forms to request counselling or a prospectus."}
             </p>
-          </div>
-          <div className="card">
+          </Tile>
+          <Tile>
             <h3>
               {"Student outcomes"}
             </h3>
             <p className="muted">
               {"Placements and alumni stories, verified."}
             </p>
-          </div>
-          <div className="card">
+          </Tile>
+          <Tile>
             <h3>
               {"Course schema and local SEO"}
             </h3>
             <p className="muted">
               {"Rich results on Google for your courses."}
             </p>
-          </div>
+          </Tile>
         </div>
       </div>
     </section>
-    <section className="sec ink">
+    <section className="sec ink sx-steps">
       <div className="wrap stack g5">
         <h2>
           {"How we help education teams"}
@@ -226,16 +216,13 @@ export default function EducationBody() {
         </div>
       </div>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-why">
       <div className="wrap stack g5">
         <h2>
           {"Why education teams choose DizitalGrow"}
         </h2>
         <div className="grid4">
           <div className="card">
-            <span className="num">
-              {"01"}
-            </span>
             <h3>
               {"Built for admission season"}
             </h3>
@@ -244,9 +231,6 @@ export default function EducationBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"02"}
-            </span>
             <h3>
               {"Course pages that answer parents"}
             </h3>
@@ -255,9 +239,6 @@ export default function EducationBody() {
             </p>
           </div>
           <div className="card">
-            <span className="num">
-              {"03"}
-            </span>
             <h3>
               {"Every enquiry followed up"}
             </h3>
@@ -271,9 +252,6 @@ export default function EducationBody() {
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
-          <p className="mono muted">
-            {"FAQ"}
-          </p>
           <h2>
             {"Education questions"}
           </h2>
@@ -295,24 +273,11 @@ export default function EducationBody() {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec ink">
-      <div className="wrap stack g3" style={{ alignItems: "center", textAlign: "center" }}>
-        <h2>
-          {"Admissions coming up?"}
-        </h2>
-        <p className="lead" style={{ color: "#B0B0B0" }}>
-          {"Tell us your courses and intake dates. We'll plan the pages and campaign timing."}
-        </p>
-        <div className="row g2" style={{ justifyContent: "center", marginTop: "8px" }}>
-          <Link className="btn p" href="/contact">
-            {"Discuss your project"}
-          </Link>
-          <a className="btn" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer">
-            {"Chat on WhatsApp"}
-          </a>
-        </div>
-      </div>
-    </section>
+    <ClosingCta
+      title={"Admissions coming up?"}
+      text={"Tell us your courses and intake dates. We'll plan the pages and campaign timing."}
+      links={[{ label: "Discuss your project", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
+    />
     </>
   );
 }

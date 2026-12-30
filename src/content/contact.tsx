@@ -5,7 +5,7 @@ import { ContactForm } from "@/features/contact/components/ContactForm";
 export default function ContactBody() {
   return (
     <>
-    <section className="wrap stack g3" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
+    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -39,9 +39,6 @@ export default function ContactBody() {
             </h2>
           </div>
           <a className="card" href="https://wa.me/919187126193" target="_blank" rel="noopener noreferrer" style={{ background: "#D5FF40" }}>
-            <p className="mono">
-              {"Fastest"}
-            </p>
             <h3>
               {"WhatsApp +91 91871 26193"}
             </h3>
@@ -50,9 +47,6 @@ export default function ContactBody() {
             </p>
           </a>
           <a className="card" href="mailto:contact@dizitalgrow.in">
-            <p className="mono muted">
-              {"Email"}
-            </p>
             <h3>
               {"contact@dizitalgrow.in"}
             </h3>
@@ -61,9 +55,6 @@ export default function ContactBody() {
             </p>
           </a>
           <a className="card" href="https://www.instagram.com/dizitalgrow/" target="_blank" rel="noopener noreferrer">
-            <p className="mono muted">
-              {"Instagram"}
-            </p>
             <h3>
               {"@dizitalgrow"}
             </h3>
@@ -72,9 +63,6 @@ export default function ContactBody() {
             </p>
           </a>
           <div className="card" style={{ background: "#F7F7F7" }}>
-            <p className="mono muted">
-              {"How we meet"}
-            </p>
             <h3>
               {"Video call, phone or WhatsApp"}
             </h3>
@@ -85,7 +73,7 @@ export default function ContactBody() {
         </div>
       </div>
     </section>
-    <section className="sec sand">
+    <section className="sec sand sx-steps">
       <div className="wrap stack g5">
         <h2>
           {"What happens after you send it"}
