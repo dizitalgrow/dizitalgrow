@@ -108,7 +108,7 @@ export function MetaTitleGenerator() {
 
       <div>
         <label className="block text-xs font-mono uppercase tracking-wider text-[#52525B] font-bold mb-2">
-          PAGE INTENT TYPE
+          Page intent type
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {(["service", "local", "ecommerce", "guide"] as const).map((pt) => (

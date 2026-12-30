@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -21,13 +22,25 @@ export const faqs: FaqItem[] = [
   {
     "question": "How soon will I see leads?",
     "answer": "Usually within the first weeks, but the first month is for learning what works."
+  },
+  {
+    question: "Do Facebook ads still work for small businesses?",
+    answer: "Yes, when the offer is clear and someone follows up fast. They suit products and services people don't search for by name."
+  },
+  {
+    question: "Who owns the ad account?",
+    answer: "You do. We work inside your Business Portfolio as a partner, so your data and history stay with you."
+  },
+  {
+    question: "Can you run ads that send people to WhatsApp?",
+    answer: "Yes. We set up click-to-WhatsApp ads and help you record which chats became customers."
   }
 ];
 
 export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -314,6 +327,40 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="Before you start Meta Ads"
+      items={[
+        {
+          title: "What should happen before the first ad",
+          text: "A clear offer, a page or WhatsApp chat ready to receive people, someone who replies quickly, and tracking that has been tested. Ads make whatever you have busier, including the gaps."
+        },
+        {
+          title: "Instant forms, WhatsApp or a landing page?",
+          text: "Instant forms bring more leads but many are casual. WhatsApp suits questions and quick sales. A landing page brings fewer, more serious enquiries. We often test two of them with the same offer.",
+          link: {
+            label: "See landing pages",
+            href: "/solutions/landing-pages"
+          }
+        },
+        {
+          title: "How we judge a campaign",
+          text: "We compare cost per qualified lead and cost per sale with what a customer is worth to you. Reach and likes help us read the creative, but they don't decide the budget.",
+          link: {
+            label: "Plan your ad budget",
+            href: "/tools/ad-budget-calculator"
+          }
+        },
+        {
+          title: "Why tracking comes first",
+          text: "Browsers and ad blockers hide some results from the Meta Pixel. The Conversions API sends the same events from your server, so Meta has better data to find similar buyers.",
+          link: {
+            label: "How the Conversions API works",
+            href: "/meta-capi"
+          }
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
@@ -327,7 +374,7 @@ export default function MetaAdsBody({ guides }: { guides?: React.ReactNode }) {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand sx-next">
+    <section className="sec sand sx-next">
       <div className="wrap stack g4">
         <h2>
           {"Make Meta Ads work harder with"}

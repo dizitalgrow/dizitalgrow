@@ -4,7 +4,7 @@ import { INDUSTRIES_DATA } from "@/constants/industries-data";
 import { INDUSTRY_BODIES } from "@/content/industries/registry";
 import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/lib/seo/jsonld";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -43,6 +43,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={serviceJsonLd({ name: `Websites and marketing for ${industry.title}`, description: industry.metaDescription, path })} />
       <JsonLd data={faqPageJsonLd(faqs)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Industries", path: "/industries" }, { name: industry.title }], path)} />
       <Body />

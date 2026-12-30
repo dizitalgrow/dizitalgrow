@@ -4,9 +4,12 @@ import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { DEFAULT_OG_IMAGES } from "@/lib/seo/site";
 import { TOOL_CATEGORIES, TOOLS_DATA } from "@/constants/tools-data";
 import { ToolRenderer } from "@/features/tools/components/ToolRenderer";
-import { TOOL_BODIES } from "@/content/tools/registry";
+import { TOOL_CATEGORY_PAGES } from "@/content/tools/categories";
+import { TOOL_PAGES } from "@/content/tools/pages";
+import { ToolCategoryPage } from "@/content/tools/ToolCategoryPage";
+import { ToolPage } from "@/content/tools/ToolPage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, faqPageJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbJsonLd, collectionPageJsonLd, faqPageJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 
 /** Career tools serve job seekers and students. */
 const CAREER_CATEGORY = "career-students";
@@ -28,12 +31,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const category = TOOL_CATEGORIES[slug];
     const canonical = `https://dizitalgrow.in/tools/${slug}`;
     return {
-      title: `${category.name} Free Tools`,
+      title: category.metaTitle,
       description: category.description,
       alternates: { canonical },
       openGraph: {
         images: DEFAULT_OG_IMAGES,
-        title: `${category.name} Free Tools | DizitalGrow`,
+        title: `${category.metaTitle} | DizitalGrow`,
         description: category.description,
         url: canonical,
         siteName: "DizitalGrow",
@@ -59,27 +62,34 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ToolOrCategoryPage({ params }: PageProps) {
   const { slug } = await params;
-  const content = TOOL_BODIES[slug];
   const path = `/tools/${slug}`;
 
   const category = TOOL_CATEGORIES[slug];
-  if (category && content) {
-    const { Body } = content;
+  if (category) {
     return (
       <>
         <JsonLd data={breadcrumbJsonLd([{ name: "Free tools", path: "/tools" }, { name: category.name }], path)} />
-        <Body />
+        <JsonLd
+          data={collectionPageJsonLd({
+            name: category.metaTitle,
+            description: category.description,
+            path,
+            items: category.toolSlugs.map((tool) => ({ name: TOOLS_DATA[tool].title, path: `/tools/${tool}` })),
+          })}
+        />
+        <JsonLd data={faqPageJsonLd(TOOL_CATEGORY_PAGES[slug].faqs)} />
+        <ToolCategoryPage slug={slug} />
       </>
     );
   }
 
   const tool = TOOLS_DATA[slug];
+  const content = TOOL_PAGES[slug];
   if (!tool || !content) {
     notFound();
   }
 
   const toolCategory = TOOL_CATEGORIES[tool.categorySlug];
-  const { Body, faqs } = content;
 
   return (
     <>
@@ -91,7 +101,7 @@ export default async function ToolOrCategoryPage({ params }: PageProps) {
           category: tool.categorySlug === CAREER_CATEGORY ? "EducationalApplication" : "BusinessApplication",
         })}
       />
-      {faqs.length > 0 && <JsonLd data={faqPageJsonLd(faqs)} />}
+      <JsonLd data={faqPageJsonLd(content.faqs)} />
       <JsonLd
         data={breadcrumbJsonLd(
           [
@@ -102,13 +112,7 @@ export default async function ToolOrCategoryPage({ params }: PageProps) {
           path
         )}
       />
-      <Body
-        tool={
-          <section className="wrap" style={{ paddingBottom: 96 }}>
-            <ToolRenderer slug={slug} />
-          </section>
-        }
-      />
+      <ToolPage content={content} categorySlug={tool.categorySlug} tool={<ToolRenderer slug={slug} />} />
     </>
   );
 }

@@ -81,7 +81,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     h1: "Digital Solutions for Healthcare, Clinics and Diagnostic Centers",
     metaTitle: "Healthcare Website & Digital Marketing | DizitalGrow",
     metaDescription:
-      "Websites and marketing for clinics, diagnostic centres and healthcare providers: appointment booking, doctor profiles and local SEO.",
+      "Websites, local SEO and Google Ads for clinics, hospitals, labs and doctors in India. Help nearby patients find you and book without calling twice.",
     heroDescription:
       "Healthcare decisions start with anxiety and search queries. We engineer patient-centered websites, local search foundations, and appointment booking funnels for clinics, diagnostic labs, and healthcare professionals that build patient confidence and make quality care accessible.",
     industryChallenges: [
@@ -213,7 +213,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     h1: "Digital Solutions for Educational Institutions, Academies and Training Platforms",
     metaTitle: "Education Websites & Admission Marketing | DizitalGrow",
     metaDescription:
-      "Website development and student acquisition marketing for colleges, coaching academies, training platforms, and online course educators.",
+      "Websites and admission campaigns for schools, colleges, coaching institutes and training companies in India. Clear course pages, every enquiry tracked.",
     heroDescription:
       "Education decisions involve deep student and parental trust. We engineer modern academic websites, comprehensive course catalogs, and admission inquiry funnels that highlight curriculum outcomes and drive verified student enrollments.",
     industryChallenges: [
@@ -341,7 +341,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     h1: "Digital Solutions for Industrial Manufacturers and B2B Suppliers",
     metaTitle: "Manufacturing Websites & B2B Marketing | DizitalGrow",
     metaDescription:
-      "Corporate website development, technical machinery catalogs, and B2B inquiry funnels for industrial manufacturers, plants, and export suppliers.",
+      "Websites, product catalogues and search ads for Indian manufacturers and B2B suppliers. Show your real capability and receive complete RFQs.",
     heroDescription:
       "Industrial buyers evaluate technical capabilities, equipment specifications, and manufacturing capacity before initiating contact. We engineer authoritative corporate platforms for manufacturers that present technical specifications with precision and generate qualified commercial RFPs.",
     industryChallenges: [
@@ -405,7 +405,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryDetail> = {
     h1: "Digital Solutions for Consultancies, Advisory Practices and Legal Firms",
     metaTitle: "Websites for Professional Services Firms | DizitalGrow",
     metaDescription:
-      "Websites for law firms, chartered accountants and consultants: clear practice areas, partner profiles and confidential enquiry forms.",
+      "Clear websites and search visibility for CA firms, law firms and consultancies in India, written within your council's rules on advertising.",
     heroDescription:
       "In professional services, your firm's reputation and intellectual authority are your product. We engineer dignified, modern digital platforms for consultancies, advocates, and financial advisors that articulate specialized expertise, establish partner credibility, and generate qualified client consultations.",
     targetAudiences: [

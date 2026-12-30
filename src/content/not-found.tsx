@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function NotFoundBody() {
   return (
     <>
-    <section className="wrap sx-top" style={{ paddingTop: "96px", paddingBottom: "120px" }}>
+    <section className="wrap sx-top">
       <div className="split">
         <div className="stack g3">
           <h1>

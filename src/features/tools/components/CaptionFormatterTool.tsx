@@ -80,7 +80,7 @@ export function CaptionFormatterTool() {
       <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
-            CLEAN FORMATTED OUTPUT (READY TO PASTE)
+            Clean formatted output (ready to paste)
           </span>
           <button
             type="button"

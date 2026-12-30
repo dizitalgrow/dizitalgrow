@@ -108,7 +108,7 @@ export function JsonFormatterTool() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <span className="text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold block mb-1">
-            INPUT JSON
+            Input JSON
           </span>
           <textarea
             rows={14}
@@ -121,7 +121,7 @@ export function JsonFormatterTool() {
 
         <div>
           <span className="text-xs font-mono uppercase tracking-wider text-[#5C7A00] font-bold block mb-1">
-            FORMATTED OUTPUT
+            Formatted output
           </span>
           <textarea
             rows={14}

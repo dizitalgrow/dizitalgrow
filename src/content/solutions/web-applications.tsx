@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -17,13 +18,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Does it work on tablets and phones?",
     "answer": "Yes. Layouts adapt for supervisors and field staff."
+  },
+  {
+    question: "How long does a web app take to build?",
+    answer: "The number of screens and connected systems decides it. You see working parts every few weeks, with dates agreed in the plan."
+  },
+  {
+    question: "Can we start with one team or branch?",
+    answer: "Yes, and we recommend it. A small first group finds problems early, before everyone depends on the app."
   }
 ];
 
 export default function WebApplicationsBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -366,6 +375,27 @@ export default function WebApplicationsBody() {
         </div>
       </div>
     </section>
+    <Detail
+      title="Common web apps businesses ask for"
+      items={[
+        {
+          title: "Client portals",
+          text: "Customers log in to see progress, files, invoices and messages. Your team answers fewer \"any update?\" calls and everything is in one place."
+        },
+        {
+          title: "Internal dashboards and job tracking",
+          text: "Orders, visits or cases move through clear stages, each with an owner and a date. Managers see what is late without asking around."
+        },
+        {
+          title: "Quote and price calculators",
+          text: "A calculator on your site gives a price range, collects the enquiry and saves your team the first round of questions.",
+          link: {
+            label: "Try our free calculators",
+            href: "/tools"
+          }
+        }
+      ]}
+    />
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

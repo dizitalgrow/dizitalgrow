@@ -115,14 +115,14 @@ export function FreelanceRateCalculator() {
       <div className="pt-4 border-t border-[#E4E4E7] space-y-4">
         <div className="flex items-center gap-2">
           <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
-            REQUIRED PRICING TIERS (SUGGESTED MINIMUMS)
+            Required pricing tiers (suggested minimums)
           </span>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="border border-[#E4E4E7] bg-white p-5 rounded-[2px] text-center space-y-1">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#52525B]">
-              HOURLY RATE
+              Hourly rate
             </span>
             <p className="font-display text-3xl font-extrabold text-[#5C7A00]">
               ₹{hourlyRate.toLocaleString("en-IN")}
@@ -134,7 +134,7 @@ export function FreelanceRateCalculator() {
 
           <div className="border border-[#E4E4E7] bg-white p-5 rounded-[2px] text-center space-y-1">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#52525B]">
-              DAY RATE (8 HOURS)
+              Day rate (8 hours)
             </span>
             <p className="font-display text-3xl font-extrabold text-[#0A0A0A]">
               ₹{dayRate.toLocaleString("en-IN")}
@@ -146,7 +146,7 @@ export function FreelanceRateCalculator() {
 
           <div className="border border-[#E4E4E7] bg-white p-5 rounded-[2px] text-center space-y-1">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#52525B]">
-              MONTHLY RETAINER
+              Monthly retainer
             </span>
             <p className="font-display text-3xl font-extrabold text-[#0A0A0A]">
               ₹{monthlyRetainer.toLocaleString("en-IN")}

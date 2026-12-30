@@ -19,6 +19,7 @@ export interface ToolCategory {
   slug: string;
   name: string;
   tagline: string;
+  metaTitle: string;
   description: string;
   toolSlugs: string[];
 }
@@ -28,8 +29,9 @@ export const TOOL_CATEGORIES: Record<string, ToolCategory> = {
     slug: "career-students",
     name: "Career & Students",
     tagline: "Profile builders and career positioning utilities",
+    metaTitle: "Free LinkedIn, Resume and Portfolio Tools",
     description:
-      "Free browser tools designed to help job seekers, students, and professionals craft compelling LinkedIn profiles, resumes, and portfolio outlines.",
+      "Free career tools for students and job seekers: LinkedIn headline and About builders, a resume summary builder and a portfolio case study planner.",
     toolSlugs: [
       "linkedin-headline-generator",
       "linkedin-about-builder",
@@ -41,48 +43,57 @@ export const TOOL_CATEGORIES: Record<string, ToolCategory> = {
     slug: "business-freelancers",
     name: "Business & Freelancers",
     tagline: "Commercial calculators, invoices and pricing utilities",
+    metaTitle: "Invoice, Quotation and Pricing Tools: Free",
     description:
-      "Calculators and document generators to help freelancers, contractors, and business owners calculate profitable rates, create invoices, and build quotations.",
+      "Free tools for freelancers and small businesses: invoice and quotation makers, plus rate, project price and profit margin calculators. No sign-up.",
     toolSlugs: [
       "freelance-rate-calculator",
       "service-pricing-calculator",
       "invoice-generator",
       "quotation-generator",
+      "profit-margin-calculator",
     ],
   },
   "marketing-seo": {
     slug: "marketing-seo",
     name: "Marketing & SEO",
     tagline: "Search previews, UTM builders and metadata generators",
+    metaTitle: "Free SEO, UTM and Ad Calculator Tools",
     description:
-      "Essential digital marketing utilities to preview Google search snippets, construct clean UTM tracking URLs, generate URL slugs, and audit Open Graph cards.",
+      "Free marketing tools: SERP and Open Graph previews, meta title generator, UTM and WhatsApp link builders, and ROAS and ad budget calculators.",
     toolSlugs: [
       "meta-title-generator",
       "serp-preview",
       "utm-builder",
       "slug-generator",
       "open-graph-preview",
+      "whatsapp-link-generator",
+      "roas-calculator",
+      "ad-budget-calculator",
     ],
   },
   "creators-social-media": {
     slug: "creators-social-media",
     name: "Creators & Social Media",
     tagline: "Bio generators, caption formatters and content calendars",
+    metaTitle: "Free Instagram and YouTube Tools for Creators",
     description:
-      "Streamlined creator tools to format Instagram captions with clean line breaks, craft social bios, generate YouTube descriptions, and plan content calendars.",
+      "Free tools for creators and small brands: Instagram bio and caption tools, a YouTube description builder, a word counter and a weekly content plan.",
     toolSlugs: [
       "instagram-bio-generator",
       "caption-formatter",
       "youtube-description-builder",
       "social-media-content-calendar",
+      "word-counter",
     ],
   },
   "developer-utilities": {
     slug: "developer-utilities",
     name: "Developer Utilities",
     tagline: "Code generators, CSS builders and data formatters",
+    metaTitle: "Free JSON, CSS and QR Code Tools",
     description:
-      "Free developer tools that run in your browser: format JSON, build CSS gradients and box shadows, and create high-resolution QR codes.",
+      "Free developer tools that run in your browser: a JSON formatter and validator, CSS gradient and box shadow generators, and a QR code generator.",
     toolSlugs: [
       "json-formatter",
       "css-gradient-generator",
@@ -94,12 +105,14 @@ export const TOOL_CATEGORIES: Record<string, ToolCategory> = {
     slug: "everyday-calculators",
     name: "Everyday Calculators",
     tagline: "GST calculators, discount finders and percentage math",
+    metaTitle: "Free GST, EMI and Discount Calculators",
     description:
-      "Free GST, discount and percentage calculators with step-by-step working, built for Indian businesses and shoppers.",
+      "Free calculators for India: add or remove GST, work out loan EMI, find a sale price and solve percentage questions, with the working shown.",
     toolSlugs: [
       "percentage-calculator",
       "gst-calculator",
       "discount-calculator",
+      "emi-calculator",
     ],
   },
 };
@@ -111,9 +124,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "career-students",
     categoryName: "Career & Students",
     tagline: "Generate high-converting headlines tailored for LinkedIn",
-    metaTitle: "Free LinkedIn Headline Generator | DizitalGrow",
+    metaTitle: "LinkedIn Headline Generator: Free, No Sign-Up",
     metaDescription:
-      "Generate compelling, high-converting LinkedIn profile headlines for founders, engineers, consultants, and job seekers. 100% free and client-side.",
+      "Get LinkedIn headline ideas for your role, skills and goal. Pick a tone, copy the line you like and paste it into your profile. Free, no sign-up.",
     h1: "LinkedIn Headline Generator",
     description:
       "Your LinkedIn headline is the first thing recruiters and potential clients see in search results. Generate punchy, keyword-optimized headlines that communicate your value proposition within LinkedIn's 220-character limit.",
@@ -139,9 +152,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "career-students",
     categoryName: "Career & Students",
     tagline: "Craft an authentic, structured LinkedIn summary",
-    metaTitle: "Free LinkedIn About Section Builder | DizitalGrow",
+    metaTitle: "LinkedIn About Section Generator: Free Builder",
     metaDescription:
-      "Build a structured, authentic LinkedIn About summary with strong hooks, career highlights, and clear calls to action. Free browser utility.",
+      "Answer three short prompts and get a clear LinkedIn About section with an opening line, your results and a next step. Free, and nothing you type is saved.",
     h1: "LinkedIn About Section Builder",
     description:
       "A well-structured LinkedIn About summary turns profile viewers into conversations. Use this builder to organize your personal story, technical achievements, and clear contact instructions with proper paragraph formatting.",
@@ -167,9 +180,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "career-students",
     categoryName: "Career & Students",
     tagline: "Generate targeted resume summaries that pass ATS screening",
-    metaTitle: "Free Resume Summary Builder | DizitalGrow",
+    metaTitle: "Resume Summary Generator for Freshers and Pros",
     metaDescription:
-      "Create high-impact 3-to-4 sentence resume summaries tailored for Applicant Tracking Systems (ATS) and hiring managers. Free browser tool.",
+      "Write a short resume summary that matches the job you want. Add your role, skills and results, then copy the version you like. Free, no sign-up.",
     h1: "Resume Summary Builder",
     description:
       "Craft a concise 3-to-4 sentence professional summary that captures hiring manager attention and includes keywords relevant to Applicant Tracking Systems (ATS).",
@@ -194,9 +207,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "career-students",
     categoryName: "Career & Students",
     tagline: "Plan project case studies with problem, approach and outcomes",
-    metaTitle: "Free Portfolio Content Planner | DizitalGrow",
+    metaTitle: "Portfolio Case Study Template and Planner",
     metaDescription:
-      "Structure portfolio case studies with problem statements, methodology, tech stack, and verified outcomes. Free client-side planning tool.",
+      "Plan a portfolio case study step by step: the problem, your part, the work and the result. Export the outline and start writing. Free, no sign-up.",
     h1: "Portfolio Content Planner",
     description:
       "Great portfolio websites don't just show screenshots—they explain the challenge, strategy, and business impact. Use this planner to structure complete project case studies before coding or publishing.",
@@ -221,9 +234,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "business-freelancers",
     categoryName: "Business & Freelancers",
     tagline: "Calculate sustainable hourly, daily and monthly rates",
-    metaTitle: "Free Freelance Rate Calculator | DizitalGrow",
+    metaTitle: "Freelance Rate Calculator: Hourly and Daily",
     metaDescription:
-      "Calculate your minimum hourly and project rates based on target annual income, business expenses, taxes, and actual billable hours.",
+      "Work out the hourly, daily and monthly rate you need from your income goal, costs, tax and real billable hours. Free freelance rate calculator.",
     h1: "Freelance Rate Calculator",
     description:
       "Most freelancers undercharge because they calculate rates using 40 billable hours per week without factoring in non-billable admin time, software costs, and taxes. This calculator provides accurate hourly, daily, and project minimums based on real-world business economics.",
@@ -248,9 +261,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "business-freelancers",
     categoryName: "Business & Freelancers",
     tagline: "Calculate profitable fixed project pricing with margin & buffer",
-    metaTitle: "Free Service Pricing Calculator | DizitalGrow",
+    metaTitle: "Project Pricing Calculator for Services",
     metaDescription:
-      "Calculate profitable fixed service prices with labor hours, overhead expenses, target profit margins, and scope-creep buffers.",
+      "Price a fixed-fee project from your hours, costs, overhead, profit margin and a buffer for extra work. Free calculator for freelancers and agencies.",
     h1: "Service Pricing Calculator",
     description:
       "Price bespoke client projects with confidence. This calculator combines estimated labor hours, direct costs, company overhead, profit margins, and a scope-creep buffer to produce a robust client quote.",
@@ -275,9 +288,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "business-freelancers",
     categoryName: "Business & Freelancers",
     tagline: "Generate clean PDF-printable invoices with tax & discounts",
-    metaTitle: "Free Invoice Generator with PDF Export | DizitalGrow",
+    metaTitle: "Free Invoice Generator with PDF Download",
     metaDescription:
-      "Create professional invoices with customizable line items, tax rates, discounts, currency selection, and instant browser print/PDF export. 100% client-side.",
+      "Make an invoice with your business details, line items, tax and total, then print it or save it as a PDF. Free invoice generator, no sign-up.",
     h1: "Free Invoice Generator",
     description:
       "Generate clean, professional invoices directly in your browser. Add your business details, client information, itemized line items, tax (such as GST or VAT), discounts, and payment instructions. Export directly to PDF using your browser's print engine.",
@@ -302,9 +315,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "business-freelancers",
     categoryName: "Business & Freelancers",
     tagline: "Generate formal price quotations and project estimates",
-    metaTitle: "Free Quotation Generator with PDF Export | DizitalGrow",
+    metaTitle: "Free Quotation Generator with PDF Export",
     metaDescription:
-      "Build formal project quotations and estimates with itemized scope, terms, validity dates, and browser print-to-PDF export.",
+      "Create a clear quotation with phases, prices, validity and payment terms, then save it as a PDF. Free quotation maker for freelancers and agencies.",
     h1: "Free Quotation Generator",
     description:
       "Send professional price quotations and estimates to prospective clients. Outline proposed project phases, itemized deliverables, validity terms, and payment milestones. Print or download as PDF instantly.",
@@ -329,9 +342,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "marketing-seo",
     categoryName: "Marketing & SEO",
     tagline: "Generate search-optimized page titles with pixel counter",
-    metaTitle: "Free Meta Title Generator & Pixel Counter | DizitalGrow",
+    metaTitle: "Meta Title Generator with Pixel Counter",
     metaDescription:
-      "Generate click-worthy SEO meta titles for homepages, services, articles, and products with real-time character and pixel width validation.",
+      "Write page titles that fit in Google results. Get ideas from your keyword and brand, with a live character and pixel count. Free, no sign-up.",
     h1: "Meta Title Generator",
     description:
       "Search engines truncate page titles that exceed approximately 60 characters or 580 pixels. This tool generates high-CTR title variations and includes a real-time pixel counter to ensure your title never gets cut off with an ellipsis in Google search results.",
@@ -356,9 +369,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "marketing-seo",
     categoryName: "Marketing & SEO",
     tagline: "Simulate Google desktop and mobile search result snippets",
-    metaTitle: "Free Google SERP Snippet Preview Tool | DizitalGrow",
+    metaTitle: "Google SERP Preview Tool: Desktop and Mobile",
     metaDescription:
-      "Simulate how your webpage title, URL breadcrumbs, and meta description will appear on Google desktop and mobile search results.",
+      "See how your page title, URL and description could look in Google results on desktop and mobile before you publish. Free SERP snippet preview.",
     h1: "Google SERP Preview Tool",
     description:
       "Preview exactly how your page will look to searchers on Google desktop and mobile search result pages. Identifies truncated titles, excessive descriptions, and missing URL structures before you publish.",
@@ -383,9 +396,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "marketing-seo",
     categoryName: "Marketing & SEO",
     tagline: "Generate clean, properly encoded campaign tracking URLs",
-    metaTitle: "Free UTM Campaign URL Builder | DizitalGrow",
+    metaTitle: "UTM Builder: Free Campaign URL Generator",
     metaDescription:
-      "Build clean, correctly encoded UTM campaign tracking URLs for Google Analytics. Preserves existing query parameters and hash fragments.",
+      "Build UTM links for Google Analytics 4. Add source, medium and campaign, get a correctly encoded link and copy it. Free UTM link builder.",
     h1: "UTM Campaign URL Builder",
     description:
       "Accurately track your marketing campaigns in Google Analytics 4. This tool builds properly URL-encoded campaign tracking links, preserves existing URL parameters, and maintains hash fragments without breaking link structures.",
@@ -410,9 +423,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "marketing-seo",
     categoryName: "Marketing & SEO",
     tagline: "Convert titles and text into clean, URL-friendly slugs",
-    metaTitle: "Free URL Slug Generator | DizitalGrow",
+    metaTitle: "URL Slug Generator: Clean, SEO-Friendly URLs",
     metaDescription:
-      "Convert titles, headlines, and strings into clean, SEO-friendly URL slugs with customizable separators and character normalization.",
+      "Turn any title into a short, lowercase URL slug with hyphens. Remove extra words and symbols, then copy it. Free slug generator, no sign-up.",
     h1: "URL Slug Generator",
     description:
       "Turn article titles, product names, or phrases into clean, lowercase, URL-friendly slugs. Automatically strips special characters, removes accents, and formats clean hyphens for optimal SEO permalinks.",
@@ -437,9 +450,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "marketing-seo",
     categoryName: "Marketing & SEO",
     tagline: "Preview social share cards for Facebook, Twitter and LinkedIn",
-    metaTitle: "Free Open Graph & Social Card Preview Tool | DizitalGrow",
+    metaTitle: "Open Graph Preview: Check Your Link Card",
     metaDescription:
-      "Preview how your webpage links and OG images will render when shared across Facebook, Twitter/X, and LinkedIn.",
+      "Check how a page's title, description and image will look when the link is shared on Facebook, LinkedIn, X and WhatsApp. Free Open Graph preview.",
     h1: "Open Graph Social Card Preview",
     description:
       "When someone shares your link on social media, the Open Graph image, title, and description determine whether people click. Simulate how your link will render on Facebook, Twitter/X, and LinkedIn before sharing.",
@@ -464,9 +477,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "creators-social-media",
     categoryName: "Creators & Social Media",
     tagline: "Format aesthetic Instagram bios with line breaks and font styles",
-    metaTitle: "Free Instagram Bio Generator & Formatter | DizitalGrow",
+    metaTitle: "Instagram Bio Generator: Ideas and Line Breaks",
     metaDescription:
-      "Generate clean, formatted Instagram bios with aesthetic font styles, line breaks, and real-time 150-character limit counter.",
+      "Get Instagram bio ideas for your business or profile, with line breaks and a live 150-character count. Copy and paste. Free, no sign-up.",
     h1: "Instagram Bio Generator",
     description:
       "Your Instagram bio has only 150 characters to explain who you are and encourage profile visitors to click your link. Generate punchy bio concepts and copy them with clean line breaks that Instagram won't strip.",
@@ -491,9 +504,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "creators-social-media",
     categoryName: "Creators & Social Media",
     tagline: "Fix caption line breaks and clean paragraph spacing",
-    metaTitle: "Free Instagram Caption Formatter | DizitalGrow",
+    metaTitle: "Instagram Caption Formatter with Line Breaks",
     metaDescription:
-      "Format social media captions with clean line breaks, spaced paragraphs, hashtag counts, and character limit indicators without messy dots.",
+      "Add clean line breaks and spacing to Instagram captions so they stay readable after you post. Paste, format and copy. Free, no sign-up.",
     h1: "Social Caption Formatter",
     description:
       "Instagram often removes paragraph spacing, turning well-written captions into an unreadable wall of text. This tool converts standard line breaks into invisible space characters, keeping your paragraphs clean without needing awkward periods or dashes.",
@@ -518,9 +531,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "creators-social-media",
     categoryName: "Creators & Social Media",
     tagline: "Build structured video descriptions with chapters & links",
-    metaTitle: "Free YouTube Description Builder | DizitalGrow",
+    metaTitle: "YouTube Description Generator with Chapters",
     metaDescription:
-      "Build structured, search-friendly YouTube video descriptions with timestamps, resources, affiliate links, and affiliate/copyright disclaimers.",
+      "Build a YouTube description with a summary, chapters, links and tags, ready to paste under your video. Free YouTube description builder.",
     h1: "YouTube Description Builder",
     description:
       "A complete YouTube description improves search ranking in YouTube and Google search while routing viewers to your website. Generate structured descriptions with video summaries, chapter timestamps, social links, and legal disclaimers.",
@@ -545,9 +558,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "creators-social-media",
     categoryName: "Creators & Social Media",
     tagline: "Generate weekly content themes, hook angles and schedules",
-    metaTitle: "Free Social Media Content Calendar | DizitalGrow",
+    metaTitle: "Social Media Content Calendar Generator",
     metaDescription:
-      "Generate a customized 7-day social media content schedule with content pillars, engaging hook angles, and post formats.",
+      "Get a 7-day social media plan for your niche with post ideas, hooks and formats. Copy it and start posting. Free content calendar generator.",
     h1: "Social Media Content Calendar",
     description:
       "Stop wondering what to post each day. Generate a balanced 7-day social content plan that alternates between authority-building, educational tutorials, behind-the-scenes insights, and commercial offers.",
@@ -572,9 +585,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "developer-utilities",
     categoryName: "Developer Utilities",
     tagline: "Validate, beautify, and minify JSON data with error detection",
-    metaTitle: "Free Online JSON Formatter & Validator | DizitalGrow",
+    metaTitle: "JSON Formatter and Validator Online",
     metaDescription:
-      "Format, beautify, validate, and minify JSON data directly in your browser with clear syntax error diagnostics. 100% client-side.",
+      "Format, validate and minify JSON in your browser. See where a syntax error is and fix it. Free online JSON formatter, no upload and no sign-up.",
     h1: "JSON Formatter & Validator",
     description:
       "Format messy JSON strings into clean, indented, readable structures, or minify JSON for compact network payloads. Includes instant syntax validation and points out the exact character location of parse errors.",
@@ -599,9 +612,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "developer-utilities",
     categoryName: "Developer Utilities",
     tagline: "Interactive CSS linear and radial gradient builder",
-    metaTitle: "Free CSS Gradient Generator & CSS Code Export | DizitalGrow",
+    metaTitle: "CSS Gradient Generator: Linear and Radial",
     metaDescription:
-      "Create beautiful CSS linear and radial gradients with interactive angle controls, color stops, and ready-to-use CSS output.",
+      "Make linear and radial CSS gradients. Pick colours, angle and stops, watch the preview and copy the CSS. Free gradient generator, no sign-up.",
     h1: "CSS Gradient Generator",
     description:
       "Design subtle, high-performance CSS gradients visually. Adjust angle controls, customize color stops, switch between linear and radial types, and copy clean CSS code compatible with all modern browsers.",
@@ -626,9 +639,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "developer-utilities",
     categoryName: "Developer Utilities",
     tagline: "Design clean, elevation CSS box shadows visually",
-    metaTitle: "Free CSS Box Shadow Generator & Code Export | DizitalGrow",
+    metaTitle: "CSS Box Shadow Generator with Live Preview",
     metaDescription:
-      "Interactive CSS box shadow builder with horizontal/vertical offset, blur, spread, color opacity, and inset controls.",
+      "Set the offset, blur, spread, colour and opacity of a CSS box shadow, see it live and copy the code. Free box shadow generator, no sign-up.",
     h1: "CSS Box Shadow Generator",
     description:
       "Design clean, functional CSS box shadows without guessing pixel offsets. Control X and Y offsets, blur radius, spread, opacity, and inset shadows, then copy cross-browser CSS code.",
@@ -653,9 +666,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "developer-utilities",
     categoryName: "Developer Utilities",
     tagline: "Generate clean, downloadable SVG and PNG QR codes",
-    metaTitle: "Free QR Code Generator with SVG/PNG Download | DizitalGrow",
+    metaTitle: "QR Code Generator: Free SVG and PNG Download",
     metaDescription:
-      "Generate clean, high-resolution QR codes for URLs, text, and contact information with instant SVG and PNG download. 100% client-side.",
+      "Make a QR code for a link, WhatsApp chat, menu or Wi-Fi and download it as SVG or PNG. Free QR code generator, no sign-up and no expiry.",
     h1: "Free QR Code Generator",
     description:
       "Create high-contrast QR codes for websites, WhatsApp links, menus, or Wi-Fi configurations. Generates cleanly inside your browser with zero external server transmission and allows instant SVG or PNG download.",
@@ -680,9 +693,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "everyday-calculators",
     categoryName: "Everyday Calculators",
     tagline: "Multi-mode percentage calculator with step-by-step breakdown",
-    metaTitle: "Free Percentage Calculator | DizitalGrow",
+    metaTitle: "Percentage Calculator: Increase, Decrease, Share",
     metaDescription:
-      "Calculate percentages easily: What is X% of Y? X is what % of Y? and Percentage increase/decrease with mathematical step-by-step breakdown.",
+      "Find a percentage of a number, what percent one number is of another, and percentage increase or decrease, with the working shown. Free to use.",
     h1: "Percentage Calculator",
     description:
       "Solve common percentage math questions in seconds with full mathematical breakdowns. Supports three distinct modes: finding a percentage of a number, calculating what percentage one number is of another, and calculating percentage increase or decrease.",
@@ -706,16 +719,16 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "everyday-calculators",
     categoryName: "Everyday Calculators",
     tagline: "Calculate GST inclusive & exclusive amounts with tax breakdown",
-    metaTitle: "Free GST Calculator (Inclusive & Exclusive) | DizitalGrow",
+    metaTitle: "GST Calculator India: Inclusive and Exclusive",
     metaDescription:
-      "Calculate GST inclusive and exclusive amounts with detailed CGST, SGST, IGST tax breakdown. Supports standard rates (5%, 12%, 18%, 28%) and custom rates.",
+      "Add or remove GST at 5%, 18%, 40% or any rate. See the taxable value, CGST, SGST or IGST and total straight away. Free GST calculator for India.",
     h1: "GST Tax Calculator",
     description:
       "Calculate Goods and Services Tax (GST) easily for Indian and global invoices. Quickly switch between GST Exclusive (adding tax to a net base) and GST Inclusive (extracting tax from a gross price) with itemized CGST and SGST breakdowns.",
     instructions: [
       "Enter the base or total monetary amount.",
       "Choose calculation type: 'Add GST (Exclusive)' or 'Remove GST (Inclusive)'.",
-      "Select a standard GST slab (5%, 12%, 18%, 28%) or enter a custom rate.",
+      "Select a standard GST slab (5%, 18% or 40%) or enter a custom rate.",
       "Review the detailed breakdown showing Net Price, Total GST, and Final Gross Amount.",
     ],
     exampleUseCases: [
@@ -733,9 +746,9 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     categorySlug: "everyday-calculators",
     categoryName: "Everyday Calculators",
     tagline: "Calculate sale prices, total savings and effective discount rate",
-    metaTitle: "Free Discount & Sale Price Calculator | DizitalGrow",
+    metaTitle: "Discount Calculator: Sale Price and Savings",
     metaDescription:
-      "Calculate final sale prices and total money saved from retail discounts and percentage markdowns with visual savings breakdown.",
+      "Find the sale price, how much you save and the real discount when two offers are combined. Free discount calculator with the working shown.",
     h1: "Discount & Sale Calculator",
     description:
       "Find out exactly how much you save on retail sales, promotions, and clearance discounts. Enter the original price and discount percentage to see the final price, the amount saved, and an optional additional coupon discount.",
@@ -753,5 +766,174 @@ export const TOOLS_DATA: Record<string, ToolMeta> = {
     relatedServiceSlug: "web-development",
     relatedServiceName: "Ecommerce Websites",
   },
+
+  "whatsapp-link-generator": {
+    slug: "whatsapp-link-generator",
+    title: "WhatsApp Link Generator",
+    categorySlug: "marketing-seo",
+    categoryName: "Marketing & SEO",
+    tagline: "Make a click-to-chat link with a ready message",
+    metaTitle: "WhatsApp Link Generator with Message: Free",
+    metaDescription: "Create a WhatsApp click-to-chat link with your number and a ready message. Copy it for your website, Instagram bio, ads or QR code. No sign-up.",
+    h1: "WhatsApp link generator",
+    description: "Make a link that opens a WhatsApp chat with you, with the first message already typed.",
+    instructions: [
+      "Enter your WhatsApp number.",
+      "Write the first message.",
+      "Copy the link or test it."
+    ],
+    exampleUseCases: [
+      "Shops that take orders and questions on WhatsApp.",
+      "Businesses adding a chat button to a website or ad."
+    ],
+    relatedToolSlugs: [
+      "qr-code-generator",
+      "utm-builder",
+      "instagram-bio-generator"
+    ],
+    relatedServiceSlug: "conversion-tracking",
+    relatedServiceName: "Conversion Tracking"
+  },
+
+  "roas-calculator": {
+    slug: "roas-calculator",
+    title: "ROAS Calculator",
+    categorySlug: "marketing-seo",
+    categoryName: "Marketing & SEO",
+    tagline: "Return on ad spend, break-even ROAS and profit",
+    metaTitle: "ROAS Calculator with Break-Even ROAS",
+    metaDescription: "Work out your return on ad spend, the ROAS you need to break even and the profit left after ads. Free ROAS calculator for Google and Meta Ads.",
+    h1: "ROAS calculator",
+    description: "See what your ads returned, the ROAS you need to break even, and what is left as profit.",
+    instructions: [
+      "Enter what you spent on ads.",
+      "Enter the sales those ads brought.",
+      "Add your gross margin and compare."
+    ],
+    exampleUseCases: [
+      "Online stores checking if a campaign makes money.",
+      "Marketers setting a target ROAS."
+    ],
+    relatedToolSlugs: [
+      "ad-budget-calculator",
+      "profit-margin-calculator",
+      "utm-builder"
+    ],
+    relatedServiceSlug: "google-ads",
+    relatedServiceName: "Google Ads"
+  },
+
+  "ad-budget-calculator": {
+    slug: "ad-budget-calculator",
+    title: "Ad Budget Calculator",
+    categorySlug: "marketing-seo",
+    categoryName: "Marketing & SEO",
+    tagline: "Plan ad spend from the customers you need",
+    metaTitle: "Ad Budget Calculator for Google and Meta Ads",
+    metaDescription: "Plan your ad budget from the number of customers you want, your close rate, landing page conversion rate and cost per click. Free, no sign-up.",
+    h1: "Ad budget calculator",
+    description: "Start with the customers you want each month and work back to the leads, clicks and budget you need.",
+    instructions: [
+      "Enter the customers you want a month.",
+      "Add your close rate and page conversion rate.",
+      "Enter your cost per click and read the budget."
+    ],
+    exampleUseCases: [
+      "Owners planning a first campaign.",
+      "Teams explaining a budget to a manager or client."
+    ],
+    relatedToolSlugs: [
+      "roas-calculator",
+      "utm-builder",
+      "profit-margin-calculator"
+    ],
+    relatedServiceSlug: "meta-ads",
+    relatedServiceName: "Meta Ads"
+  },
+
+  "profit-margin-calculator": {
+    slug: "profit-margin-calculator",
+    title: "Profit Margin Calculator",
+    categorySlug: "business-freelancers",
+    categoryName: "Business & Freelancers",
+    tagline: "Margin, markup and selling price",
+    metaTitle: "Profit Margin Calculator: Margin and Markup",
+    metaDescription: "Work out profit, margin and markup from cost and selling price, or find the price that gives the margin you want. Free profit margin calculator.",
+    h1: "Profit margin calculator",
+    description: "Find your profit, margin and markup, or the price you need to charge to reach a target margin.",
+    instructions: [
+      "Enter your cost.",
+      "Enter a selling price or a target margin.",
+      "Read profit, margin and markup."
+    ],
+    exampleUseCases: [
+      "Shops and sellers setting prices.",
+      "Service businesses checking what a job earned."
+    ],
+    relatedToolSlugs: [
+      "service-pricing-calculator",
+      "roas-calculator",
+      "discount-calculator"
+    ],
+    relatedServiceSlug: "web-development",
+    relatedServiceName: "Ecommerce Websites"
+  },
+
+  "emi-calculator": {
+    slug: "emi-calculator",
+    title: "EMI Calculator",
+    categorySlug: "everyday-calculators",
+    categoryName: "Everyday Calculators",
+    tagline: "Monthly loan instalment and total interest",
+    metaTitle: "EMI Calculator: Home, Car and Business Loans",
+    metaDescription: "Work out the monthly EMI, total interest and total repayment for a home, car, personal or business loan. Free EMI calculator, no sign-up.",
+    h1: "Loan EMI calculator",
+    description: "See the monthly payment, the total interest and the full amount you will repay on any loan.",
+    instructions: [
+      "Enter the loan amount.",
+      "Add the yearly interest rate.",
+      "Choose the number of years or months."
+    ],
+    exampleUseCases: [
+      "Families comparing home or car loans.",
+      "Business owners checking a loan before they apply."
+    ],
+    relatedToolSlugs: [
+      "percentage-calculator",
+      "gst-calculator",
+      "profit-margin-calculator"
+    ],
+    relatedServiceSlug: "web-applications",
+    relatedServiceName: "Web Applications"
+  },
+
+  "word-counter": {
+    slug: "word-counter",
+    title: "Word Counter",
+    categorySlug: "creators-social-media",
+    categoryName: "Creators & Social Media",
+    tagline: "Words, characters, reading time and post limits",
+    metaTitle: "Word Counter: Words, Characters, Reading Time",
+    metaDescription: "Count words, characters, sentences and reading time, and check your text against limits for Google, Instagram, X and LinkedIn. Free word counter.",
+    h1: "Word and character counter",
+    description: "Count words, characters and reading time as you type, and see if your text fits the place you'll post it.",
+    instructions: [
+      "Paste or type your text.",
+      "Read the counts.",
+      "Check the limit for your platform."
+    ],
+    exampleUseCases: [
+      "Students and writers working to a word limit.",
+      "Social media managers checking post length."
+    ],
+    relatedToolSlugs: [
+      "caption-formatter",
+      "meta-title-generator",
+      "instagram-bio-generator"
+    ],
+    relatedServiceSlug: "seo-visibility",
+    relatedServiceName: "SEO and Visibility"
+  },
 };
 
+export const TOOL_COUNT = Object.keys(TOOLS_DATA).length;

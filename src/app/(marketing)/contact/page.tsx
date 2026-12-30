@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
-import Body from "@/content/contact";
+import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo/jsonld";
+import Body, { faqs } from "@/content/contact";
 
 export async function generateMetadata(): Promise<Metadata> {
   return getDynamicPageSeo("/contact", {
     title: "Contact Us: Discuss Your Project",
     description:
-      "Tell us about your website, app, ads or tracking project. We reply with clear next steps and a budget range, with no high-pressure sales.",
+      "Tell us about your website, app, ads, SEO or tracking project. Get honest advice within one business day, by form, WhatsApp or email. First call free.",
     path: "/contact",
   });
 }
@@ -34,6 +34,7 @@ export default function ContactPage() {
     <>
       <JsonLd data={contactPageSchema} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Contact" }], "/contact")} />
+      <JsonLd data={faqPageJsonLd(faqs)} />
       <Body />
     </>
   );

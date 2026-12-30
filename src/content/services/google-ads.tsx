@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -21,13 +22,25 @@ export const faqs: FaqItem[] = [
   {
     "question": "How often do you change the campaigns?",
     "answer": "We check search terms and bids every week."
+  },
+  {
+    question: "How much should I spend on Google Ads?",
+    answer: "Enough to collect a useful number of clicks on your main keywords. We work it out from your cost per click and the number of leads you need."
+  },
+  {
+    question: "How soon do Google Ads work?",
+    answer: "Ads can show within a day or so of approval. Expect the first few weeks to go into finding which searches bring real customers."
+  },
+  {
+    question: "Can you fix my existing campaigns?",
+    answer: "Yes. We start with an audit of search terms, tracking, bids and landing pages, then fix the largest waste first."
   }
 ];
 
 export default function GoogleAdsBody({ guides }: { guides?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -314,6 +327,36 @@ export default function GoogleAdsBody({ guides }: { guides?: React.ReactNode }) 
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="Before you start Google Ads"
+      items={[
+        {
+          title: "Search, Performance Max or Shopping?",
+          text: "Search ads suit services people look for by name. Shopping suits stores with a product feed. Performance Max runs across Google, but needs good conversion data to work well. Most new accounts should begin with Search."
+        },
+        {
+          title: "What a click costs",
+          text: "Every search is an auction, so the price depends on the keyword, the city, the competition and how relevant your ad and page are. We check estimates in Keyword Planner before we suggest a budget.",
+          link: {
+            label: "Plan your ad budget",
+            href: "/tools/ad-budget-calculator"
+          }
+        },
+        {
+          title: "Your landing page does half the work",
+          text: "If the ad promises AC repair in Pune, the page should say the same thing and show a phone number at once. A page that matches usually lowers the cost of each lead.",
+          link: {
+            label: "See landing pages",
+            href: "/solutions/landing-pages"
+          }
+        },
+        {
+          title: "What you see every month",
+          text: "Spend, leads, cost per lead, the searches that triggered your ads, what we changed and what we plan next. You can open the account and check it at any time."
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
@@ -327,7 +370,7 @@ export default function GoogleAdsBody({ guides }: { guides?: React.ReactNode }) 
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand sx-next">
+    <section className="sec sand sx-next">
       <div className="wrap stack g4">
         <h2>
           {"Get more from search with"}

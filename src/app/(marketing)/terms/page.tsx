@@ -7,7 +7,7 @@ import Body from "@/content/terms";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Read the terms, project agreements, and conditions governing digital services and website usage with DizitalGrow.",
+      "The terms for using the DizitalGrow website, free tools and services, including project agreements, payments, ownership and responsibilities.",
   alternates: {
     canonical: "https://dizitalgrow.in/terms",
   },

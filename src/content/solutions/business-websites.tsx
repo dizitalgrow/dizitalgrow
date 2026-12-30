@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -21,13 +22,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Will it work with my ads?",
     "answer": "Yes. We can add campaign landing pages that share the same tracking."
+  },
+  {
+    question: "How much does a small business website cost in India?",
+    answer: "The pages, copy and features decide it. We send an itemised price, so you can start small and add more later."
+  },
+  {
+    question: "What do you need to start?",
+    answer: "Your logo, a list of services, contact details and any photos you own. We can write the words after a call."
   }
 ];
 
 export default function BusinessWebsitesBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -327,6 +336,27 @@ export default function BusinessWebsitesBody() {
         </div>
       </div>
     </section>
+    <Detail
+      title="Getting a business website right"
+      items={[
+        {
+          title: "How many pages do you need?",
+          text: "Most small companies start well with five to eight: home, one page for each main service, about, work, and contact. Add city pages or a blog later, when you have something useful to put on them."
+        },
+        {
+          title: "What makes visitors call",
+          text: "They need to know within seconds what you do, where you work and why they should believe you. Real photos, named services and a visible phone or WhatsApp button do more than animation."
+        },
+        {
+          title: "Costs after launch",
+          text: "Plan for the domain, hosting, email and small updates each year. We list these in the quote, so there is no surprise in month two.",
+          link: {
+            label: "See website development",
+            href: "/services/web-development"
+          }
+        }
+      ]}
+    />
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

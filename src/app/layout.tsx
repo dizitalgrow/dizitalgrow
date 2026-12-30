@@ -14,6 +14,9 @@ const bricolage = Bricolage_Grotesque({
   axes: ["opsz"],
   variable: "--font-head",
   display: "swap",
+  // Sized to match our bold headings, so they do not re-wrap when the font arrives (globals.css).
+  adjustFontFallback: false,
+  fallback: ["Heading Fallback"],
 });
 
 const manrope = Manrope({

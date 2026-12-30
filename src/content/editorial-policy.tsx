@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function EditorialPolicyBody() {
   return (
     <>
-    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
+    <section className="wrap stack g3 sx-top">
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -32,7 +32,7 @@ export default function EditorialPolicyBody() {
         {"We want every guide to be accurate and useful. These five rules say how."}
       </p>
     </section>
-    <section className="wrap stack g4" style={{ paddingBottom: "96px" }}>
+    <section className="wrap stack g4 fill">
       <div style={{ display: "grid", gridTemplateColumns: "96px 1fr", gap: "24px", border: "1px solid #E4E4E7", background: "#fff", padding: "32px" }}>
         <span style={{ font: "700 56px/1 var(--font-head)", color: "#0A0A0A" }}>
           {"1"}

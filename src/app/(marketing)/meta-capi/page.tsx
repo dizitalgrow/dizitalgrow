@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return getDynamicPageSeo("/meta-capi", {
     title: "Meta Conversions API (CAPI) Setup | DizitalGrow",
     description:
-      "Learn how Meta Conversions API (CAPI) works alongside browser pixels with event deduplication to provide accurate conversion measurement and protected ad data.",
+      "We set up the Meta Conversions API with your Pixel, so sales and leads that browsers block still count once. Tested before you spend more on ads.",
     path: "/meta-capi",
   });
 }

@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -17,13 +18,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Do you follow RERA display rules?",
     "answer": "We show RERA numbers and disclaimers where your project needs them."
+  },
+  {
+    question: "Which ads work best for real estate?",
+    answer: "Meta Ads help people discover a project. Google Search reaches people already looking in that location. Many launches use both."
+  },
+  {
+    question: "What does a real estate landing page need?",
+    answer: "Price range, plans, location, photos marked as real or artist's impression, the RERA number and a short enquiry form."
   }
 ];
 
 export default function RealEstateBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -247,6 +256,28 @@ export default function RealEstateBody() {
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="Real estate marketing that brings serious buyers"
+      items={[
+        {
+          title: "Fewer leads, better leads",
+          text: "A form that asks for budget, preferred location and time to buy will bring in fewer names. Your sales team will reach more of them, and the cost per site visit usually tells a clearer story than cost per lead."
+        },
+        {
+          title: "Reply within minutes",
+          text: "People enquire about several projects at once. Leads should reach your team on WhatsApp straight away, with the project name and the ad they came from.",
+          link: {
+            label: "See Meta Ads",
+            href: "/services/meta-ads"
+          }
+        },
+        {
+          title: "Show the facts buyers ask for",
+          text: "Price range, carpet area, floor plans, possession date, distance to real landmarks and the RERA number. Hiding these only creates calls that go nowhere."
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

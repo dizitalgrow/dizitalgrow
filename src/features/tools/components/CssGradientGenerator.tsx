@@ -38,7 +38,7 @@ export function CssGradientGenerator() {
         <div className="space-y-4">
           <div>
             <label className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-2">
-              GRADIENT TYPE
+              Gradient type
             </label>
             <div className="flex items-center gap-2">
               <button
@@ -139,7 +139,7 @@ export function CssGradientGenerator() {
         {/* Live Visual Preview */}
         <div className="space-y-3">
           <span className="text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold block">
-            VISUAL CANVAS PREVIEW
+            Visual canvas preview
           </span>
           <div
             className="w-full h-48 rounded-[2px] border border-[#E4E4E7] transition-all flex items-center justify-center p-4 text-center"
@@ -156,7 +156,7 @@ export function CssGradientGenerator() {
       <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
-            CSS OUTPUT CODE
+            Css output code
           </span>
           <button
             type="button"

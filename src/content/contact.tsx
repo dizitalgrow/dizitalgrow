@@ -1,11 +1,32 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { FaqSection } from "@/components/sections/FaqSection";
+import type { FaqItem } from "@/components/ui/Faq";
 import { ContactForm } from "@/features/contact/components/ContactForm";
+
+export const faqs: FaqItem[] = [
+  {
+    question: "Is the first call free?",
+    answer: "Yes. We talk about your goal, look at what you have and tell you what we would do first."
+  },
+  {
+    question: "What should I include in my message?",
+    answer: "What you sell, what you want to improve, your website or Instagram link and any deadline. A few lines are enough."
+  },
+  {
+    question: "Do you work with businesses outside Bengaluru?",
+    answer: "Yes, all over India. Calls and reviews happen online."
+  },
+  {
+    question: "How fast do you reply?",
+    answer: "Within one business day."
+  }
+];
 
 export default function ContactBody() {
   return (
     <>
-    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
+    <section className="wrap stack g3 sx-top">
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -27,7 +48,7 @@ export default function ContactBody() {
         {"Starting out or already selling, tell us what you need. You get honest advice, a clear scope and no pushy follow-ups."}
       </p>
     </section>
-    <section className="wrap" style={{ paddingBottom: "96px" }}>
+    <section className="wrap fill">
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,380px),1fr))", gap: "48px", alignItems: "start" }}>
         <div style={{ border: "1px solid #E4E4E7", background: "#fff", padding: "40px" }}>
           <ContactForm />
@@ -115,6 +136,7 @@ export default function ContactBody() {
         </div>
       </div>
     </section>
+    <FaqSection title="Before you write to us" items={faqs} />
     </>
   );
 }

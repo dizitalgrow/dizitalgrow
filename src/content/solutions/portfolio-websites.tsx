@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -17,13 +18,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Can it have a dark mode?",
     "answer": "Yes, with contrast checked for your photos in both modes."
+  },
+  {
+    question: "How much does a portfolio website cost?",
+    answer: "The number of project layouts and any special galleries decide it. We quote after seeing the work you want to show."
+  },
+  {
+    question: "Can I protect client work with a password?",
+    answer: "Yes. We can put selected projects behind a password you share."
   }
 ];
 
 export default function PortfolioWebsitesBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -357,6 +366,27 @@ export default function PortfolioWebsitesBody() {
         </div>
       </div>
     </section>
+    <Detail
+      title="Portfolio advice before you build"
+      items={[
+        {
+          title: "Show fewer projects, explained better",
+          text: "Three to six projects with a short story each work harder than thirty thumbnails. Say what the client needed, what you did and what changed.",
+          link: {
+            label: "Plan a case study",
+            href: "/tools/portfolio-content-planner"
+          }
+        },
+        {
+          title: "Help the right client find you",
+          text: "Someone looking for an interior designer in Jaipur searches for the service and the city, not your studio name. Give each service its own page and name the places you work in."
+        },
+        {
+          title: "Website or Behance and Instagram?",
+          text: "Use both. Platforms help people discover you. Your own site lets you control the order, tell the whole story and receive the enquiry directly."
+        }
+      ]}
+    />
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

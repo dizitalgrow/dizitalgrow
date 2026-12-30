@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -21,13 +22,25 @@ export const faqs: FaqItem[] = [
   {
     "question": "Why Next.js and not WordPress?",
     "answer": "Next.js pages load faster and need fewer plugins, which means fewer security updates."
+  },
+  {
+    question: "How much does a business website cost in India?",
+    answer: "It depends on the pages, the copy and the features. You get an itemised price in writing before any work starts, with no charge for the first call."
+  },
+  {
+    question: "Will I own the website?",
+    answer: "Yes. The domain, hosting account and code are in your name."
+  },
+  {
+    question: "Can you redesign my existing WordPress site?",
+    answer: "Yes. We can improve it where it is, or move the content to a faster Next.js site with redirects in place."
   }
 ];
 
 export default function WebDevelopmentBody({ guides }: { guides?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -315,6 +328,36 @@ export default function WebDevelopmentBody({ guides }: { guides?: React.ReactNod
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="Planning a new business website"
+      items={[
+        {
+          title: "What decides the cost of a website",
+          text: "The number of different page layouts, who writes the copy, and features such as booking, payments or a second language. We list each item in the quote with its price, so you can remove what you don't need yet.",
+          link: {
+            label: "See how a project runs",
+            href: "/process"
+          }
+        },
+        {
+          title: "New website or fix the old one?",
+          text: "If the site loads fast, works on phones and only the words are weak, a rewrite may be enough. If it is slow, hard to edit or not built for mobile, a rebuild usually costs less than repeated repairs. We tell you which one applies after we look at it."
+        },
+        {
+          title: "What we need from you",
+          text: "Your logo, photos you own, a list of services and one person who can approve things. If you don't have copy, a short call is enough for us to write the first draft."
+        },
+        {
+          title: "Moving without losing your Google traffic",
+          text: "We list every old address, redirect each one to its new page, keep titles and content that already bring visitors, and watch Search Console after launch.",
+          link: {
+            label: "Read about our SEO work",
+            href: "/services/seo-visibility"
+          }
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
@@ -328,7 +371,7 @@ export default function WebDevelopmentBody({ guides }: { guides?: React.ReactNod
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand sx-next">
+    <section className="sec sand sx-next">
       <div className="wrap stack g4">
         <h2>
           {"Pair your website with"}

@@ -25,7 +25,7 @@ export function GstCalculatorTool() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="gst-amount" className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
-            Amount (INR ₹)
+            Amount (₹)
           </label>
           <NumberInput
             min={0}
@@ -39,7 +39,7 @@ export function GstCalculatorTool() {
 
         <div>
           <p className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1">
-            Calculation Method
+            What do you want to do?
           </p>
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -51,7 +51,7 @@ export function GstCalculatorTool() {
                   : "bg-white text-[#52525B] border-[#E4E4E7] hover:text-[#0A0A0A]"
               }`}
             >
-              Add GST (Exclusive)
+              Add GST
             </button>
             <button
               type="button"
@@ -62,7 +62,7 @@ export function GstCalculatorTool() {
                   : "bg-white text-[#52525B] border-[#E4E4E7] hover:text-[#0A0A0A]"
               }`}
             >
-              Remove GST (Inclusive)
+              Remove GST
             </button>
           </div>
         </div>
@@ -71,10 +71,10 @@ export function GstCalculatorTool() {
       {/* Slabs */}
       <div>
         <p className="block text-xs font-mono uppercase tracking-wider text-[#52525B] font-bold mb-2">
-          SELECT GST TAX SLAB (%)
+          GST rate
         </p>
-        <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
-          {[5, 12, 18, 28].map((rate) => (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {[5, 18, 40].map((rate) => (
             <button
               key={rate}
               type="button"
@@ -85,12 +85,13 @@ export function GstCalculatorTool() {
                   : "bg-white text-[#52525B] border-[#E4E4E7] hover:text-[#0A0A0A]"
               }`}
             >
-              {rate}% Slab
+              {rate}%
             </button>
           ))}
           <div className="relative">
             <NumberInput
               min={0}
+              max={100}
               aria-label="Custom GST rate in percent"
               placeholder="Custom %"
               value={gstRate}
@@ -103,7 +104,7 @@ export function GstCalculatorTool() {
 
       {/* Intra-State vs Inter-State Toggle */}
       <div className="pt-2 flex items-center justify-between text-xs font-mono border-t border-[#E4E4E7]">
-        <span className="text-[#52525B]">Transaction Type:</span>
+        <span className="text-[#52525B]">Sale is to:</span>
         <div className="flex items-center gap-3">
           <label className="inline-flex items-center gap-1.5 cursor-pointer">
             <input
@@ -114,7 +115,7 @@ export function GstCalculatorTool() {
               className="accent-[#5C7A00]"
             />
             <span className={!isInterState ? "text-[#5C7A00] font-bold" : "text-[#52525B]"}>
-              Intra-State (CGST + SGST)
+              Same state (CGST + SGST)
             </span>
           </label>
           <label className="inline-flex items-center gap-1.5 cursor-pointer">
@@ -126,7 +127,7 @@ export function GstCalculatorTool() {
               className="accent-[#5C7A00]"
             />
             <span className={isInterState ? "text-[#5C7A00] font-bold" : "text-[#52525B]"}>
-              Inter-State (IGST)
+              Another state (IGST)
             </span>
           </label>
         </div>
@@ -137,7 +138,7 @@ export function GstCalculatorTool() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#E4E4E7] pb-4 text-center sm:text-left">
           <div>
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#52525B] block">
-              FINAL TOTAL GROSS AMOUNT (INCLUDING TAX)
+              Total with GST
             </span>
             <p className="font-display text-4xl sm:text-5xl font-black text-[#5C7A00]">
               ₹{grossAmount.toLocaleString("en-IN")}
@@ -145,7 +146,7 @@ export function GstCalculatorTool() {
           </div>
           <div className="sm:text-right">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#52525B] block">
-              TOTAL GST TAX AMOUNT
+              GST amount
             </span>
             <p className="font-display text-2xl font-bold text-[#0A0A0A]">
               ₹{totalGst.toLocaleString("en-IN")}
@@ -156,7 +157,7 @@ export function GstCalculatorTool() {
         {/* Itemized Tax Breakdown */}
         <div className="space-y-2 text-xs font-mono text-[#52525B]">
           <div className="flex justify-between py-1 border-b border-[#E4E4E7]">
-            <span>Net Pre-Tax Base Amount:</span>
+            <span>Amount before GST:</span>
             <span className="text-[#0A0A0A] font-bold">₹{netAmount.toLocaleString("en-IN")}</span>
           </div>
 
@@ -179,7 +180,7 @@ export function GstCalculatorTool() {
           )}
 
           <div className="flex justify-between py-1 text-sm font-bold text-[#5C7A00] pt-2">
-            <span>Gross Total Price:</span>
+            <span>Total with GST:</span>
             <span>₹{grossAmount.toLocaleString("en-IN")}</span>
           </div>
         </div>

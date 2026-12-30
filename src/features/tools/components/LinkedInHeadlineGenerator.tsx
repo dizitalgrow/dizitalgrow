@@ -95,7 +95,7 @@ export function LinkedInHeadlineGenerator() {
 
       <div>
         <label className="block text-xs font-mono uppercase tracking-wider text-[#52525B] font-bold mb-2">
-          SELECT HEADLINE TONE
+          Select headline tone
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {(["results", "professional", "creative", "founder"] as const).map((t) => (
@@ -117,7 +117,7 @@ export function LinkedInHeadlineGenerator() {
 
       <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
         <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold block">
-          GENERATED HEADLINES (CLICK TO COPY)
+          Generated headlines (click to copy)
         </span>
 
         {headlines.map((hl, idx) => (

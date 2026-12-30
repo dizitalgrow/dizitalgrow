@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -21,13 +22,25 @@ export const faqs: FaqItem[] = [
   {
     "question": "Will you write the content?",
     "answer": "Yes. We plan and write it, and you check it for accuracy."
+  },
+  {
+    question: "How much does SEO cost in India?",
+    answer: "It depends on the size of the site, the competition and how much content is needed. We quote for a defined list of work, not a vague monthly package."
+  },
+  {
+    question: "Is SEO better than Google Ads?",
+    answer: "They do different jobs. Ads bring visitors straight away while you pay. SEO takes longer and keeps working after the work is done. Many businesses use both."
+  },
+  {
+    question: "Do you do SEO for a site you didn't build?",
+    answer: "Yes, on most platforms, including WordPress and Shopify."
   }
 ];
 
 export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -315,6 +328,36 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="What to expect from SEO"
+      items={[
+        {
+          title: "What we do in the first month",
+          text: "We check what Google can crawl and index, fix errors, review titles and headings, and list the searches worth going after. You get that list with reasons, not only a score."
+        },
+        {
+          title: "Local SEO for city businesses",
+          text: "Your Google Business Profile, matching contact details, honest reviews and a useful page for each service and area matter most. We don't create fake addresses or buy reviews."
+        },
+        {
+          title: "Showing up in AI answers",
+          text: "ChatGPT, Gemini and Google's AI Overviews draw on pages that answer a question clearly and can be read by crawlers. Clear headings, direct answers, named sources and correct schema help. Nobody can guarantee a mention.",
+          link: {
+            label: "Read the AI search guides",
+            href: "/blog/category/seo-and-ai-search"
+          }
+        },
+        {
+          title: "How we report progress",
+          text: "Search Console shows the searches, clicks and positions. GA4 shows which visits became enquiries. We report both, because traffic that never contacts you isn't the goal.",
+          link: {
+            label: "See conversion tracking",
+            href: "/services/conversion-tracking"
+          }
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
@@ -328,7 +371,7 @@ export default function SeoVisibilityBody({ guides }: { guides?: React.ReactNode
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand sx-next">
+    <section className="sec sand sx-next">
       <div className="wrap stack g4">
         <h2>
           {"SEO works best alongside"}

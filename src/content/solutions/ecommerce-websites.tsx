@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -17,13 +18,25 @@ export const faqs: FaqItem[] = [
   {
     "question": "Will Meta see all my sales?",
     "answer": "With the Conversions API, Meta sees far more of them, counted once."
+  },
+  {
+    question: "How much does an ecommerce website cost in India?",
+    answer: "It depends on the platform, the number of product types, payments and shipping connections. The quote lists each part."
+  },
+  {
+    question: "Can you connect delivery partners?",
+    answer: "Yes, if the courier or shipping service has an API or a plugin for your platform."
+  },
+  {
+    question: "Can I manage products and orders myself?",
+    answer: "Yes. You get an admin panel for stock, prices, orders and offers, and a walkthrough at handover."
   }
 ];
 
 export default function EcommerceWebsitesBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -367,6 +380,27 @@ export default function EcommerceWebsitesBody() {
         </div>
       </div>
     </section>
+    <Detail
+      title="Choosing and running an online store"
+      items={[
+        {
+          title: "Shopify, WooCommerce or a custom store?",
+          text: "Shopify is quick to start and simple to run. WooCommerce suits sites already on WordPress. A custom store makes sense when speed, an unusual catalogue or special checkout rules matter. We recommend the one that fits, even if it is the smaller job."
+        },
+        {
+          title: "What stops people at checkout",
+          text: "Surprise delivery charges, forced sign-up, slow pages and unclear returns. Show the full price early, let people buy as a guest, and offer UPI, cards and cash on delivery if you can handle it."
+        },
+        {
+          title: "Know your margin before you advertise",
+          text: "Work out what is left after product cost, shipping, returns and fees. That number tells you how much you can spend to win an order.",
+          link: {
+            label: "Find your break-even ROAS",
+            href: "/tools/roas-calculator"
+          }
+        }
+      ]}
+    />
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

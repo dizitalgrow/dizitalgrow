@@ -83,7 +83,7 @@ const MENUS: MegaMenu[] = [
     ],
     feature: {
       title: "Try a free tool",
-      text: "GST, invoice, UTM and 20+ calculators and generators. No sign-up.",
+      text: "GST, EMI, invoice, UTM and WhatsApp link tools, all free. No sign-up.",
       cta: "Open free tools →",
       href: "/tools",
     },

@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -17,13 +18,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Do you support export markets?",
     "answer": "We can add language versions and country targeting."
+  },
+  {
+    question: "How can a manufacturer get B2B leads online?",
+    answer: "Publish clear product and process pages, make the RFQ form easy, and run search ads on specific product terms."
+  },
+  {
+    question: "Our work is confidential. What can we show?",
+    answer: "Machines, processes, materials and quality checks. You can describe a part's difficulty without naming the client."
   }
 ];
 
 export default function ManufacturingBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -249,6 +258,32 @@ export default function ManufacturingBody() {
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="How industrial buyers choose a supplier"
+      items={[
+        {
+          title: "They look before they call",
+          text: "A purchase manager often shortlists suppliers from their websites. Machine list, capacity, tolerances, certifications and industries served decide who gets the enquiry."
+        },
+        {
+          title: "One page per product or process",
+          text: "Buyers search for the exact thing, such as CNC turned brass parts or powder coating in Coimbatore. A page for each one is easier to find than a single product list.",
+          link: {
+            label: "See SEO",
+            href: "/services/seo-visibility"
+          }
+        },
+        {
+          title: "Move beyond trade directories",
+          text: "Directories send the same enquiry to many sellers. Your own site and search ads bring buyers who are looking at you alone, and the enquiry goes straight to your team.",
+          link: {
+            label: "See Google Ads",
+            href: "/services/google-ads"
+          }
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

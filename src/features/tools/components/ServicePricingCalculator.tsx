@@ -118,7 +118,7 @@ export function ServicePricingCalculator() {
       <div className="pt-4 border-t border-[#E4E4E7] space-y-4">
         <div className="border border-[#E4E4E7] bg-white p-6 rounded-[2px] text-center space-y-2">
           <span className="font-mono text-xs uppercase tracking-wider text-[#52525B]">
-            RECOMMENDED CLIENT QUOTE (FLAT FIXED FEE)
+            Recommended client quote (flat fixed fee)
           </span>
           <p className="font-display text-4xl sm:text-5xl font-extrabold text-[#5C7A00]">
             ₹{recommendedQuotePrice.toLocaleString("en-IN")}

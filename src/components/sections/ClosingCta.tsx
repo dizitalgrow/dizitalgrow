@@ -27,8 +27,8 @@ function Action({ link, primary }: { link: CtaLink; primary: boolean }) {
 export function ClosingCta({ title, text, links }: { title: string; text: string; links: CtaLink[] }) {
   return (
     <section className="close">
-      <div className="close-in">
-        <Dots tone="lime" />
+      <Dots tone="lime" />
+      <div className="wrap close-in">
         <h2>{title}</h2>
         <div className="close-act">
           <p>{text}</p>

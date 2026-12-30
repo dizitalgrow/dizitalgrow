@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -17,13 +18,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Can we list each partner separately?",
     "answer": "Yes. Each professional gets a profile page."
+  },
+  {
+    question: "How much does a website for a clinic or law firm cost?",
+    answer: "It depends on the number of services, profiles and booking features. You get an itemised price in writing."
+  },
+  {
+    question: "Can you run ads for my practice?",
+    answer: "It depends on your profession's rules. Clinics can usually advertise within platform policies. Advocates in India may not, so we focus on useful information there."
   }
 ];
 
 export default function ProfessionalWebsitesBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -333,6 +342,27 @@ export default function ProfessionalWebsitesBody() {
         </div>
       </div>
     </section>
+    <Detail
+      title="Websites for regulated professions"
+      items={[
+        {
+          title: "Write for a worried reader",
+          text: "People often look for a doctor, lawyer or accountant when something has gone wrong. Say what you handle, what happens at the first meeting and what to bring. Plain words calm people down."
+        },
+        {
+          title: "Rules on advertising",
+          text: "Advocates, chartered accountants and doctors have limits on how they may promote themselves. We keep pages informational, avoid claims and comparisons, and ask you to approve every line before it goes live."
+        },
+        {
+          title: "Being found near you",
+          text: "Most searches include a city or \"near me\". A complete Google Business Profile, correct address details and one page per service do most of the work.",
+          link: {
+            label: "See local SEO",
+            href: "/services/seo-visibility"
+          }
+        }
+      ]}
+    />
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

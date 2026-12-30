@@ -153,7 +153,7 @@ ${results}
       <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
-            STRUCTURED MARKDOWN CASE STUDY
+            Structured Markdown case study
           </span>
           <button
             type="button"

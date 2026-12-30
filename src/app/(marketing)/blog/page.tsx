@@ -104,12 +104,12 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       </section>
 
       {featured && (
-        <section className="wrap" style={{ paddingBottom: 64 }}>
+        <section className="wrap fill">
           <FeaturedPost post={featured} />
         </section>
       )}
 
-      <section className="sec sm sand" id="guides">
+      <section className="sec sand" id="guides">
         <div className="wrap stack g4">
           <h2>{currentPage > 1 ? `All guides, page ${currentPage}` : "Latest guides"}</h2>
           {listing.length > 0 ? (

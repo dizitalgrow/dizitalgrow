@@ -1,0 +1,18 @@
+/* One look for every free tool. Outside the cascade layers on purpose: the tools use
+   Tailwind utilities, and utilities would win over a layered rule. */
+.tool-box { padding: clamp(18px, 3vw, 40px); border: 1px solid #D4D4D8; border-radius: 28px; background: #FFFFFF; }
+.tool-box .uppercase { text-transform: none; letter-spacing: 0; }
+.tool-box .font-mono:not(pre, code, textarea, pre *) { font-family: var(--font-body), sans-serif; }
+.tool-box :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, button) { min-height: 44px; }
+.tool-box :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) { border-radius: 10px; font-size: 16px; }
+.tool-box button { border-radius: 14px; }
+.tool-box button.btn { border-radius: 999px; }
+.tool-box .text-xs { font-size: 14px; line-height: 1.5; }
+.tool-box :is(.text-\[10px\], .text-\[11px\]) { font-size: 13px; }
+.tool-box .field .hint { font-size: 14px; color: #555555; }
+.tool-box .rounded-\[2px\]:not(input, select, textarea, button) { border-radius: 16px; }
+.tool-box .tracking-wider,
+.tool-box .tracking-widest { letter-spacing: 0; }
+.tool-box label,
+.tool-box label.font-mono { font-size: 15px; font-weight: 600; }
+.tool-box .font-display { letter-spacing: -0.03em; }

@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -17,13 +18,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Do you set up Google Shopping?",
     "answer": "Yes, including the Merchant Center feed and product schema."
+  },
+  {
+    question: "Should a D2C brand start with Meta or Google ads?",
+    answer: "Meta is good at showing a new product to people who have never heard of it. Google Shopping works when people already search for that type of product."
+  },
+  {
+    question: "How do I reduce cash on delivery returns?",
+    answer: "Confirm orders on WhatsApp, show the delivery date clearly and offer a small benefit for paying online."
   }
 ];
 
 export default function EcommerceRetailBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -283,6 +292,32 @@ export default function EcommerceRetailBody() {
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="Growing an online store without guessing"
+      items={[
+        {
+          title: "Repeat customers pay for the ads",
+          text: "The first order often makes little profit once ads and shipping are paid. Reorder reminders, bundles and good packaging bring people back without another click to pay for."
+        },
+        {
+          title: "Product pages do the selling",
+          text: "Show real photos, size or fit help, delivery time, return rules and honest reviews. If a customer has to ask on Instagram, the page is missing something.",
+          link: {
+            label: "See ecommerce websites",
+            href: "/solutions/ecommerce-websites"
+          }
+        },
+        {
+          title: "Know which products to advertise",
+          text: "Push items with enough margin and stock. A bestseller with a thin margin can lose money on every ad order.",
+          link: {
+            label: "Check your margin",
+            href: "/tools/profit-margin-calculator"
+          }
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

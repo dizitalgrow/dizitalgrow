@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -17,13 +18,25 @@ export const faqs: FaqItem[] = [
   {
     "question": "Can you A/B test versions?",
     "answer": "Yes. We can split traffic between two headlines or layouts."
+  },
+  {
+    question: "How much does a landing page cost?",
+    answer: "It depends on the copy, design and any forms or booking tools. A single page costs much less than a website, and we quote it as a fixed price."
+  },
+  {
+    question: "Can you build a landing page on my existing site?",
+    answer: "Yes. It can sit on your current domain or on a subdomain, with its own design."
+  },
+  {
+    question: "Should a landing page be indexed on Google?",
+    answer: "Pages made only for one ad are often kept out of search. A page for a lasting service can do both jobs."
   }
 ];
 
 export default function LandingPagesBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -303,6 +316,31 @@ export default function LandingPagesBody() {
         </div>
       </div>
     </section>
+    <Detail
+      title="What makes a landing page convert"
+      items={[
+        {
+          title: "One page, one promise",
+          text: "The headline repeats what the ad promised. The rest of the page answers the doubts that stop people: price range, what is included, how long it takes and who they will deal with."
+        },
+        {
+          title: "Form or WhatsApp button?",
+          text: "Ask only for what you need to call back, usually a name and a phone number. Many people in India prefer to chat, so we often offer both and measure which brings better customers.",
+          link: {
+            label: "Create a WhatsApp link",
+            href: "/tools/whatsapp-link-generator"
+          }
+        },
+        {
+          title: "How to tell if it works",
+          text: "Divide leads by visitors to get the conversion rate, then check how many of those leads were serious. We change one thing at a time so you know what made the difference.",
+          link: {
+            label: "Get tracking set up",
+            href: "/services/conversion-tracking"
+          }
+        }
+      ]}
+    />
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

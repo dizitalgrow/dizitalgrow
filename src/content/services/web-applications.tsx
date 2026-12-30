@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -21,13 +22,25 @@ export const faqs: FaqItem[] = [
   {
     "question": "Can it connect to tools we already use?",
     "answer": "Usually yes, through their APIs. We check each one during planning."
+  },
+  {
+    question: "How much does a custom web application cost?",
+    answer: "It depends on roles, screens and integrations. We price it after mapping your workflow, and the quote lists each part separately."
+  },
+  {
+    question: "Which technology do you use?",
+    answer: "Usually React and Next.js with a standard database, because many developers know them and you won't be tied to us."
+  },
+  {
+    question: "Can you take over an app someone else built?",
+    answer: "Often, yes. We review the code first and tell you if it is better to repair or rebuild."
   }
 ];
 
 export default function WebApplicationsBody({ guides }: { guides?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -350,6 +363,32 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="Planning a custom web app"
+      items={[
+        {
+          title: "Build custom or buy ready-made?",
+          text: "Buy ready-made software if it covers most of what you need and your team can adapt. Build your own when the way you work is the reason customers choose you, or when you pay for several tools that don't share data."
+        },
+        {
+          title: "What decides the cost",
+          text: "The number of user roles, screens, connected systems and reports. We price a first version that solves one real problem, and keep a list of what can come later."
+        },
+        {
+          title: "Security and access",
+          text: "Each role sees only its own data. We use tested login systems, encrypted connections, backups and a log of important changes, and we test permissions before launch."
+        },
+        {
+          title: "After launch",
+          text: "You get the code, the accounts and a walkthrough for your team. We can stay on for fixes and new features, or hand over to your own developer.",
+          link: {
+            label: "See types of web apps",
+            href: "/solutions/web-applications"
+          }
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
@@ -363,7 +402,7 @@ export default function WebApplicationsBody({ guides }: { guides?: React.ReactNo
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand sx-next">
+    <section className="sec sand sx-next">
       <div className="wrap stack g4">
         <h2>
           {"Other ways to extend your app"}

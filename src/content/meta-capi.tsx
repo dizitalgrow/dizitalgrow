@@ -26,7 +26,7 @@ export const faqs: FaqItem[] = [
 export default function MetaCapiBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -179,7 +179,7 @@ export default function MetaCapiBody() {
         </div>
       </div>
     </section>
-    <section className="sec sm ink">
+    <section className="sec ink">
       <div className="wrap split">
         <div className="stack g2">
 
@@ -248,7 +248,7 @@ export default function MetaCapiBody() {
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand sx-next">
+    <section className="sec sand sx-next">
       <div className="wrap grid3 links">
         <Link className="card" href="/services/conversion-tracking">
           <h3>

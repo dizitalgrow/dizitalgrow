@@ -135,6 +135,31 @@ export function faqPageJsonLd(faqs: FaqEntry[] | undefined | null): JsonLdNode |
   });
 }
 
+/** A directory page and the pages it lists, in the order shown. */
+export function collectionPageJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  items: { name: string; path: string }[];
+}): JsonLdNode {
+  return withContext({
+    "@type": "CollectionPage",
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: input.items.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.name,
+        url: absoluteUrl(item.path),
+      })),
+    },
+  });
+}
+
 export function webApplicationJsonLd(input: {
   name: string;
   description: string;

@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Faq, type FaqItem } from "@/components/ui/Faq";
 
@@ -19,13 +20,17 @@ export const faqs: FaqItem[] = [
   {
     "question": "How do you report results?",
     "answer": "A short weekly update in plain words, with the numbers that matter for your goal."
+  },
+  {
+    question: "How much do your services cost?",
+    answer: "Every project gets an itemised price in writing after a free first call. Ad spend is always separate from our fee."
   }
 ];
 
 export default function IndexBody() {
   return (
     <>
-    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "80px" }}>
+    <section className="wrap stack g3 sx-top">
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -55,7 +60,7 @@ export default function IndexBody() {
         </a>
       </div>
     </section>
-    <section className="sec sm ink">
+    <section className="sec ink">
       <div className="wrap grid3">
         <div className="stack g2">
           <p className="mono" style={{ color: "#D5FF40" }}>
@@ -322,6 +327,44 @@ export default function IndexBody() {
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="Which service should you start with?"
+      items={[
+        {
+          title: "You have no website, or an old one",
+          text: "Start with the website. Ads and SEO send people to it, so it needs to explain your offer and make contact easy first.",
+          link: {
+            label: "Website development",
+            href: "/services/web-development"
+          }
+        },
+        {
+          title: "Your site is fine but nobody visits",
+          text: "If people search for what you sell, use Google Ads for quick results and SEO for the long run. If they don't know it exists, start with Meta Ads.",
+          link: {
+            label: "Compare ad options",
+            href: "/services/google-ads"
+          }
+        },
+        {
+          title: "You get leads but can't tell from where",
+          text: "Fix tracking before you spend more. Knowing which ad or page brings customers often saves more than a new campaign earns.",
+          link: {
+            label: "Conversion tracking",
+            href: "/services/conversion-tracking"
+          }
+        },
+        {
+          title: "Your team is buried in manual work",
+          text: "A web app that replaces spreadsheets and repeated messages can free up hours each week.",
+          link: {
+            label: "Web applications",
+            href: "/services/web-applications"
+          }
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

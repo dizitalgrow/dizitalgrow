@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -17,13 +18,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Can you add features after launch?",
     "answer": "Yes. Most SaaS work is improving the product month by month."
+  },
+  {
+    question: "How much does it cost to build a SaaS product?",
+    answer: "The number of roles, screens and integrations decides it. We price the first version separately from later phases."
+  },
+  {
+    question: "Can you work with my in-house developer?",
+    answer: "Yes. We share the repository, agree on who does what, and review each other's code."
   }
 ];
 
 export default function SaasDevelopmentBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -366,6 +375,27 @@ export default function SaasDevelopmentBody() {
         </div>
       </div>
     </section>
+    <Detail
+      title="From idea to first paying users"
+      items={[
+        {
+          title: "Decide what the first version leaves out",
+          text: "A first version should do one job well for one type of customer. We help you split the feature list into now, later and maybe never, which protects your budget."
+        },
+        {
+          title: "Billing in India and abroad",
+          text: "Plans, trials, GST invoices, failed payments and refunds need rules before code. We connect a payment provider that supports your customers and test every one of those cases."
+        },
+        {
+          title: "Plan for the cost of running it",
+          text: "Hosting, email, storage and support grow with your users. We choose services with clear pricing and show you what each costs at your expected size.",
+          link: {
+            label: "See web app development",
+            href: "/services/web-applications"
+          }
+        }
+      ]}
+    />
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

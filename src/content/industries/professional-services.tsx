@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -21,13 +22,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Can partners publish updates themselves?",
     "answer": "Yes, through a simple CMS."
+  },
+  {
+    question: "Can law firms and CA firms have a website in India?",
+    answer: "Yes, within the rules of their councils, which allow basic information. We write to those limits and ask you to confirm the final text."
+  },
+  {
+    question: "What should a CA firm publish?",
+    answer: "Short, dated explainers on filing deadlines, notices and common mistakes. Update them when the rules change."
   }
 ];
 
 export default function ProfessionalServicesBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -251,6 +260,28 @@ export default function ProfessionalServicesBody() {
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="Winning clients without hard selling"
+      items={[
+        {
+          title: "Answer the questions clients ask first",
+          text: "Which documents do I need, how long will it take, and what does it cost? A short, correct answer on your site shows more skill than a list of awards."
+        },
+        {
+          title: "Referrals still check your website",
+          text: "When someone recommends you, the next step is a search for your name. Make sure they find current partners, clear services and a phone number that someone answers."
+        },
+        {
+          title: "Stay within your council's rules",
+          text: "The Bar Council of India and ICAI restrict advertising. We keep to information, avoid client names and claims, and you approve the text before it is published.",
+          link: {
+            label: "See professional websites",
+            href: "/solutions/professional-websites"
+          }
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

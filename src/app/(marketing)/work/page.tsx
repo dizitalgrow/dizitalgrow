@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return getDynamicPageSeo("/work", {
     title: "Our Work: Website & App Project Examples",
     description:
-      "Concept demonstrations of how DizitalGrow plans websites, web apps and conversion tracking. Example builds to show our approach.",
+      "See how we would plan and build a clinic portal, an online store and a manufacturer's website. Concept projects, clearly labelled, with our reasoning.",
     path: "/work",
   });
 }

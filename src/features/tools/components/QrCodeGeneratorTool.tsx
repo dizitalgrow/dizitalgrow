@@ -135,7 +135,7 @@ export function QrCodeGeneratorTool() {
 
           <div>
             <span className="block text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold mb-1.5">
-              ERROR CORRECTION LEVEL
+              Error correction level
             </span>
             <div className="grid grid-cols-4 gap-1.5">
               {(["L", "M", "Q", "H"] as EccLevel[]).map((level) => {

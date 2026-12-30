@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -17,13 +18,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Can you run ads during admission season only?",
     "answer": "Yes. We plan campaigns around your intake dates."
+  },
+  {
+    question: "How do coaching institutes get more students online?",
+    answer: "Clear course pages, real results with permission, local search, and ads timed to exam and admission dates."
+  },
+  {
+    question: "Can you show placement results on the site?",
+    answer: "Yes, if you can support them. We ask for the source and the year, and never round numbers up."
   }
 ];
 
 export default function EducationBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -249,6 +258,28 @@ export default function EducationBody() {
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="Admissions marketing that respects parents' time"
+      items={[
+        {
+          title: "Start before the season",
+          text: "Parents and students compare options weeks before they apply. Course pages, fees and dates should be live early, so search has time to pick them up before ads begin."
+        },
+        {
+          title: "Speak to parents and students separately",
+          text: "Parents ask about safety, fees, faculty and results. Students ask about the course, campus and what comes after. Give each their own section and don't make them hunt."
+        },
+        {
+          title: "Follow up like a counsellor",
+          text: "Record the course, the class and the city with each enquiry, then call in that order. A shared tracker stops two people calling the same family.",
+          link: {
+            label: "Track every enquiry",
+            href: "/services/conversion-tracking"
+          }
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

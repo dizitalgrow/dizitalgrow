@@ -5,3 +5,5 @@ export * from "./freelance-rate";
 export * from "./slug";
 export * from "./utm";
 
+export * from "./business";
+export * from "./text";

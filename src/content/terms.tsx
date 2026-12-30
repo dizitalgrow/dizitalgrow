@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function TermsBody() {
   return (
     <>
-    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "48px" }}>
+    <section className="wrap stack g3 sx-top">
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -26,7 +26,7 @@ export default function TermsBody() {
         {"Last updated: October 2026 · Indian jurisdiction"}
       </p>
     </section>
-    <section className="wrap" style={{ paddingBottom: "96px", display: "flex", flexWrap: "wrap", gap: "56px", alignItems: "flex-start" }}>
+    <section className="wrap fill" style={{ display: "flex", flexWrap: "wrap", gap: "56px", alignItems: "flex-start" }}>
       <aside className="toc" style={{ flex: "1 1 240px" }}>
         <p className="mono" style={{ marginBottom: "12px" }}>
           {"On this page"}

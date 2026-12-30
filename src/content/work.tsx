@@ -1,11 +1,12 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 
 export default function WorkBody() {
   return (
     <>
-    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "56px" }}>
+    <section className="wrap stack g3 sx-top">
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -427,6 +428,27 @@ export default function WorkBody() {
         </div>
       </div>
     </section>
+    <Detail
+      title="How to judge an agency's work"
+      items={[
+        {
+          title: "Open the live site on your phone",
+          text: "Screenshots hide slow pages. Ask for links, then load them on mobile data and try to send an enquiry."
+        },
+        {
+          title: "Ask what happened after launch",
+          text: "A good answer names the goal, what was measured and what didn't work. Be careful with large percentages that come without a starting number."
+        },
+        {
+          title: "Ask us the same questions",
+          text: "We label concepts as concepts, and we are happy to talk through how we would handle your project before you commit.",
+          link: {
+            label: "See our services",
+            href: "/services"
+          }
+        }
+      ]}
+    />
     <ClosingCta
       title={"Have a similar problem?"}
       text={"Tell us about it. We will show you how we would solve it before you commit."}

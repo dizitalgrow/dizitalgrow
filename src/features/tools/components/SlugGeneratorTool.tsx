@@ -58,7 +58,7 @@ export function SlugGeneratorTool() {
       <div className="flex flex-wrap items-center gap-6">
         <div>
           <span className="text-xs font-mono uppercase tracking-wider text-[#52525B] font-bold block mb-1">
-            SEPARATOR
+            Separator
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -88,7 +88,7 @@ export function SlugGeneratorTool() {
 
         <div>
           <span className="text-xs font-mono uppercase tracking-wider text-[#52525B] font-bold block mb-1">
-            FILTER OPTIONS
+            Filter options
           </span>
           <label className="inline-flex items-center gap-2 text-xs font-mono text-[#52525B] cursor-pointer">
             <input
@@ -105,7 +105,7 @@ export function SlugGeneratorTool() {
       <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
-            GENERATED URL SLUG
+            Generated URL slug
           </span>
           <button
             type="button"

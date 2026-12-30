@@ -8,7 +8,7 @@ import { BlogCta, CategoryChips } from "@/components/blog/BlogBits";
 import { categoryToSlug, slugToCategoryDisplayName } from "@/lib/editorial/category-utils";
 import { relatedServicesForCategory } from "@/constants/blog-categories";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/seo/jsonld";
 
 /** Short intro per category; anything not listed gets the generic line. */
 const CATEGORY_LEADS: Record<string, string> = {
@@ -37,8 +37,16 @@ export async function generateStaticParams() {
   }));
 }
 
-/** Keep the title about 60 characters: drop "& Guides" for long category names. */
+/** Categories whose name alone makes an unclear title. */
+const CATEGORY_TITLES: Record<string, string> = {
+  "career growth": "Resume, LinkedIn and Career Guides",
+  "best agencies in india": "How to Choose an Agency in India: Guides",
+};
+
+/** Keep the title about 60 characters: drop "for Small Business" for long category names. */
 function categoryTitle(name: string) {
+  const own = CATEGORY_TITLES[name.trim().toLowerCase()];
+  if (own) return own;
   const full = `${name} Guides for Small Business`;
   return full.length <= 45 ? full : `${name} Guides`;
 }
@@ -94,6 +102,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "Blog", path: "/blog" }, { name: categoryName }], path)} />
+      <JsonLd
+        data={collectionPageJsonLd({
+          name: categoryTitle(categoryName),
+          description: lead,
+          path,
+          items: posts.flatMap((post) => (post.slug?.current ? [{ name: post.title, path: `/blog/${post.slug.current}` }] : [])),
+        })}
+      />
       <section className="wrap stack g3 sx-top blog-top">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">Home</Link>
@@ -110,11 +126,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <p className="lead">{lead}</p>
       </section>
 
-      <section className="sec sm sand">
+      <section className="sec sand">
         <div className="wrap stack g4">
-          <p className="mono muted">
-            {posts.length} {posts.length === 1 ? "guide" : "guides"} in this topic
-          </p>
+          <h2>
+            {posts.length} {posts.length === 1 ? "guide" : "guides"} to read
+          </h2>
           {posts.length > 0 ? (
             <div className="grid3">
               {posts.map((post) => (

@@ -141,7 +141,7 @@ export function BoxShadowGenerator() {
         {/* Visual Preview */}
         <div className="space-y-3">
           <span className="text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold block">
-            LIVE SHADOW PREVIEW
+            Live shadow preview
           </span>
           <div className="h-56 bg-[#FAFAFA] rounded-[2px] border border-gray-300 flex items-center justify-center p-6">
             <div
@@ -158,7 +158,7 @@ export function BoxShadowGenerator() {
       <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
-            CSS OUTPUT CODE
+            Css output code
           </span>
           <button
             type="button"

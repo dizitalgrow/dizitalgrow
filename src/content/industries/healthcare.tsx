@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -21,13 +22,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Can you run ads for a clinic?",
     "answer": "Yes, within Google and Meta health ad policies, which we follow closely."
+  },
+  {
+    question: "What should a clinic website include?",
+    answer: "Doctor profiles, services in plain words, timings, address with a map, fees where you can share them, and an easy way to book."
+  },
+  {
+    question: "How can a new clinic get more patients online?",
+    answer: "Start with a complete Google Business Profile and a clear website. Add search ads for the treatments you offer in your area once booking works smoothly."
   }
 ];
 
 export default function HealthcareBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -240,6 +249,28 @@ export default function HealthcareBody() {
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="Healthcare marketing that respects patients"
+      items={[
+        {
+          title: "What patients check before they book",
+          text: "Is the doctor qualified for my problem, where is the clinic, when is it open, and roughly what will it cost? Put those answers on the first screen of each service page."
+        },
+        {
+          title: "Local search brings nearby patients",
+          text: "Keep your Google Business Profile up to date with timings, services and photos. Ask patients for honest reviews, and never share their details when you reply.",
+          link: {
+            label: "See local SEO",
+            href: "/services/seo-visibility"
+          }
+        },
+        {
+          title: "Ads and medical claims",
+          text: "Google and Meta limit health advertising, and doctors have their own professional rules. We avoid cure claims and before-and-after pictures, and keep health conditions out of ad tracking."
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

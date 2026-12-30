@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -17,13 +18,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Can it work offline?",
     "answer": "Yes, key screens can cache data."
+  },
+  {
+    question: "How much does it cost to make an app for a business?",
+    answer: "The screens, backend and integrations decide it. We price the first version in writing after planning it with you."
+  },
+  {
+    question: "Can we launch on Android first?",
+    answer: "Yes. The code covers both platforms, so you can release on one, learn, and then release on the other."
   }
 ];
 
 export default function MobileApplicationsBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -320,6 +329,27 @@ export default function MobileApplicationsBody() {
         </div>
       </div>
     </section>
+    <Detail
+      title="Making an app people keep"
+      items={[
+        {
+          title: "Give people a reason to open it again",
+          text: "Reordering in two taps, live order status, saved details or members-only prices. If the app only repeats your website, people will delete it."
+        },
+        {
+          title: "Use notifications with care",
+          text: "An order update is welcome. A daily sale message gets the app muted. We help you plan which messages to send and let people choose."
+        },
+        {
+          title: "What happens after the store launch",
+          text: "Reviews, crash reports and new phone versions need attention. We watch the first weeks closely and agree how updates will be handled.",
+          link: {
+            label: "See mobile app development",
+            href: "/services/mobile-apps"
+          }
+        }
+      ]}
+    />
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

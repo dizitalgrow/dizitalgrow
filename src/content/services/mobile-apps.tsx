@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -21,13 +22,25 @@ export const faqs: FaqItem[] = [
   {
     "question": "Can the app work offline?",
     "answer": "Key screens can cache data so they open without internet."
+  },
+  {
+    question: "How much does it cost to build a mobile app in India?",
+    answer: "It depends on the screens, features and backend. We give an itemised price after planning the first version with you."
+  },
+  {
+    question: "How long does it take to build an app?",
+    answer: "The feature list decides it. You get fixed dates in the written plan, including time for testing and store review."
+  },
+  {
+    question: "Can an app use my existing website's data?",
+    answer: "Usually yes, if the website has an API or we can add one."
   }
 ];
 
 export default function MobileAppsBody({ guides }: { guides?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -304,6 +317,32 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="Planning a mobile app"
+      items={[
+        {
+          title: "Does your business need an app?",
+          text: "An app makes sense when people come back often: repeat orders, bookings, memberships or daily work in the field. If most customers visit once, a fast mobile website will reach more people for less money.",
+          link: {
+            label: "Compare with a website",
+            href: "/services/web-development"
+          }
+        },
+        {
+          title: "What decides the cost",
+          text: "The number of screens, logins, payments, offline use and the backend that stores the data. Many quotes leave out the backend and admin panel, so check that they are listed."
+        },
+        {
+          title: "Store accounts stay yours",
+          text: "The Google Play and App Store accounts are opened in your business name. Google and Apple charge their own account fees, which you pay to them directly."
+        },
+        {
+          title: "Plan for updates",
+          text: "Phones and store rules change every year, so an app needs regular updates. We agree a support plan before launch so it doesn't stop working after a system update."
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
@@ -317,7 +356,7 @@ export default function MobileAppsBody({ guides }: { guides?: React.ReactNode })
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand sx-next">
+    <section className="sec sand sx-next">
       <div className="wrap stack g4">
         <h2>
           {"Connect your app with"}

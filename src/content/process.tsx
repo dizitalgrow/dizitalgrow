@@ -1,12 +1,34 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
+import { FaqSection } from "@/components/sections/FaqSection";
+import type { FaqItem } from "@/components/ui/Faq";
 import ScrollStack, { ScrollStackItem } from "@/components/react-bits/ScrollStack";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+
+export const faqs: FaqItem[] = [
+  {
+    question: "How long does a project take?",
+    answer: "It depends on the scope. The written plan has fixed review dates and a launch date, so you know before you agree."
+  },
+  {
+    question: "What do I need to have ready?",
+    answer: "Your goal, your list of products or services, your logo and access to any existing site or ad accounts. We send a checklist."
+  },
+  {
+    question: "Do you offer support after launch?",
+    answer: "Yes. We can handle updates, fixes, ads and tracking checks, or train your team to do it."
+  },
+  {
+    question: "Can I stop a project?",
+    answer: "Either side can end the agreement on the terms in your contract. Work you have already paid for is yours to keep."
+  }
+];
 
 export default function ProcessBody() {
   return (
     <>
-    <section className="wrap stack g3 sx-top" style={{ paddingTop: "56px", paddingBottom: "72px" }}>
+    <section className="wrap stack g3 sx-top">
       <nav aria-label="Breadcrumb" className="crumb mono">
         <Link href="/">
           {"Home"}
@@ -240,6 +262,24 @@ export default function ProcessBody() {
         </div>
       </div>
     </section>
+    <Detail
+      title="Questions before you begin"
+      items={[
+        {
+          title: "How much of your time it takes",
+          text: "Expect a planning call, a few review rounds and quick answers on small questions. One person who can approve things keeps the project on schedule."
+        },
+        {
+          title: "What if the scope changes?",
+          text: "New ideas are normal. We note each one, tell you the cost and the effect on the date, and you decide before we build it."
+        },
+        {
+          title: "How payments work",
+          text: "Payments are split into stages linked to the plan, such as start, design approval and launch. The amounts and dates are in the written quote. Ad spend goes straight to Google or Meta."
+        }
+      ]}
+    />
+    <FaqSection sand title="Working together" items={faqs} />
     <ClosingCta
       title={"Ready for step one?"}
       text={"Tell us what you're building or fixing. We reply with an honest first view within one business day."}

@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -17,13 +18,21 @@ export const faqs: FaqItem[] = [
   {
     "question": "Do I need professional photos?",
     "answer": "They help a lot. We can work with what you have and mark where better photos would go."
+  },
+  {
+    question: "How much does a personal website cost?",
+    answer: "It depends on the number of pages and if you want a blog or booking. A one-page site costs less than a full site with articles. You get a written price first."
+  },
+  {
+    question: "Do I need a website if I have LinkedIn?",
+    answer: "LinkedIn helps people find you there. A website gives you a home that ranks for your name and that no platform can change."
   }
 ];
 
 export default function PersonalWebsitesBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -331,6 +340,27 @@ export default function PersonalWebsitesBody() {
         </div>
       </div>
     </section>
+    <Detail
+      title="Personal website questions, answered"
+      items={[
+        {
+          title: "What a personal website should do",
+          text: "When someone hears your name, they search for it. Your site should be what they find first, say what you do in one line and make it easy to contact you. LinkedIn is useful, but you don't control what it shows."
+        },
+        {
+          title: "What to put on the first page",
+          text: "A clear photo, one sentence about who you help, two or three pieces of proof you can back up, and one action. Save the full story for the About page."
+        },
+        {
+          title: "Domain and email",
+          text: "Your own name as a domain looks professional and stays with you when you change jobs. We help you register it in your name and set up a matching email address.",
+          link: {
+            label: "See portfolio websites",
+            href: "/solutions/portfolio-websites"
+          }
+        }
+      ]}
+    />
     <section className="sec sand">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">

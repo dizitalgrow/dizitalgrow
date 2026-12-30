@@ -1,6 +1,17 @@
 @import "tailwindcss";
 @import "./design.css" layer(components);
+@import "./tools.css";
 @import "../components/react-bits/brand.css";
+
+/* Stand-in for the heading font while it loads: Arial at the same width as bold Bricolage Grotesque. */
+@font-face {
+  font-family: "Heading Fallback";
+  src: local("Arial");
+  size-adjust: 100%;
+  ascent-override: 93%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
 
 /*
  * Light design tokens. The visual system itself lives in design.css (taken from

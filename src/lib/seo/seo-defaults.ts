@@ -20,7 +20,7 @@ DizitalGrow works with Indian small businesses, startups, clinics, real estate t
 ## Solutions & Industries
 - **Solutions** (https://dizitalgrow.in/solutions): Personal websites, portfolio websites, professional websites (doctors, clinics, CAs, lawyers), small business websites, ecommerce stores, SaaS MVPs, and ad landing pages.
 - **Industries** (https://dizitalgrow.in/industries): Healthcare, Real Estate, Education, Ecommerce & D2C Retail, Manufacturing (B2B), and Professional Services.
-- **Free Tools** (https://dizitalgrow.in/tools): 21+ free browser tools including GST Calculator, Invoice Generator, Quotation Generator, SERP Preview, Meta Title Generator, and UTM Builder.
+- **Free Tools** (https://dizitalgrow.in/tools): 30 free browser tools including GST Calculator, EMI Calculator, ROAS Calculator, WhatsApp Link Generator, Invoice Generator, Quotation Generator, SERP Preview, Meta Title Generator, and UTM Builder.
 
 ## Key Links
 - Homepage: https://dizitalgrow.in
@@ -126,7 +126,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Service",
       title: "Web Application Development Company India",
       description:
-        "Scalable web applications, client portals, admin dashboards, and workflow automation built with React, Next.js, and modern cloud architecture.",
+        "Client portals, dashboards and internal tools built around how your team works. Clear scope, secure logins and code you own. See how a project runs.",
       keywords: [
         "web application development company India",
         "custom web app development India",
@@ -182,7 +182,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Service",
       title: "Google Ads Agency in India for Leads & Sales",
       description:
-        "Google Search and Performance Max campaigns built on buyer keywords, negative keywords and proper conversion tracking. Clear monthly reports.",
+        "Google Search, Shopping and Performance Max campaigns built on buyer searches, weekly clean-up and tested call and form tracking. Clear monthly reports.",
       keywords: [
         "Google Ads agency in India",
         "Google Ads management services India",
@@ -199,9 +199,9 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       path: "/services/seo-visibility",
       label: "Service: SEO & AI Visibility",
       category: "Service",
-      title: "SEO Agency in India: Technical & AI SEO",
+      title: "SEO Services in India: Technical, Local & AI",
       description:
-        "Rank on Google's first page and appear in ChatGPT, Perplexity, and Gemini answers with technical SEO, JSON-LD schema, and AI search grounding.",
+        "SEO for Indian businesses: technical fixes, local search, clear content and schema, so Google and AI answers can find and understand your site.",
       keywords: [
         "SEO agency in India",
         "technical SEO services India",
@@ -239,7 +239,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Service",
       title: "Meta Conversions API (CAPI) Setup Service",
       description:
-        "Server-side Meta Conversions API setup with browser pixel deduplication for accurate ad attribution and lower cost per lead.",
+        "We set up the Meta Conversions API with your Pixel, so sales and leads that browsers block still count once. Tested before you spend more on ads.",
       keywords: [
         "Meta Conversions API setup",
         "Facebook CAPI setup",
@@ -276,7 +276,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Core",
       title: "Websites & Marketing by Industry",
       description:
-        "Industry-specific websites, paid ads, and SEO systems for healthcare clinics, real estate, e-commerce, education, manufacturing, and B2B firms.",
+        "Websites, ads and SEO planned around how your customers choose: healthcare, real estate, education, ecommerce, manufacturing and professional firms.",
       keywords: [
         "digital marketing by industry India",
         "digital marketing for healthcare",
@@ -292,9 +292,9 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       path: "/tools",
       label: "Free Tools Hub",
       category: "Core",
-      title: "Free Online Tools: GST, SEO, Invoices & More",
+      title: "30 Free Online Tools: GST, EMI, SEO, Invoices",
       description:
-        "Free browser tools for business owners, freelancers, marketers and creators: GST calculator, invoice maker, SEO and social tools. No sign-up.",
+        "Free browser tools for Indian businesses, freelancers and creators: GST and EMI calculators, invoice maker, ROAS, WhatsApp link and SEO tools.",
       keywords: [
         "free online business tools",
         "GST calculator India",
@@ -345,7 +345,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Core",
       title: "Our Work: Website & App Project Examples",
       description:
-        "Explore DizitalGrow website, web application, mobile app, and growth architecture examples built for speed, SEO, and lead conversion.",
+        "See how we would plan and build a clinic portal, an online store and a manufacturer's website. Concept projects, clearly labelled, with our reasoning.",
       keywords: ["website development portfolio India", "DizitalGrow work", "web app examples"],
       canonicalUrl: "https://dizitalgrow.in/work",
       ogImage: "https://dizitalgrow.in/opengraph-image",
@@ -359,7 +359,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Core",
       title: "Our Process: From First Call to Launch",
       description:
-        "See how DizitalGrow takes websites, apps, and ad campaigns from discovery and architecture to tracking verification and launch.",
+        "How a DizitalGrow project runs in five stages: audit, written plan, build, testing and launch. See what you receive at each stage and what we need.",
       keywords: ["website development process", "digital marketing process India"],
       canonicalUrl: "https://dizitalgrow.in/process",
       ogImage: "https://dizitalgrow.in/opengraph-image",
@@ -373,7 +373,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Core",
       title: "Contact Us: Discuss Your Project",
       description:
-        "Book a discovery call or request a custom proposal for website development, Meta Ads, Google Ads, SEO, or server-side tracking.",
+        "Tell us about your website, app, ads, SEO or tracking project. Get honest advice within one business day, by form, WhatsApp or email. First call free.",
       keywords: ["contact DizitalGrow", "hire web development agency India", "Meta Ads consultation"],
       canonicalUrl: "https://dizitalgrow.in/contact",
       ogImage: "https://dizitalgrow.in/opengraph-image",
@@ -387,7 +387,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Solution",
       title: "Personal Website Development in India",
       description:
-        "Fast, personal brand websites for founders, consultants, and creators in India designed to showcase expertise and capture inbound leads.",
+        "Personal websites for consultants, founders and creators in India. Show what you know, rank for your own name and receive enquiries directly.",
       keywords: ["personal website design India", "founder website development"],
       canonicalUrl: "https://dizitalgrow.in/solutions/personal-websites",
       ogImage: "https://dizitalgrow.in/opengraph-image",
@@ -401,7 +401,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Solution",
       title: "Portfolio Website Development in India",
       description:
-        "Clean, high-speed portfolio websites for designers, architects, agencies, and studios that turn project showcases into client enquiries.",
+        "Portfolio websites for designers, architects, photographers and studios. Large images that load fast, clear project stories and an easy way to enquire.",
       keywords: ["portfolio website design India", "creative portfolio website"],
       canonicalUrl: "https://dizitalgrow.in/solutions/portfolio-websites",
       ogImage: "https://dizitalgrow.in/opengraph-image",
@@ -415,7 +415,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Solution",
       title: "Websites for Doctors, Clinics, CAs & Lawyers",
       description:
-        "Credibility-focused websites for doctors, clinics, CA firms, and law practices in India with appointment booking and local SEO.",
+        "Clear, trustworthy websites for clinics, law firms, chartered accountants and advisors, with appointment requests, local search and council rules in mind.",
       keywords: [
         "website design for doctors and clinics",
         "website for CA firm",
@@ -487,7 +487,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Solution",
       title: "Landing Page Design Services in India",
       description:
-        "High-converting landing pages built specifically for Google Ads and Meta Ads with fast load times, clear offers, and conversion tracking.",
+        "Landing pages made for your Google and Meta ads: one offer, fast loading, a short form or WhatsApp button, and tracking on every enquiry.",
       keywords: [
         "landing page design services India",
         "landing page for Google Ads",
@@ -505,7 +505,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Solution",
       title: "Web App Development for Business Workflows",
       description:
-        "Custom internal portals, CRM workflows, and operational dashboards engineered around how your Indian business team actually works.",
+        "Client portals, job tracking, dashboards and quote calculators that replace scattered spreadsheets. Built around the way your team already works.",
       keywords: ["custom business software development India", "business workflow web app"],
       canonicalUrl: "https://dizitalgrow.in/solutions/web-applications",
       ogImage: "https://dizitalgrow.in/opengraph-image",
@@ -519,7 +519,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Solution",
       title: "Android & iOS App Development for Business",
       description:
-        "Customer-facing Android and iOS mobile apps built for speed, retention, and seamless backend integration.",
+        "Android and iPhone apps for repeat orders, bookings and members. One codebase, push notifications and help with both app stores.",
       keywords: ["Android and iOS app development India", "business mobile app"],
       canonicalUrl: "https://dizitalgrow.in/solutions/mobile-applications",
       ogImage: "https://dizitalgrow.in/opengraph-image",
@@ -533,7 +533,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Industry",
       title: "Healthcare Digital Marketing Agency India",
       description:
-        "Websites, Google Ads, local SEO, and patient booking systems for clinics, hospitals, diagnostic labs, and doctors across India.",
+        "Websites, local SEO and Google Ads for clinics, hospitals, labs and doctors in India. Help nearby patients find you and book without calling twice.",
       keywords: [
         "healthcare digital marketing agency India",
         "clinic marketing",
@@ -570,7 +570,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Industry",
       title: "Education Marketing Agency in India",
       description:
-        "Admission lead generation, coaching institute websites, and Meta/Google Ads campaigns built for schools, colleges, and edtech brands.",
+        "Websites and admission campaigns for schools, colleges, coaching institutes and training companies in India. Clear course pages, every enquiry tracked.",
       keywords: [
         "education marketing agency India",
         "admission lead generation",
@@ -606,7 +606,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Industry",
       title: "B2B Marketing for Manufacturers in India",
       description:
-        "Industrial B2B websites, product catalogues, and export/domestic lead generation systems for Indian manufacturers and suppliers.",
+        "Websites, product catalogues and search ads for Indian manufacturers and B2B suppliers. Show your real capability and receive complete RFQs.",
       keywords: [
         "B2B marketing for manufacturers India",
         "manufacturer website design",
@@ -624,7 +624,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Industry",
       title: "Websites & Marketing for CA and Law Firms",
       description:
-        "Authority websites, SEO, and inbound lead systems for CA firms, law firms, consultancies, and B2B advisory practices in India.",
+        "Clear websites and search visibility for CA firms, law firms and consultancies in India, written within your council's rules on advertising.",
       keywords: [
         "marketing for CA firms and law firms",
         "CA firm website design",
@@ -642,7 +642,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettings = {
       category: "Custom",
       title: "GST Calculator India: Inclusive & Exclusive",
       description:
-        "Free Indian GST calculator for inclusive and exclusive GST amounts (5%, 12%, 18%, 28%) with CGST, SGST, and IGST breakdown.",
+        "Add or remove GST at 5%, 18%, 40% or any rate. See the taxable value, CGST, SGST or IGST and total straight away. Free GST calculator for India.",
       keywords: ["GST calculator", "GST calculator India", "GST inclusive calculator"],
       canonicalUrl: "https://dizitalgrow.in/tools/gst-calculator",
       ogImage: "https://dizitalgrow.in/opengraph-image",

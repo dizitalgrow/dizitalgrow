@@ -76,7 +76,7 @@ export function SerpPreviewTool() {
       <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
-            LIVE GOOGLE SERP SIMULATION
+            Live Google SERP simulation
           </span>
           <div className="flex items-center gap-1 bg-white p-1 rounded-[2px] border border-[#E4E4E7]">
             <button

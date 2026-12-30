@@ -97,7 +97,7 @@ export function ResumeSummaryBuilder() {
 
       <div className="pt-4 border-t border-[#E4E4E7] space-y-3">
         <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold block">
-          ATS-OPTIMIZED RESUME SUMMARIES (CLICK TO COPY)
+          Ats-optimized resume summaries (click to copy)
         </span>
 
         {summaries.map((sum, idx) => (

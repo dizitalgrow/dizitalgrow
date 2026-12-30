@@ -1,412 +1,119 @@
-// Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { Detail } from "@/components/sections/Detail";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { HeroStage } from "@/components/sections/HeroStage";
+import type { FaqItem } from "@/components/ui/Faq";
+import { TOOL_CATEGORIES, TOOL_COUNT } from "@/constants/tools-data";
+import { TOOL_CATEGORY_PAGES } from "./categories";
+import { TOOL_PAGES } from "./pages";
+
+export const faqs: FaqItem[] = [
+  {
+    question: "Are these tools really free?",
+    answer: "Yes. There is no sign-up, no trial and no paid version.",
+  },
+  {
+    question: "What happens to the details I type?",
+    answer: "They stay in your browser. The tools don't send what you type to our servers, so save or copy your result before you close the page.",
+  },
+  {
+    question: "Do they work on a phone?",
+    answer: "Yes. Every tool works on phones, tablets and computers in a current browser.",
+  },
+  {
+    question: "Can I ask for a new tool?",
+    answer: "Yes. Send us the idea on WhatsApp or through the contact form. If it would help other businesses too, we may add it.",
+  },
+];
 
 export default function IndexBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "72px" }}>
-      <div className="stack g3">
-        <nav aria-label="Breadcrumb" className="crumb mono">
-          <Link href="/">
-            {"Home"}
-          </Link>
-          <span aria-hidden="true">
-            {"/"}
-          </span>
-          <span aria-current="page" style={{ color: "#0A0A0A" }}>
-            {"Free tools"}
-          </span>
-        </nav>
-        <h1>
-          {"24 free tools. No "}
-          <span className="hl">
-            {"sign-up."}
-          </span>
-        </h1>
-        <p className="lead">
-          {"Small, useful tools for freelancers, marketers, creators and students. Everything runs in your browser, so your data never leaves your device."}
-        </p>
-        <nav aria-label="Tool categories" className="row g1">
-          <Link className="chip" href="/tools/career-students">
-            {"Career and students"}
-          </Link>
-          <Link className="chip" href="/tools/business-freelancers">
-            {"Business and freelancers"}
-          </Link>
-          <Link className="chip" href="/tools/marketing-seo">
-            {"Marketing and SEO"}
-          </Link>
-          <Link className="chip" href="/tools/creators-social-media">
-            {"Creators and social media"}
-          </Link>
-          <Link className="chip" href="/tools/developer-utilities">
-            {"Developer utilities"}
-          </Link>
-          <Link className="chip" href="/tools/everyday-calculators">
-            {"Everyday calculators"}
-          </Link>
-        </nav>
-      </div>
-      <HeroStage>
-      <div className="grid2" style={{ gap: "16px" }}>
-        <div className="panel" style={{  }}>
-          <p className="big">
-            {"24"}
+      <section className="wrap split sx-hero">
+        <div className="stack g3">
+          <nav aria-label="Breadcrumb" className="crumb mono">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Free tools</span>
+          </nav>
+          <h1>
+            {TOOL_COUNT} free tools. No <span className="hl">sign-up.</span>
+          </h1>
+          <p className="lead">
+            Calculators, generators and previews for business owners, freelancers, marketers, creators and students. They run in your browser, so what you type stays with you.
           </p>
-          <p className="mono lbl">
-            {"Free tools"}
-          </p>
+          <nav aria-label="Tool categories" className="row g1">
+            {Object.entries(TOOL_CATEGORY_PAGES).map(([slug, category]) => (
+              <a className="chip" href={`#${slug}`} key={slug}>
+                {category.name}
+              </a>
+            ))}
+          </nav>
         </div>
-        <div className="panel" style={{  }}>
-          <p className="big">
-            {"0"}
-          </p>
-          <p className="mono lbl">
-            {"Sign-ups needed"}
-          </p>
-        </div>
-        <div className="panel" style={{ gridColumn: "1/-1" }}>
-          <p className="big" style={{ fontSize: "44px" }}>
-            {"100%"}
-          </p>
-          <p className="mono lbl">
-            {"Runs in your browser"}
-          </p>
-        </div>
-      </div>
-      </HeroStage>
-    </section>
-    <section className="sec sm sand sx-tools">
-      <div className="wrap stack g4">
-        <div className="row g3" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
-          <div className="stack g1">
-            <span className="mono muted">
-              {"4 tools"}
-            </span>
-            <h2>
-              {"Career and students"}
-            </h2>
-            <p className="muted">
-              {"Write a stronger LinkedIn profile, resume summary and portfolio plan."}
-            </p>
+        <HeroStage>
+          <div className="panel stack g2">
+            <h2 className="stage-t">Good places to start</h2>
+            {["gst-calculator", "invoice-generator", "whatsapp-link-generator", "emi-calculator"].map((slug) => (
+              <Link className="stage-l" href={`/tools/${slug}`} key={slug}>
+                {TOOL_PAGES[slug].name}
+                <span aria-hidden="true">→</span>
+              </Link>
+            ))}
           </div>
-          <Link className="btn sm" href="/tools/career-students">
-            {"View category →"}
-          </Link>
-        </div>
-        <div className="grid4">
-          <Link className="card" href="/tools/linkedin-headline-generator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"LinkedIn headline generator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/linkedin-about-builder" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"LinkedIn about builder"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/resume-summary-builder" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Resume summary builder"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/portfolio-content-planner" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Portfolio content planner"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-        </div>
-      </div>
-    </section>
-    <section className="sec sm sx-tools">
-      <div className="wrap stack g4">
-        <div className="row g3" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
-          <div className="stack g1">
-            <span className="mono muted">
-              {"4 tools"}
-            </span>
-            <h2>
-              {"Business and freelancers"}
-            </h2>
-            <p className="muted">
-              {"Price your work, then send clean invoices and quotes."}
-            </p>
+        </HeroStage>
+      </section>
+      {Object.entries(TOOL_CATEGORY_PAGES).map(([slug, category], index) => (
+        <section className={index % 2 === 0 ? "sec sand sx-tools" : "sec sx-tools"} id={slug} key={slug}>
+          <div className="wrap">
+            <div className="stack g2">
+              <h2>{category.name}</h2>
+              <p className="muted">{category.short}</p>
+              <Link className="btn sm" href={`/tools/${slug}`}>
+                See all {TOOL_CATEGORIES[slug].toolSlugs.length}
+              </Link>
+            </div>
+            <div className="grid3">
+              {TOOL_CATEGORIES[slug].toolSlugs.map((tool) => (
+                <Link className="card" href={`/tools/${tool}`} key={tool}>
+                  <h3>{TOOL_PAGES[tool].name}</h3>
+                  <span className="more">Open tool</span>
+                </Link>
+              ))}
+            </div>
           </div>
-          <Link className="btn sm" href="/tools/business-freelancers">
-            {"View category →"}
-          </Link>
-        </div>
-        <div className="grid4">
-          <Link className="card" href="/tools/freelance-rate-calculator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Freelance rate calculator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/service-pricing-calculator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Service pricing calculator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/invoice-generator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Invoice generator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/quotation-generator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Quotation generator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-        </div>
-      </div>
-    </section>
-    <section className="sec sm sand sx-tools">
-      <div className="wrap stack g4">
-        <div className="row g3" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
-          <div className="stack g1">
-            <span className="mono muted">
-              {"5 tools"}
-            </span>
-            <h2>
-              {"Marketing and SEO"}
-            </h2>
-            <p className="muted">
-              {"Preview search results, build UTM links and tidy URLs."}
-            </p>
-          </div>
-          <Link className="btn sm" href="/tools/marketing-seo">
-            {"View category →"}
-          </Link>
-        </div>
-        <div className="grid4">
-          <Link className="card" href="/tools/meta-title-generator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Meta title generator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/serp-preview" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"SERP preview"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/utm-builder" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"UTM builder"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/slug-generator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Slug generator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/open-graph-preview" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Open Graph preview"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-        </div>
-      </div>
-    </section>
-    <section className="sec sm sx-tools">
-      <div className="wrap stack g4">
-        <div className="row g3" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
-          <div className="stack g1">
-            <span className="mono muted">
-              {"4 tools"}
-            </span>
-            <h2>
-              {"Creators and social media"}
-            </h2>
-            <p className="muted">
-              {"Format captions and bios, and plan a month of posts."}
-            </p>
-          </div>
-          <Link className="btn sm" href="/tools/creators-social-media">
-            {"View category →"}
-          </Link>
-        </div>
-        <div className="grid4">
-          <Link className="card" href="/tools/instagram-bio-generator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Instagram bio generator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/caption-formatter" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Caption formatter"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/youtube-description-builder" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"YouTube description builder"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/social-media-content-calendar" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Social media content calendar"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-        </div>
-      </div>
-    </section>
-    <section className="sec sm sand sx-tools">
-      <div className="wrap stack g4">
-        <div className="row g3" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
-          <div className="stack g1">
-            <span className="mono muted">
-              {"4 tools"}
-            </span>
-            <h2>
-              {"Developer utilities"}
-            </h2>
-            <p className="muted">
-              {"Format JSON, make gradients, shadows and QR codes."}
-            </p>
-          </div>
-          <Link className="btn sm" href="/tools/developer-utilities">
-            {"View category →"}
-          </Link>
-        </div>
-        <div className="grid4">
-          <Link className="card" href="/tools/json-formatter" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"JSON formatter"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/css-gradient-generator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"CSS gradient generator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/box-shadow-generator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Box shadow generator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/qr-code-generator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"QR code generator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-        </div>
-      </div>
-    </section>
-    <section className="sec sm sx-tools">
-      <div className="wrap stack g4">
-        <div className="row g3" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
-          <div className="stack g1">
-            <span className="mono muted">
-              {"3 tools"}
-            </span>
-            <h2>
-              {"Everyday calculators"}
-            </h2>
-            <p className="muted">
-              {"Work out GST, discounts and percentages with steps shown."}
-            </p>
-          </div>
-          <Link className="btn sm" href="/tools/everyday-calculators">
-            {"View category →"}
-          </Link>
-        </div>
-        <div className="grid4">
-          <Link className="card" href="/tools/percentage-calculator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Percentage calculator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/gst-calculator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"GST calculator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-          <Link className="card" href="/tools/discount-calculator" style={{ padding: "24px" }}>
-            <h3 style={{ fontSize: "19px" }}>
-              {"Discount calculator"}
-            </h3>
-            <span className="more">
-              {"Open tool →"}
-            </span>
-          </Link>
-        </div>
-      </div>
-    </section>
-    <ClosingCta
-      title={"Need a calculator built for your business?"}
-      text={"We build custom calculators, quote engines and client portals that fit your workflow."}
-      links={[{ label: "Talk about a custom tool", href: "/contact" }, { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" }]}
-    />
+        </section>
+      ))}
+      <Detail
+        sand
+        title="Where to start"
+        items={[
+          {
+            title: "Running a shop or service business",
+            text: "Set your price with the profit margin calculator, work out the tax with the GST calculator and send a clean invoice. Add a WhatsApp link to your website and bio so people can reach you in one tap.",
+            link: { label: "Profit margin calculator", href: "/tools/profit-margin-calculator" },
+          },
+          {
+            title: "Planning ads",
+            text: "Use the ad budget calculator to see what your target would cost, and the ROAS calculator to find your break-even point. Tag each link with the UTM builder so you know which ad worked.",
+            link: { label: "Ad budget calculator", href: "/tools/ad-budget-calculator" },
+          },
+          {
+            title: "Publishing a page or post",
+            text: "Write the title, preview it as a Google result, tidy the URL and check how the link looks when it is shared. For social posts, check the length and keep your line breaks.",
+            link: { label: "SERP preview", href: "/tools/serp-preview" },
+          },
+        ]}
+      />
+      <FaqSection title="About the tools" items={faqs} />
+      <ClosingCta
+        title="Need a calculator built for your business?"
+        text="We build custom calculators, quote engines and client portals that fit your workflow."
+        links={[
+          { label: "Talk about a custom tool", href: "/contact" },
+          { label: "Chat on WhatsApp", href: "https://wa.me/919187126193" },
+        ]}
+      />
     </>
   );
 }

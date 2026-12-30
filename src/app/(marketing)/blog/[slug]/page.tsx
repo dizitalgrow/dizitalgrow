@@ -363,7 +363,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       <InternalLinksPillars category={post.category} tags={post.tags} />
 
-      <section className="sec sm">
+      <section className="sec">
         <div className="wrap stack g4">
           <EditorialCTA variant="bottom" config={post.ctaConfiguration}>
             <SocialShareButtons url={articleUrl} title={post.title} />

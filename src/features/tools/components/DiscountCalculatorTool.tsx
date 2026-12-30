@@ -55,7 +55,7 @@ export function DiscountCalculatorTool() {
       {/* Preset Discount Chips */}
       <div>
         <span className="text-xs font-mono uppercase tracking-wider text-[#52525B] font-bold block mb-2">
-          COMMON DISCOUNT PRESETS
+          Common discount presets
         </span>
         <div className="flex flex-wrap gap-2">
           {[10, 15, 20, 25, 30, 40, 50, 70].map((rate) => (
@@ -105,7 +105,7 @@ export function DiscountCalculatorTool() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-[#E4E4E7] pb-4 text-center sm:text-left">
           <div>
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#52525B] block">
-              FINAL DISCOUNTED PRICE
+              Final discounted price
             </span>
             <p className="font-display text-4xl sm:text-5xl font-black text-[#5C7A00]">
               ₹{finalPayablePrice.toLocaleString("en-IN")}
@@ -113,7 +113,7 @@ export function DiscountCalculatorTool() {
           </div>
           <div className="sm:text-right">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#52525B] block">
-              TOTAL MONEY SAVED
+              Total money saved
             </span>
             <p className="font-display text-2xl font-bold text-green-700">
               ₹{totalMoneySaved.toLocaleString("en-IN")}

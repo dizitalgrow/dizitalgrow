@@ -86,7 +86,7 @@ export function QuotationGenerator() {
       <div className="border border-[#E4E4E7] bg-white p-6 rounded-[2px] space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E4E7] pb-4">
           <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
-            QUOTATION CONFIGURATION
+            Quotation configuration
           </span>
           <button
             type="button"
@@ -277,7 +277,7 @@ export function QuotationGenerator() {
       {/* Printable Quotation Document */}
       <div className="space-y-3">
         <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold block">
-          PRINTABLE QUOTE DOCUMENT
+          Printable quote document
         </span>
 
         <div className="border border-[rgba(0,0,0,0.15)] bg-white text-[#0A0F1D] p-8 sm:p-12 rounded-[2px] max-w-4xl mx-auto space-y-8 font-sans">
@@ -303,7 +303,7 @@ export function QuotationGenerator() {
 
           <div className="space-y-1 text-xs">
             <span className="font-mono text-[10px] font-bold uppercase text-gray-500 tracking-wider block">
-              PREPARED FOR:
+              Prepared for:
             </span>
             <p className="text-sm font-bold text-black">{clientCompany}</p>
             <p className="text-gray-600">{clientContact}</p>
@@ -338,7 +338,7 @@ export function QuotationGenerator() {
           <div className="flex justify-end pt-4 border-t border-gray-200">
             <div className="w-64 space-y-1 text-right">
               <span className="text-xs font-mono text-gray-500 block uppercase">
-                TOTAL PROJECT ESTIMATE:
+                Total project estimate:
               </span>
               <p className="text-2xl font-black font-display text-black">
                 ₹{totalEstimate.toLocaleString("en-IN")}

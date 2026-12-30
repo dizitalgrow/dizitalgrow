@@ -101,7 +101,7 @@ export function InternalLinksPillars({ category = "", tags = [] }: InternalLinks
   if (recommendations.length === 0) return null;
 
   return (
-    <section className="sec sm sand">
+    <section className="sec sand">
       <div className="wrap stack g4">
         <p className="mono">Related services and tools</p>
         <div className="grid3">

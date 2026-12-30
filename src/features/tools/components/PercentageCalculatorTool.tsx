@@ -43,7 +43,7 @@ export function PercentageCalculatorTool() {
       {/* Mode Tabs */}
       <div>
         <label className="block text-xs font-mono uppercase tracking-wider text-[#52525B] font-bold mb-2">
-          SELECT CALCULATION MODE
+          Select calculation mode
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <button
@@ -163,7 +163,7 @@ export function PercentageCalculatorTool() {
       {/* Result Display with Formula Breakdown */}
       <div className="border border-[#E4E4E7] bg-white p-6 rounded-[2px] text-center space-y-3">
         <span className="font-mono text-xs uppercase tracking-wider text-[#52525B]">
-          CALCULATED RESULT
+          Calculated result
         </span>
         <p className="font-display text-4xl sm:text-5xl font-black text-[#5C7A00]">
           {res.answer}
@@ -171,7 +171,7 @@ export function PercentageCalculatorTool() {
         <p className="text-xs text-[#0A0A0A] font-mono">{res.summary}</p>
         <div className="pt-2 border-t border-[#E4E4E7] max-w-md mx-auto">
           <span className="text-[10px] uppercase font-mono text-[#71717A] block mb-0.5">
-            MATHEMATICAL FORMULA BREAKDOWN:
+            Mathematical formula breakdown:
           </span>
           <code className="text-xs text-[#5C7A00] font-mono">{res.explanation}</code>
         </div>

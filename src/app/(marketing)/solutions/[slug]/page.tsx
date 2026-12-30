@@ -4,7 +4,7 @@ import { SOLUTIONS_DATA } from "@/constants/solutions-data";
 import { SOLUTION_BODIES } from "@/content/solutions/registry";
 import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbJsonLd, faqPageJsonLd, serviceJsonLd } from "@/lib/seo/jsonld";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -43,6 +43,7 @@ export default async function SolutionDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={serviceJsonLd({ name: solution.title, description: solution.metaDescription, path })} />
       <JsonLd data={faqPageJsonLd(faqs)} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Solutions", path: "/solutions" }, { name: solution.title }], path)} />
       <Body />

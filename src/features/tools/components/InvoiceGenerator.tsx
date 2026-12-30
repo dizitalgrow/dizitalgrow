@@ -86,7 +86,7 @@ export function InvoiceGenerator() {
       <div className="border border-[#E4E4E7] bg-white p-6 rounded-[2px] space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E4E7] pb-4">
           <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
-            INVOICE CONFIGURATION
+            Invoice configuration
           </span>
           <button
             type="button"
@@ -139,7 +139,7 @@ export function InvoiceGenerator() {
           {/* Your Business */}
           <div className="space-y-3">
             <span className="text-xs font-mono uppercase tracking-wider text-[#5C7A00] font-bold block">
-              FROM (YOUR BUSINESS)
+              From (your business)
             </span>
             <input
               type="text"
@@ -167,7 +167,7 @@ export function InvoiceGenerator() {
           {/* Client Details */}
           <div className="space-y-3">
             <span className="text-xs font-mono uppercase tracking-wider text-[#5C7A00] font-bold block">
-              BILL TO (CLIENT)
+              Bill to (client)
             </span>
             <input
               type="text"
@@ -197,7 +197,7 @@ export function InvoiceGenerator() {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase tracking-wider text-[#0A0A0A] font-bold">
-              LINE ITEMS
+              Line items
             </span>
             <button
               type="button"
@@ -305,7 +305,7 @@ export function InvoiceGenerator() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs uppercase tracking-wider text-[#5C7A00] font-bold">
-            DOCUMENT PRINT PREVIEW
+            Document print preview
           </span>
           <button
             type="button"
@@ -349,7 +349,7 @@ export function InvoiceGenerator() {
           {/* Billed To */}
           <div className="text-xs space-y-1">
             <span className="font-mono text-[10px] font-bold uppercase text-gray-500 tracking-wider block">
-              BILLED TO:
+              Billed to:
             </span>
             <p className="text-sm font-bold text-black">{clientName}</p>
             <p className="text-gray-600">{clientEmail}</p>

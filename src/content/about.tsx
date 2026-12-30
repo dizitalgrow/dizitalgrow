@@ -1,12 +1,13 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 
 export default function AboutBody() {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -203,7 +204,36 @@ export default function AboutBody() {
         </div>
       </div>
     </section>
-    <section className="sec sm sand sx-next">
+    <Detail
+      title="What working with us is like"
+      items={[
+        {
+          title: "Who we work with",
+          text: "Small and growing businesses across India: clinics, shops, schools, manufacturers, consultants and founders with a new product. Many come to us with one problem and add more work later.",
+          link: {
+            label: "See industries",
+            href: "/industries"
+          }
+        },
+        {
+          title: "What we are based on",
+          text: "We are an online-first agency based in Bengaluru. Calls, WhatsApp and shared documents mean you can work with us from any city."
+        },
+        {
+          title: "What we will say no to",
+          text: "Fake reviews, bought followers, promises of a first position on Google and claims you can't prove. They cost more to undo than they ever bring in."
+        },
+        {
+          title: "What you own",
+          text: "The website, the ad accounts and the data are in your name, and the custom code is yours once it is paid for. If you leave, you take it with you.",
+          link: {
+            label: "See all services",
+            href: "/services"
+          }
+        }
+      ]}
+    />
+    <section className="sec sand sx-next">
       <div className="wrap grid3 links">
         <Link className="card" href="/process">
           <h3>

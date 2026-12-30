@@ -101,7 +101,7 @@ export function InstagramBioGenerator() {
       {/* Font Styler */}
       <div>
         <span className="text-xs font-mono uppercase tracking-wider text-[#52525B] font-bold block mb-2">
-          FONT STYLE VARIANT
+          Font style variant
         </span>
         <div className="flex items-center gap-2">
           {(["standard", "uppercase", "spaced"] as const).map((s) => (

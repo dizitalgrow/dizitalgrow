@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TOOL_COUNT } from "@/constants/tools-data";
 import type { ReactNode } from "react";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Tile } from "@/components/sections/Tile";
@@ -60,7 +61,7 @@ const AUDIENCES = [
 export default function HomeBody({ posts }: { posts?: ReactNode }) {
   return (
     <>
-      <section className="hh">
+      <section className="wrap hh">
         <div className="hh-top">
           <h1 className="h1-hero">
             We help people and businesses <span className="hl">grow online.</span>
@@ -199,7 +200,7 @@ export default function HomeBody({ posts }: { posts?: ReactNode }) {
       <section className="sec sand tools-sec">
         <div className="wrap sec-head">
           <div className="stack g2">
-            <h2>24 free tools. No sign-up.</h2>
+            <h2>{TOOL_COUNT} free tools. No sign-up.</h2>
             <p className="lead">
               GST and discount calculators, invoice and quote makers, UTM builder, SERP preview and more. They run in
               your browser, so your data stays with you.

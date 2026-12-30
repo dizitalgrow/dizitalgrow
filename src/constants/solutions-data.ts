@@ -45,7 +45,7 @@ export const SOLUTIONS_DATA: Record<string, SolutionDetail> = {
     h1: "Personal Websites Built to Establish Authority and Create Opportunities",
     metaTitle: "Personal Website Development | DizitalGrow",
     metaDescription:
-      "A personal brand website that shows your expertise and brings in consulting enquiries, speaking invitations and career opportunities.",
+      "Personal websites for consultants, founders and creators in India. Show what you know, rank for your own name and receive enquiries directly.",
     heroDescription:
       "A personal website provides a permanent home on the internet that you own completely. We build fast, authoritative personal platforms for consultants, creators, executives, and specialists to showcase their work and capture high-value inbound opportunities.",
     whoNeedsThis: [
@@ -120,7 +120,7 @@ export const SOLUTIONS_DATA: Record<string, SolutionDetail> = {
     h1: "Portfolio Websites That Present Your Work With Craft and Clarity",
     metaTitle: "Portfolio Website Development | DizitalGrow",
     metaDescription:
-      "Portfolio websites for designers, architects, studios and agencies: fast project galleries and a simple way for clients to enquire.",
+      "Portfolio websites for designers, architects, photographers and studios. Large images that load fast, clear project stories and an easy way to enquire.",
     heroDescription:
       "A portfolio website should allow your projects to speak with clarity. We engineer fast, image-optimized portfolio websites for design studios, architects, agencies, and creative professionals who need their craft showcased without layout shifts or slow page loads.",
     whoNeedsThis: [
@@ -190,7 +190,7 @@ export const SOLUTIONS_DATA: Record<string, SolutionDetail> = {
     h1: "Professional Websites Built for Trust, Compliance and Client Confidence",
     metaTitle: "Professional Practice Website Development | DizitalGrow",
     metaDescription:
-      "Websites for doctors, clinics, chartered accountants, lawyers and financial advisors, built for credibility and consultation bookings.",
+      "Clear, trustworthy websites for clinics, law firms, chartered accountants and advisors, with appointment requests, local search and council rules in mind.",
     heroDescription:
       "Professional service practices require an elevated standard of trust, dignity, and clarity. We engineer websites for clinics, legal firms, accounting practices, and licensed specialists that communicate competence and guide clients toward an initial consultation.",
     whoNeedsThis: [
@@ -476,7 +476,7 @@ export const SOLUTIONS_DATA: Record<string, SolutionDetail> = {
     h1: "High-Converting Landing Pages Engineered for Paid Ad Campaigns",
     metaTitle: "Landing Page Development & Optimization | DizitalGrow",
     metaDescription:
-      "Custom landing page development for Google and Meta ad campaigns. Fast loading, message-matched copy, and frictionless lead capture forms.",
+      "Landing pages made for your Google and Meta ads: one offer, fast loading, a short form or WhatsApp button, and tracking on every enquiry.",
     heroDescription:
       "Sending paid traffic to a general homepage wastes ad spend. A high-converting campaign landing page focuses on one specific message, eliminates navigation distractions, and guides visitors directly toward a single conversion action.",
     whoNeedsThis: [
@@ -545,7 +545,7 @@ export const SOLUTIONS_DATA: Record<string, SolutionDetail> = {
     h1: "Web Applications Built Around Your Unique Operational Workflows",
     metaTitle: "Web Application Development | DizitalGrow",
     metaDescription:
-      "Custom web application development for client portals, internal dashboards, and automated business workflows. Built on modern Next.js and secure APIs.",
+      "Client portals, job tracking, dashboards and quote calculators that replace scattered spreadsheets. Built around the way your team already works.",
     heroDescription:
       "When standard off-the-shelf software fails to match your business processes, custom web applications bridge the gap. We engineer browser-based platforms that help teams collaborate, automate repetitive tasks, and provide clients with seamless self-service experiences.",
     whoNeedsThis: [
@@ -616,7 +616,7 @@ export const SOLUTIONS_DATA: Record<string, SolutionDetail> = {
     h1: "Mobile Applications Designed Around Real User Needs and High Engagement",
     metaTitle: "Mobile Application Development | DizitalGrow",
     metaDescription:
-      "Cross-platform Android and iOS app development with push notifications, offline storage and a reliable backend for growing businesses.",
+      "Android and iPhone apps for repeat orders, bookings and members. One codebase, push notifications and help with both app stores.",
     heroDescription:
       "Mobile applications give your business a permanent place on your customers' most personal devices. We design and build high-performance mobile apps for iOS and Android that engage users with push notifications, load instantly, and operate reliably even offline.",
     whoNeedsThis: [

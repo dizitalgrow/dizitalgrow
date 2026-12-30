@@ -1,5 +1,6 @@
 // Generated from the DizitalGrow design canvas board, then edited by hand where noted.
 import Link from "next/link";
+import { Detail } from "@/components/sections/Detail";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { Tile } from "@/components/sections/Tile";
@@ -21,13 +22,25 @@ export const faqs: FaqItem[] = [
   {
     "question": "Do you work with Shopify or WordPress sites?",
     "answer": "Yes. Tracking works on most platforms, not only sites we build."
+  },
+  {
+    question: "How much does GA4 setup cost?",
+    answer: "It depends on how many actions, platforms and sites need tracking. We audit what you have, then give a fixed price."
+  },
+  {
+    question: "How do I know my tracking is broken?",
+    answer: "Compare last month's leads in GA4 or your ad account with your own list. If they are far apart, something is wrong."
+  },
+  {
+    question: "Will tracking slow down my website?",
+    answer: "A few tags loaded properly make little difference. Old and duplicate tags do slow pages, so we remove them."
   }
 ];
 
 export default function ConversionTrackingBody({ guides }: { guides?: React.ReactNode }) {
   return (
     <>
-    <section className="wrap split sx-hero" style={{ paddingTop: "56px", paddingBottom: "88px" }}>
+    <section className="wrap split sx-hero">
       <div className="stack g3">
         <nav aria-label="Breadcrumb" className="crumb mono">
           <Link href="/">
@@ -331,6 +344,32 @@ export default function ConversionTrackingBody({ guides }: { guides?: React.Reac
         </div>
       </div>
     </section>
+    <Detail
+      sand
+      title="What a proper setup covers"
+      items={[
+        {
+          title: "Which actions we count",
+          text: "Form submissions, calls, WhatsApp clicks, bookings, purchases and their value. We separate real conversions from small actions such as page scrolls, so your reports show what matters."
+        },
+        {
+          title: "Consent and privacy",
+          text: "India's data protection rules and the ad platforms both expect you to be clear about data. We help you collect only what you need, explain it in your privacy policy and avoid sending sensitive details."
+        },
+        {
+          title: "Why Google Ads and GA4 disagree",
+          text: "They count at different times and give credit differently. A small gap is normal. A large gap usually means a missing tag, a double count or a broken thank-you page. We find out which."
+        },
+        {
+          title: "When server-side tracking is worth it",
+          text: "If you spend steadily on Meta or Google, or sell online, sending events from the server recovers results that browsers block. For a small site with no ads, a clean GA4 setup is enough.",
+          link: {
+            label: "See the Conversions API",
+            href: "/meta-capi"
+          }
+        }
+      ]}
+    />
     <section className="sec">
       <div className="wrap grid2" style={{ alignItems: "start" }}>
         <div className="stack g3">
@@ -344,7 +383,7 @@ export default function ConversionTrackingBody({ guides }: { guides?: React.Reac
         <Faq items={faqs} />
       </div>
     </section>
-    <section className="sec sm sand sx-next">
+    <section className="sec sand sx-next">
       <div className="wrap stack g4">
         <h2>
           {"Use your tracking data with"}

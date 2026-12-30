@@ -7,7 +7,7 @@ import Body from "@/content/privacy-policy";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Learn how DizitalGrow collects, utilizes, safeguards, and handles your data and privacy across our website, services, and free tools.",
+      "How DizitalGrow collects, uses and protects your information when you visit our website, send an enquiry or use our free tools.",
   alternates: {
     canonical: "https://dizitalgrow.in/privacy-policy",
   },
