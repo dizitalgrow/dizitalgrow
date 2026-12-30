@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { getBlogPosts, getBlogPostsCount, getAllCategories } from "@/lib/sanity";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { BlogCta, CategoryChips, FeaturedPost } from "@/components/blog/BlogBits";
+import { Pagination } from "@/components/blog/Pagination";
+import { parsePage } from "@/lib/pagination";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 
 export const revalidate = 60; // Next.js ISR: Revalidate every 60 seconds
 
+/** Cards per page. Page 1 also shows one featured guide above the cards. */
 const POSTS_PER_PAGE = 12;
 
 interface BlogPageProps {
@@ -22,7 +26,7 @@ export async function generateMetadata({
   searchParams,
 }: BlogPageProps): Promise<Metadata> {
   const resolvedParams = searchParams ? await searchParams : {};
-  const currentPage = Number(resolvedParams.page) || 1;
+  const currentPage = parsePage(resolvedParams.page);
   const baseMeta = await getDynamicPageSeo("/blog", {
     title: "Small Business Marketing & Web Guides",
     description:
@@ -43,16 +47,20 @@ export async function generateMetadata({
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {
   const resolvedParams = searchParams ? await searchParams : {};
-  const currentPage = Math.max(1, Number(resolvedParams.page) || 1);
-  const offset = (currentPage - 1) * POSTS_PER_PAGE;
+  const currentPage = parsePage(resolvedParams.page);
+  const offset = currentPage === 1 ? 0 : (currentPage - 1) * POSTS_PER_PAGE + 1;
+  const limit = currentPage === 1 ? POSTS_PER_PAGE + 1 : POSTS_PER_PAGE;
 
   const [posts, totalPosts, categories] = await Promise.all([
-    getBlogPosts({ limit: POSTS_PER_PAGE, offset }),
+    getBlogPosts({ limit, offset }),
     getBlogPostsCount(),
     getAllCategories(),
   ]);
 
-  const totalPages = Math.max(1, Math.ceil(totalPosts / POSTS_PER_PAGE));
+  const totalPages = Math.max(1, Math.ceil((totalPosts - 1) / POSTS_PER_PAGE));
+  // A count of 0 means Sanity could not be reached, so only a known count can rule a page out.
+  if (totalPosts > 0 && currentPage > totalPages) notFound();
+
   const featured = currentPage === 1 ? posts.find((p) => p.featured) || posts[0] : null;
   const listing = posts.filter((p) => p._id !== featured?._id);
 
@@ -101,7 +109,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         </section>
       )}
 
-      <section className="sec sm sand">
+      <section className="sec sm sand" id="guides">
         <div className="wrap stack g4">
           <h2>{currentPage > 1 ? `All guides, page ${currentPage}` : "Latest guides"}</h2>
           {listing.length > 0 ? (
@@ -113,20 +121,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           ) : (
             <p className="muted">New guides are on the way. Check back soon.</p>
           )}
-          {totalPages > 1 && (
-            <nav aria-label="Blog pages" className="row g2" style={{ justifyContent: "center" }}>
-              {currentPage > 1 && (
-                <Link className="btn" href={currentPage === 2 ? "/blog" : `/blog?page=${currentPage - 1}`}>
-                  Newer guides
-                </Link>
-              )}
-              {currentPage < totalPages && (
-                <Link className="btn" href={`/blog?page=${currentPage + 1}`}>
-                  Load more guides
-                </Link>
-              )}
-            </nav>
-          )}
+          <Pagination current={currentPage} total={totalPages} />
         </div>
       </section>
 
