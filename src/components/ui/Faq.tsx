@@ -8,11 +8,11 @@ export interface FaqItem {
  * The same items feed the page's FAQPage JSON-LD, so visible text and
  * structured data always match.
  */
-export function Faq({ items, firstOpen = true }: { items: FaqItem[]; firstOpen?: boolean }) {
+export function Faq({ items }: { items: FaqItem[] }) {
   return (
     <div className="faq">
       {items.map((item, index) => (
-        <details key={item.question} open={firstOpen && index === 0}>
+        <details key={item.question} open={index === 0}>
           <summary>{item.question}</summary>
           <p>{item.answer}</p>
         </details>

@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 
 /** Bento tile with a lime light that follows the pointer (React Bits SpotlightCard). */
-export function Tile({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function Tile({ children }: { children: ReactNode }) {
   return (
     <SpotlightCard
-      className={`tile ${className}`.trim()}
+      className="tile"
       spotlightColor="#D5FF40"
       intensity={0.42}
       spotlightSize={320}

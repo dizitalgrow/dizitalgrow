@@ -1,4 +1,3 @@
-import React from "react";
 import type { VideoEmbedBlock } from "@/lib/sanity";
 
 interface VideoEmbedProps {

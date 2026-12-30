@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { ExternalLink, Wrench } from "lucide-react";
 
 interface ToolsHubTabProps {

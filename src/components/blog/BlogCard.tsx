@@ -5,15 +5,13 @@ import { blogCategoryName } from "@/constants/blog-categories";
 
 interface BlogCardProps {
   post: SanityPost;
-  /** Load the image eagerly (first row above the fold). */
-  priority?: boolean;
 }
 
 /**
  * Compact blog card: image, category chip, title (2 lines) and description
  * (3 lines) with an ellipsis. The full text sits in the tooltip.
  */
-export function BlogCard({ post, priority = false }: BlogCardProps) {
+export function BlogCard({ post }: BlogCardProps) {
   const slug = post.slug?.current;
   if (!slug) return null;
 
@@ -37,7 +35,6 @@ export function BlogCard({ post, priority = false }: BlogCardProps) {
             width={800}
             height={450}
             unoptimized
-            priority={priority}
             sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px"
             // Featured images are 16:9 diagrams; show the whole graphic, never crop
             // (no hover zoom either, it would clip the first and last step).

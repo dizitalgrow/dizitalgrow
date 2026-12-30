@@ -29,8 +29,6 @@ const AUTHOR_FIELDS = `
   slug,
   designation,
   bio,
-  expertise,
-  experience,
   linkedinUrl,
   websiteUrl,
   photo {
@@ -59,11 +57,8 @@ const POST_CARD_FIELDS = `
   updatedAt,
   _createdAt,
   _updatedAt,
-  editorialStatus,
   featured,
   readingTime,
-  articleType,
-  searchIntent,
   featuredImage {
     asset,
     alt,
@@ -90,16 +85,11 @@ const POST_DETAIL_FIELDS = `
     crop
   },
   hideFromSearchEngines,
-  tableOfContentsEnabled,
   quickAnswer,
   keyTakeaways,
   faqItems,
   references,
   ctaConfiguration,
-  sourceInformation,
-  "coAuthors": coAuthors[]-> {
-    ${AUTHOR_FIELDS}
-  },
   "relatedArticles": relatedArticles[]-> {
     ${POST_CARD_FIELDS}
   }

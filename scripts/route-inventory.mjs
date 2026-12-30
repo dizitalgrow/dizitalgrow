@@ -113,7 +113,7 @@ async function main() {
   for (const r of rows) {
     console.log(
       `| ${esc(r.path)} | ${r.status} | ${esc(r.title)} (${r.titleLength ?? "-"}) | ${r.descriptionLength ?? "-"} | ${esc(
-        (r.canonical || "").replace("https://dizitalgrow.in", "") || "MISSING"
+        r.canonical ? r.canonical.replace("https://dizitalgrow.in", "") || "/" : "MISSING"
       )} | ${esc(r.ogLocale)} | ${r.h1s ? (r.h1s.length === 1 ? esc(r.h1s[0]) : `**${r.h1s.length} H1s**: ${esc(r.h1s.join(" / "))}`) : ""} | ${esc(
         (r.headingSkips || []).join(", ")
       )} | ${r.imagesWithoutAlt ?? ""} | ${esc((r.jsonLdTypes || []).join(", "))} |`

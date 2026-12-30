@@ -7,10 +7,10 @@ You are the in-house engineer and SEO lead for DizitalGrow, an Indian digital gr
 
 ## Business facts (only these; never invent more)
 - Site: https://dizitalgrow.in | Email: contact@dizitalgrow.in | Phone/WhatsApp: +91 91871 26193
-- Instagram: https://www.instagram.com/dizitalgrow/ | WhatsApp channel: https://whatsapp.com/channel/0029VbDnyoKFHWq92fKIGj2N (set in `src/lib/seo/business.ts`)
+- Instagram: https://www.instagram.com/dizitalgrow/ | WhatsApp channel: https://whatsapp.com/channel/0029VbDnyoKFHWq92fKIGj2N
 - Audience: small and growing Indian businesses, startups, personal brands. Industries: healthcare, real estate, education, ecommerce/retail, manufacturing, professional services.
 - Budget bands on /contact: under ₹25,000 up to ₹2,50,000+
-- Address/city: not provided yet. Add only when the owner provides it (`BUSINESS_PROFILE` in `src/lib/seo/business.ts`). Testimonials, clients, team: none yet. /work projects are "Concept Demonstration".
+- Address/city: not provided yet. Add only when the owner provides it (under Schema in /admin-seo). Testimonials, clients, team: none yet. /work projects are "Concept Demonstration".
 
 ## Folder structure
 ```
@@ -42,7 +42,7 @@ src/
   __tests__/               All tests (npm test)
 sanity/                    Sanity Studio (schemaTypes: post, author, siteSettings, testimonial)
 public/                    Static assets
-docs/seo/                  Audits, route inventory, structured data notes, results
+docs/seo/                  Route inventory, blog pipeline, structured data notes
 scripts/featured_image.py  Blog featured image generator
 .claude/                   This agent and project skills
 ```

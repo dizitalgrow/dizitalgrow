@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   // "In this guide": the post's H2 headings, plus sources and FAQ when present.
   // Shown on every post (the design calls for it); every post currently has
-  // tableOfContentsEnabled set to false in Sanity, so the flag is not used here.
+  // tableOfContentsEnabled set to false in Sanity, so the flag is not fetched.
   const hasSources = Boolean(post.references && post.references.length > 0);
   const hasFaqs = Boolean(post.faqItems && post.faqItems.length > 0);
   const tocItems: TocItem[] = [

@@ -107,7 +107,6 @@
 /* ---------- Labels and type helpers ---------- */
 .mono { font: 600 14px/1.45 var(--font-body), Manrope, system-ui, sans-serif; }
 .tag { display: inline-block; font: 500 15px/1.4 var(--font-body), Manrope, sans-serif; text-transform: none; letter-spacing: 0; color: #555555; max-width: 260px; }
-.ink .tag { color: #A1A1AA; }
 .hl {
   color: #050505;
   background-image: linear-gradient(transparent 86%, #5C7A00 86%, #5C7A00 97%, transparent 97%);
@@ -206,7 +205,6 @@ a.card:hover { border-color: #050505; }
   border-radius: 20px;
 }
 .panel .lbl { color: #B0B0B0; border: 0; padding: 0; }
-.big { font: 700 48px/1 var(--font-head), sans-serif; color: #D5FF40; letter-spacing: -0.02em; }
 .bar { height: 8px; background: #262626; margin: 6px 0 16px; border-radius: 99px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: #D5FF40; border-radius: 99px; transform-origin: left; }
 
@@ -444,15 +442,6 @@ a.card:hover { border-color: #050505; }
 .prose th,
 .prose td { border: 1px solid #E4E4E7; padding: 10px 12px; text-align: left; vertical-align: top; }
 .prose th { background: #F7F7F7; color: #050505; }
-.prose.drop > p:first-of-type::first-letter {
-  float: left;
-  font: 800 4.4em/0.8 var(--font-head), sans-serif;
-  margin: 0.08em 0.12em 0 0;
-  color: #050505;
-  background: #D5FF40;
-  padding: 0.1em 0.14em 0.06em;
-  border-radius: 12px;
-}
 .callout { background: #F4F4F5; border-left: 4px solid #5C7A00; padding: 20px 24px; border-radius: 0 14px 14px 0; margin: 24px 0; }
 .toc { border: 1px solid #E4E4E7; background: #FFFFFF; padding: 24px; border-radius: 14px; }
 .toc a { display: block; padding: 7px 0 7px 12px; text-decoration: none; font-size: 15px; line-height: 1.5; border-bottom: 1px solid #F4F4F5; border-left: 3px solid transparent; transition: border-color 0.2s; }
@@ -501,8 +490,6 @@ a.card:hover { border-color: #050505; }
 .side-box { border: 1px solid #E4E4E7; background: #FFFFFF; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .side-box.lime { background: #D5FF40; border-color: #D5FF40; color: #0A0A0A; }
 .side-box .t { font: 600 14px var(--font-body); color: #0A0A0A; margin: 0; }
-.labels { border: 1px solid #E4E4E7; border-radius: 14px; padding: 24px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
-.labels p { margin: 0; }
 .lbl { font: 600 13px var(--font-body), sans-serif; border: 1px solid #E4E4E7; padding: 2px 8px; border-radius: 4px; color: #0A0A0A; margin-right: 6px; }
 .box { border: 1px solid #E4E4E7; border-radius: 14px; padding: 20px 24px; margin: 24px 0; background: #FFFFFF; color: #0A0A0A; }
 .box.sand { background: #F7F7F7; }
@@ -836,9 +823,7 @@ a.card:hover { border-color: #050505; }
 }
 
 /* ---------- Page details ---------- */
-.dg ol.stack { list-style: decimal; }
 .groups { gap: clamp(64px, 8vw, 112px); }
-.sx-next .links .chip { background: transparent; }
 .links > .card > .mono.muted { color: #555555; }
 @media (min-width: 761px) {
   .links > .card > .mono.muted + h3 + .muted,
@@ -846,7 +831,6 @@ a.card:hover { border-color: #050505; }
 }
 
 .sx-tools > .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
-.sx-tools .wrap > .row { flex-direction: column; align-items: flex-start !important; }
 .sx-tools .grid4,
 .sx-tools .grid3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
 .sx-tools .card { border-color: #D4D4D8; justify-content: space-between; min-height: 132px; transition: background-color 0.2s, border-color 0.2s; }
@@ -927,8 +911,6 @@ a.card:hover { border-color: #050505; }
 .dg .stage-t { font-size: 24px; color: #FFFFFF; }
 .dg .stage-l { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; border-top: 1px solid #2A2A2A; color: #FFFFFF; font-weight: 600; text-decoration: none; }
 .dg .stage-l:hover { color: #D5FF40; }
-.sx-tools .btn,
-.sx-tools .stack > .btn { width: fit-content; }
 .sx-belief .grid2 { gap: 40px clamp(32px, 6vw, 96px); }
 /* Questions line up the same way on every page */
 @media (min-width: 900px) {

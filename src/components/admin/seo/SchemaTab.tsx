@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { Code2 } from "lucide-react";
 import type { SchemaSettings } from "@/lib/seo/seo-types";
 

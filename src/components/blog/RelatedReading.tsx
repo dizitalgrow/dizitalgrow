@@ -3,22 +3,20 @@ import { getPostsInCategories } from "@/lib/sanity";
 
 interface RelatedReadingProps {
   categories: string[];
-  limit?: number;
-  title?: string;
 }
 
 /**
  * "Guides on this topic": links from a marketing page to matching blog posts.
  * Renders nothing when no post matches.
  */
-export async function RelatedReading({ categories, limit = 2, title = "Guides on this topic" }: RelatedReadingProps) {
+export async function RelatedReading({ categories }: RelatedReadingProps) {
   if (categories.length === 0) return null;
-  const posts = await getPostsInCategories(categories, limit);
+  const posts = await getPostsInCategories(categories);
   if (posts.length === 0) return null;
 
   return (
     <>
-      <h3 style={{ marginTop: 16 }}>{title}</h3>
+      <h3 style={{ marginTop: 16 }}>Guides on this topic</h3>
       <div className="grid2">
         {posts.map((post) => (
           <Link

@@ -1,7 +1,11 @@
 "use server";
 
 import { contactSchema, type ContactFormData } from "./schemas";
-import type { ContactActionResult } from "./types";
+
+interface ContactActionResult {
+  success: boolean;
+  message: string;
+}
 
 /**
  * Server Action to validate and process a contact inquiry.
@@ -12,11 +16,9 @@ export async function submitContactEnquiry(
   const result = contactSchema.safeParse(rawInput);
 
   if (!result.success) {
-    const fieldErrors = result.error.flatten().fieldErrors;
     return {
       success: false,
       message: "Validation failed. Please check the entered fields.",
-      errors: fieldErrors,
     };
   }
 

@@ -33,8 +33,6 @@ export interface SanityAuthor {
   designation: string;
   bio: string;
   photo?: SanityImage;
-  expertise?: string[];
-  experience?: string;
   linkedinUrl?: string;
   websiteUrl?: string;
 }
@@ -152,7 +150,6 @@ export interface ArticleReference {
   title: string;
   publisher?: string;
   url: string;
-  publicationDate?: string;
   accessDate?: string;
 }
 
@@ -171,16 +168,6 @@ export interface ArticleCtaConfig {
   customButtonUrl?: string;
 }
 
-type ArticleType =
-  | "how-to"
-  | "top10-listicle"
-  | "comparison"
-  | "technical-guide"
-  | "case-study"
-  | "pricing-guide"
-  | "informational-guide"
-  | "service-focused";
-
 export interface SanityPost {
   _id: string;
   _type: "post";
@@ -193,7 +180,6 @@ export interface SanityPost {
   tags?: string[];
   author?: string;
   authorProfile?: SanityAuthor;
-  coAuthors?: SanityAuthor[];
   publishedAt?: string;
   updatedAt?: string;
   _createdAt?: string;
@@ -201,9 +187,6 @@ export interface SanityPost {
   featured?: boolean;
   readingTime?: number;
   featuredImage?: SanityImage;
-  articleType?: ArticleType;
-  searchIntent?: string;
-  editorialStatus?: string;
 }
 
 export interface SanityPostDetail extends SanityPost {
@@ -215,24 +198,18 @@ export interface SanityPostDetail extends SanityPost {
   secondaryKeywords?: string[];
   socialImage?: SanityImage;
   hideFromSearchEngines?: boolean;
-  tableOfContentsEnabled?: boolean;
   quickAnswer?: ArticleQuickAnswer;
   keyTakeaways?: string[];
   faqItems?: ArticleFaqItem[];
   references?: ArticleReference[];
   relatedArticles?: SanityPost[];
   ctaConfiguration?: ArticleCtaConfig;
-  sourceInformation?: string;
 }
 
 export interface PostsQueryParams {
   limit?: number;
   offset?: number;
   category?: string;
-  tag?: string;
-  authorSlug?: string;
-  featuredOnly?: boolean;
-  excludeSlug?: string;
 }
 
 export interface SitemapPost {

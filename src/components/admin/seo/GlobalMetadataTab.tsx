@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { Globe, Share2, SearchCheck } from "lucide-react";
 import type { GlobalMetadataSettings } from "@/lib/seo/seo-types";
 
