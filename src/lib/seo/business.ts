@@ -4,7 +4,7 @@
  * Only add a value here when the owner has confirmed it. Empty values are skipped
  * everywhere (no address -> no PostalAddress, no LocalBusiness, nothing rendered).
  */
-export interface BusinessAddress {
+interface BusinessAddress {
   streetAddress?: string;
   addressLocality: string;
   addressRegion?: string;
@@ -12,7 +12,7 @@ export interface BusinessAddress {
   addressCountry: "IN";
 }
 
-export interface BusinessProfile {
+interface BusinessProfile {
   name: string;
   email: string;
   /** E.164 format */

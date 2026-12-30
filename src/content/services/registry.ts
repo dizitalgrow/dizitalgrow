@@ -9,17 +9,16 @@ import seo_visibility, { faqs as seo_visibilityFaqs } from "./seo-visibility";
 import web_applications, { faqs as web_applicationsFaqs } from "./web-applications";
 import web_development, { faqs as web_developmentFaqs } from "./web-development";
 
-export interface SlotProps {
-  tool?: ReactNode;
+interface SlotProps {
   guides?: ReactNode;
 }
 
 export const SERVICE_BODIES: Record<string, { Body: ComponentType<SlotProps>; faqs: FaqItem[] }> = {
-  "conversion-tracking": { Body: conversion_tracking as ComponentType<SlotProps>, faqs: conversion_trackingFaqs },
-  "google-ads": { Body: google_ads as ComponentType<SlotProps>, faqs: google_adsFaqs },
-  "meta-ads": { Body: meta_ads as ComponentType<SlotProps>, faqs: meta_adsFaqs },
-  "mobile-apps": { Body: mobile_apps as ComponentType<SlotProps>, faqs: mobile_appsFaqs },
-  "seo-visibility": { Body: seo_visibility as ComponentType<SlotProps>, faqs: seo_visibilityFaqs },
-  "web-applications": { Body: web_applications as ComponentType<SlotProps>, faqs: web_applicationsFaqs },
-  "web-development": { Body: web_development as ComponentType<SlotProps>, faqs: web_developmentFaqs },
+  "conversion-tracking": { Body: conversion_tracking, faqs: conversion_trackingFaqs },
+  "google-ads": { Body: google_ads, faqs: google_adsFaqs },
+  "meta-ads": { Body: meta_ads, faqs: meta_adsFaqs },
+  "mobile-apps": { Body: mobile_apps, faqs: mobile_appsFaqs },
+  "seo-visibility": { Body: seo_visibility, faqs: seo_visibilityFaqs },
+  "web-applications": { Body: web_applications, faqs: web_applicationsFaqs },
+  "web-development": { Body: web_development, faqs: web_developmentFaqs },
 };

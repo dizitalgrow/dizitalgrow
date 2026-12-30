@@ -2,7 +2,7 @@ import Link from "next/link";
 import Magnet from "@/components/react-bits/Magnet";
 import { Dots } from "@/components/sections/Dots";
 
-export interface CtaLink {
+interface CtaLink {
   label: string;
   href: string;
 }

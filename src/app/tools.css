@@ -1,18 +1,93 @@
-/* One look for every free tool. Outside the cascade layers on purpose: the tools use
-   Tailwind utilities, and utilities would win over a layered rule. */
+/* The frame and the parts shared by the free tools. Outside the cascade layers, so it wins over design.css. */
 .tool-box { padding: clamp(18px, 3vw, 40px); border: 1px solid #D4D4D8; border-radius: 28px; background: #FFFFFF; }
-.tool-box .uppercase { text-transform: none; letter-spacing: 0; }
-.tool-box .font-mono:not(pre, code, textarea, pre *) { font-family: var(--font-body), sans-serif; }
-.tool-box :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, button) { min-height: 44px; }
-.tool-box :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) { border-radius: 10px; font-size: 16px; }
-.tool-box button { border-radius: 14px; }
-.tool-box button.btn { border-radius: 999px; }
-.tool-box .text-xs { font-size: 14px; line-height: 1.5; }
-.tool-box :is(.text-\[10px\], .text-\[11px\]) { font-size: 13px; }
-.tool-box .field .hint { font-size: 14px; color: #555555; }
-.tool-box .rounded-\[2px\]:not(input, select, textarea, button) { border-radius: 16px; }
-.tool-box .tracking-wider,
-.tool-box .tracking-widest { letter-spacing: 0; }
-.tool-box label,
-.tool-box label.font-mono { font-size: 15px; font-weight: 600; }
-.tool-box .font-display { letter-spacing: -0.03em; }
+.tool-box .calc-in,
+.tool-box .calc-out { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.tool-box .calc { grid-template-columns: minmax(0, 1fr); }
+.tool-box .field { min-width: 0; }
+.tool-box :is(.field label, .field .label, .part legend) { font-size: 15px; font-weight: 600; color: #050505; }
+.tool-box :is(.field input, .field textarea) { border-radius: 10px; }
+.tool-box [aria-invalid="true"] { border-color: #A12C2C; }
+.tool-box .hint { font-size: 14px; color: #555555; }
+.tool-box .calc-in > .btn { width: fit-content; }
+.tool-box .btn { min-height: 44px; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.check input { flex: none; width: 22px; height: 22px; accent-color: #050505; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 16px; align-items: start; }
+.part { display: grid; gap: 14px; min-width: 0; margin: 0; padding: 18px; border: 1px solid #D4D4D8; border-radius: 16px; }
+.part legend { padding: 0 8px; margin-left: -8px; }
+.part > .btn { width: fit-content; }
+
+/* Text to copy */
+.out-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.out-text { margin: 0; font: 500 17px/1.6 var(--font-body), sans-serif; color: #FFFFFF; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dg .calc-out .over { color: #D5FF40; font-weight: 700; }
+.out-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.out-list li { display: grid; gap: 10px; padding: 18px 0; border-top: 1px solid #2A2A2A; }
+.out-list .btn { min-width: 104px; }
+
+/* Previews */
+.qr { width: min(100%, 320px); padding: 8px; border-radius: 16px; background: #FFFFFF; }
+.qr svg { display: block; width: 100%; height: auto; }
+.serp { width: 100%; max-width: 640px; padding: 20px; border: 1px solid #D4D4D8; border-radius: 16px; font-family: Arial, sans-serif; }
+.serp.mobile { max-width: 380px; }
+.serp p { margin: 0; font-family: inherit; }
+.serp-site { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 1.4; color: #202124; }
+.serp-site > span { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #E8EAED; font-size: 13px; }
+.serp-site > div { min-width: 0; }
+.serp-site p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.serp-site p + p { font-size: 12px; color: #4D5156; }
+.dg .serp-title { max-width: 580px; margin-top: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 20px; line-height: 1.3; color: #1A0DAB; }
+.dg .serp-text { display: -webkit-box; margin-top: 6px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; font-size: 14px; line-height: 1.58; color: #4D5156; }
+.serp.mobile .serp-title { display: -webkit-box; white-space: normal; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.serp.mobile .serp-text { -webkit-line-clamp: 3; }
+.og { max-width: 500px; overflow: hidden; border: 1px solid #D4D4D8; border-radius: 12px; background: #F4F4F5; }
+.og-img { display: grid; place-items: center; width: 100%; aspect-ratio: 1.91; object-fit: cover; padding: 0; text-align: center; background: #E4E4E7; color: #3F3F46; }
+.og-text { display: grid; gap: 4px; padding: 14px 16px; }
+.dg .og-text p { overflow: hidden; margin: 0; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; color: #555555; }
+.dg .og-text .og-t { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 16px; font-weight: 700; color: #050505; }
+.dg .og-text .og-d { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.og.whatsapp { max-width: 340px; background: #E7F8DE; }
+.og.facebook .og-s { order: -1; text-transform: uppercase; font-size: 12px; }
+.og.linkedin { border-radius: 4px; background: #FFFFFF; }
+.og.x { border-radius: 16px; background: #FFFFFF; }
+
+/* Invoice and quotation */
+.dg .doc-t { font-size: 24px; }
+.print-doc { container-type: inline-size; display: grid; gap: 24px; padding: clamp(18px, 3vw, 36px); border: 1px solid #D4D4D8; border-radius: 16px; background: #FFFFFF; }
+.dg .print-doc p { margin: 0; font-size: 15px; line-height: 1.55; color: #3F3F46; overflow-wrap: anywhere; }
+.print-doc dl { display: grid; gap: 6px; margin: 0; font-size: 15px; }
+.print-doc dl > div { display: flex; justify-content: space-between; gap: 20px; }
+.print-doc dt { color: #555555; }
+.print-doc dd { min-width: 0; margin: 0; font-weight: 600; color: #050505; text-align: right; overflow-wrap: anywhere; }
+.doc-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
+.doc-top dl { min-width: 0; max-width: 100%; }
+.dg .print-doc .doc-h { font: 800 30px/1.1 var(--font-head), sans-serif; letter-spacing: -0.03em; color: #050505; }
+.doc-parties { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 20px; }
+.dg .print-doc .doc-l { font-size: 13px; color: #555555; }
+.dg .print-doc .doc-n { font-size: 17px; font-weight: 700; color: #050505; }
+.dg .print-doc .doc-notes { white-space: pre-wrap; }
+.doc-scroll { overflow-x: auto; }
+.print-doc table { width: 100%; border-collapse: collapse; font-size: 15px; color: #050505; }
+.print-doc :is(th, td) { padding: 10px 12px 10px 0; border-bottom: 1px solid #E4E4E7; text-align: left; vertical-align: top; }
+.print-doc th { border-color: #050505; font-size: 13px; color: #555555; white-space: nowrap; }
+.print-doc :is(th, td):first-child { min-width: 140px; overflow-wrap: anywhere; }
+.print-doc :is(th, td):last-child { padding-right: 0; text-align: right; white-space: nowrap; }
+.doc-total { width: min(100%, 320px); margin-left: auto !important; }
+.doc-total > div:last-child { margin-top: 6px; padding-top: 12px; border-top: 2px solid #050505; font-size: 20px; }
+.doc-total > div:last-child :is(dt, dd) { color: #050505; font-weight: 700; }
+
+@media (min-width: 860px) {
+  .tool-box .calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tool-box .calc-doc { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .calc-doc > .stack { position: sticky; top: 100px; align-self: start; }
+}
+
+/* Printing an invoice or quotation: only the document, starting at the top of the page. */
+@media print {
+  @page { margin: 14mm; }
+  body:has(.print-doc) :not(:has(.print-doc), .print-doc, .print-doc *) { display: none !important; }
+  body:has(.print-doc) :has(.print-doc) { display: block !important; position: static !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+  .print-doc { padding: 0; border: 0; border-radius: 0; }
+  .doc-scroll { overflow: visible; }
+  .print-doc :is(tr, .doc-total, .doc-parties) { break-inside: avoid; }
+}

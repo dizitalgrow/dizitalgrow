@@ -59,6 +59,7 @@ export function calculateEmi(principal: number, yearlyRate: number, months: numb
   const r = clean(yearlyRate) / 1200;
   if (p === 0 || n === 0) return { emi: 0, total: 0, interest: 0 };
   const growth = Math.pow(1 + r, n);
-  const emi = r === 0 ? p / n : (p * r * growth) / (growth - 1);
+  // Over a very long term the growth passes what a number can hold; the EMI is then just the interest.
+  const emi = r === 0 ? p / n : Number.isFinite(growth) ? (p * r * growth) / (growth - 1) : p * r;
   return { emi, total: emi * n, interest: emi * n - p };
 }

@@ -1,11 +1,11 @@
-export interface SanityImageAsset {
+interface SanityImageAsset {
   _ref?: string;
   _id?: string;
   _type?: string;
   url?: string;
 }
 
-export interface SanityImage {
+interface SanityImage {
   asset?: SanityImageAsset;
   alt?: string;
   caption?: string;
@@ -39,7 +39,7 @@ export interface SanityAuthor {
   websiteUrl?: string;
 }
 
-export interface ComparisonTableRow {
+interface ComparisonTableRow {
   _key?: string;
   cells: string[];
 }
@@ -83,7 +83,7 @@ export interface ProsAndConsBlock {
   cons: string[];
 }
 
-export interface StepItem {
+interface StepItem {
   _key?: string;
   stepNumber?: number;
   title: string;
@@ -112,27 +112,6 @@ export interface CodeBlockItem {
   language: string;
   filename?: string;
   code: string;
-}
-
-export interface CtaBannerBlock {
-  _type: "ctaBanner";
-  _key?: string;
-  headline: string;
-  description?: string;
-  buttonLabel?: string;
-  buttonUrl?: string;
-  targetService?: string;
-}
-
-export interface FaqBlockItem {
-  _type: "faqBlock";
-  _key?: string;
-  heading?: string;
-  items: Array<{
-    _key?: string;
-    question: string;
-    answer: string;
-  }>;
 }
 
 export interface VideoEmbedBlock {
@@ -192,7 +171,7 @@ export interface ArticleCtaConfig {
   customButtonUrl?: string;
 }
 
-export type ArticleType =
+type ArticleType =
   | "how-to"
   | "top10-listicle"
   | "comparison"
@@ -246,76 +225,6 @@ export interface SanityPostDetail extends SanityPost {
   sourceInformation?: string;
 }
 
-export interface NavDropdownItem {
-  label: string;
-  url: string;
-  description?: string;
-  openInNewTab?: boolean;
-}
-
-export interface NavItemConfig {
-  label: string;
-  url: string;
-  openInNewTab?: boolean;
-  children?: NavDropdownItem[];
-}
-
-export interface FooterLinkItem {
-  label: string;
-  url: string;
-  openInNewTab?: boolean;
-}
-
-export interface FooterColumnConfig {
-  heading: string;
-  links: FooterLinkItem[];
-}
-
-export interface SocialLinkConfig {
-  platform: string;
-  url: string;
-  label?: string;
-}
-
-export interface LegalLinkConfig {
-  label: string;
-  url: string;
-  openInNewTab?: boolean;
-}
-
-export interface SanitySiteSettings {
-  _id?: string;
-  _type?: "siteSettings";
-  showTopStrip?: boolean;
-  topStripAnnouncement?: string;
-  topStripEmail?: string;
-  topStripButtonLabel?: string;
-  topStripButtonUrl?: string;
-  navbarLogo?: SanityImage;
-  navbarLogoAlt?: string;
-  textLogo?: string;
-  navLinks?: NavItemConfig[];
-  primaryCtaLabel?: string;
-  primaryCtaUrl?: string;
-  secondaryCtaLabel?: string;
-  secondaryCtaUrl?: string;
-  footerLogo?: SanityImage;
-  footerDescription?: string;
-  footerContactEmail?: string;
-  whatsappChannelUrl?: string;
-  whatsappNumber?: string;
-  footerColumns?: FooterColumnConfig[];
-  footerCtaHeading?: string;
-  footerCtaButtonLabel?: string;
-  footerCtaButtonUrl?: string;
-  socialLinks?: SocialLinkConfig[];
-  copyrightText?: string;
-  legalLinks?: LegalLinkConfig[];
-  defaultSeoTitle?: string;
-  defaultMetaDescription?: string;
-  defaultSocialImage?: SanityImage;
-}
-
 export interface PostsQueryParams {
   limit?: number;
   offset?: number;
@@ -332,16 +241,4 @@ export interface SitemapPost {
   publishedAt?: string;
   updatedAt?: string;
   _updatedAt?: string;
-}
-
-export interface SanityTestimonial {
-  _id: string;
-  quote: string;
-  clientName: string;
-  clientRole?: string;
-  company?: string;
-  city?: string;
-  service?: string;
-  result?: string;
-  photo?: SanityImage;
 }

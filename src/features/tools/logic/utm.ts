@@ -1,4 +1,4 @@
-export interface UtmParameters {
+interface UtmParameters {
   source: string;
   medium: string;
   campaign: string;
@@ -6,36 +6,24 @@ export interface UtmParameters {
   term?: string;
 }
 
-export function buildUtmUrl(baseUrl: string, params: UtmParameters): string {
-  if (!baseUrl || typeof baseUrl !== "string") return "";
+/** Lowercase with hyphens, because GA4 counts "Email" and "email" as two sources. */
+const tidy = (value: string) => value.trim().toLowerCase().replace(/\s+/g, "-");
 
-  let cleanedUrl = baseUrl.trim();
-  if (!/^https?:\/\//i.test(cleanedUrl)) {
-    cleanedUrl = `https://${cleanedUrl}`;
-  }
+/** Null when the address isn't a web page. An empty field also clears an old tag from the pasted link. */
+export function buildUtmUrl(baseUrl: string, params: UtmParameters): string | null {
+  const typed = baseUrl.trim();
+  if (!typed || /\s/.test(typed)) return null;
 
   try {
-    const url = new URL(cleanedUrl);
-
-    if (params.source?.trim()) {
-      url.searchParams.set("utm_source", params.source.trim().toLowerCase().replace(/\s+/g, "-"));
+    const url = new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(typed) ? typed : `https://${typed}`);
+    if (!/^https?:$/.test(url.protocol) || !/\.|^localhost$/.test(url.hostname)) return null;
+    for (const key of ["source", "medium", "campaign", "term", "content"] as const) {
+      const value = tidy(params[key] ?? "");
+      if (value) url.searchParams.set(`utm_${key}`, value);
+      else url.searchParams.delete(`utm_${key}`);
     }
-    if (params.medium?.trim()) {
-      url.searchParams.set("utm_medium", params.medium.trim().toLowerCase().replace(/\s+/g, "-"));
-    }
-    if (params.campaign?.trim()) {
-      url.searchParams.set("utm_campaign", params.campaign.trim().toLowerCase().replace(/\s+/g, "-"));
-    }
-    if (params.content?.trim()) {
-      url.searchParams.set("utm_content", params.content.trim().toLowerCase().replace(/\s+/g, "-"));
-    }
-    if (params.term?.trim()) {
-      url.searchParams.set("utm_term", params.term.trim().toLowerCase().replace(/\s+/g, "-"));
-    }
-
     return url.toString();
   } catch {
-    return "";
+    return null;
   }
 }
-

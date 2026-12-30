@@ -11,7 +11,7 @@
  * - only redirect to a page that answers the same need; otherwise leave the 404
  */
 
-export const SITE_HOST = "dizitalgrow.in";
+const SITE_HOST = "dizitalgrow.in";
 export const WWW_HOST = `www.${SITE_HOST}`;
 
 export const REDIRECTS: Record<string, string> = {

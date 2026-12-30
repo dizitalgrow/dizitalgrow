@@ -56,19 +56,14 @@ You are working on the **DizitalGrow** web application. Follow these mandatory e
 
 ## 7. Custom Hooks & State Management Standards
 - **Check existing hooks in `@/hooks` before creating new ones.**
-  - `useModal(initialOpen)`: For modal, dialog, and full-screen overlay state (`isOpen`, `open`, `close`, `toggle`).
-  - `useToggle(initialValue)`: For boolean switches requiring explicit `setOn`, `setOff`, and `toggle`.
-  - `useDisclosure(defaultIsOpen)`: For collapsible drawers, expandable menus, and popovers.
-  - `useAccordion(initialIndex)`: For single-item accordion expansion and toggle logic.
   - `useEventListener(event, handler, element?, options?)`: For SSR-guarded, ref-stabilized window/document/element event listeners.
   - `useOutsideClick(ref, handler, enabled?)`: For outside-click dismissals on menus and popovers.
   - `useScrollLock(isLocked)`: For locking `document.body` scroll when overlays/drawers are open, with automatic restoration on close/unmount.
   - `useScrolled(threshold)`: For passive, SSR-safe detection of page scroll beyond a given pixel threshold.
-  - `useDebounce(value, delay)`: For debouncing search queries and high-frequency user inputs.
 
 ## 8. Boolean State Management Rules
 - Use simple `useState(false)` for strictly local, isolated boolean flags.
-- Use `useModal` or `useDisclosure` when open/close/toggle semantics are repeated.
+- When the same open/close logic is needed in a second place, move it into a hook in `@/hooks`.
 - Derive state wherever possible instead of syncing redundant boolean variables.
 - Use descriptive boolean names prefixed with `is`, `has`, or `can` (`isOpen`, `isLoading`, `hasError`).
 - Keep UI interaction state local to the component that owns the interaction. Never use global stores for local modals or dropdowns unless genuine cross-route coordination is required.
@@ -85,14 +80,18 @@ You are working on the **DizitalGrow** web application. Follow these mandatory e
   - `src/app/`: Route handlers, layouts, error boundaries, metadata, and page entrypoints.
   - `src/components/ui/`: Presentation primitives, buttons, cards, motion wrappers.
   - `src/components/layout/`: Global layout components (`Header.tsx`, `Footer.tsx`).
-  - `src/features/<feature>/`: Feature-specific slices (`contact`, `home`) containing isolated components, actions, schemas, and types.
+  - `src/content/`: Page bodies and copy, one file per page (`services`, `solutions`, `industries`, `tools`).
+  - `src/features/<feature>/`: Feature-specific slices (`contact`, `home`, `tools`) containing isolated components, actions, schemas, and types.
+    - `src/features/tools/`: `tools/` has one component per tool, `ui/` the shared fields, results, copy buttons and print view, `logic/` the sums and text rules without React. Add a new tool to `ToolRenderer.tsx`. Build it from `ui/`, never with its own inputs.
   - `src/hooks/`: Shared, reusable React hooks.
   - `src/constants/`: Configuration constants, navigation items, site copy.
-  - `src/lib/`: External SDK clients (Sanity, EmailJS, Query Client) and pure utility helpers.
-- Keep pure utilities in `src/lib/utils.ts` independent of React.
+  - `src/lib/`: External SDK clients (Sanity, EmailJS), SEO helpers and pure utilities.
+  - `src/__tests__/`: All tests, with tool tests in `tools/`. Run them with `npm test`.
+- Keep pure utilities in `src/lib/` independent of React.
 - Avoid circular dependencies and unnecessary barrel abstractions.
 
 ## 11. Verification & Testing Commands
 - Prior to completing any coding task:
   1. `npm run lint` — Must exit with code 0 and zero ESLint errors/warnings.
   2. `npm run build` — Must compile static routes and TypeScript cleanly with exit code 0.
+  3. `npm test` — Must pass.

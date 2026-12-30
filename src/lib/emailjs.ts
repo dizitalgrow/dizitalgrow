@@ -1,6 +1,6 @@
 import emailjs from "@emailjs/browser";
 
-export interface ContactEmailPayload {
+interface ContactEmailPayload {
   name: string;
   email: string;
   phoneOrWhatsApp: string;
@@ -10,21 +10,12 @@ export interface ContactEmailPayload {
   budget?: string;
 }
 
-export const EMAILJS_SERVICE_ID =
+const EMAILJS_SERVICE_ID =
   process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "";
-export const EMAILJS_PUBLIC_KEY =
+const EMAILJS_PUBLIC_KEY =
   process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "";
-export const EMAILJS_TEMPLATE_ID =
+const EMAILJS_TEMPLATE_ID =
   process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "";
-
-/**
- * Checks if EmailJS is properly configured via environment variables.
- */
-export function isEmailJSConfigured(): boolean {
-  return Boolean(
-    EMAILJS_SERVICE_ID && EMAILJS_PUBLIC_KEY && EMAILJS_TEMPLATE_ID
-  );
-}
 
 /**
  * Sends a contact inquiry email via EmailJS browser SDK.

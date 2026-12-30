@@ -8,8 +8,9 @@ function getAdminEmail(): string {
   return (process.env.ADMIN_EMAIL || "contact@dizitalgrow.in").trim().toLowerCase();
 }
 
+/** Set in the hosting environment only. Without it nobody can sign in. */
 function getAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD || "Esw@r@i@hS@njeev1093";
+  return process.env.ADMIN_PASSWORD || "";
 }
 
 function getSessionSecret(): string {
@@ -36,7 +37,12 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
+export function isAdminConfigured(): boolean {
+  return getAdminPassword() !== "";
+}
+
 export function verifyAdminCredentials(email: string, password: string): boolean {
+  if (!isAdminConfigured()) return false;
   const normalizedEmail = email.trim().toLowerCase();
   return (
     safeEqual(normalizedEmail, getAdminEmail()) &&
@@ -51,8 +57,9 @@ export function createSessionToken(email: string): string {
   return `${payload}.${sig}`;
 }
 
-export function verifySessionToken(token: string | undefined | null): { email: string } | null {
-  if (!token || !token.includes(".")) return null;
+function verifySessionToken(token: string | undefined | null): { email: string } | null {
+  // Without a password the signing key could be worked out from this file.
+  if (!isAdminConfigured() || !token || !token.includes(".")) return null;
   const [payload, sig] = token.split(".");
   if (!payload || !sig) return null;
 

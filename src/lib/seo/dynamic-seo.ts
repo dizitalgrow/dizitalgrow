@@ -128,7 +128,7 @@ export function buildLlmsFullTxt(settings: SeoSettings): string {
   return `${base}\n${servicesSection}\n${faqSection}\n`;
 }
 
-export interface SaveSeoResult {
+interface SaveSeoResult {
   settings: SeoSettings;
   storage: "sanity" | "filesystem" | "tmp";
 }
@@ -168,7 +168,7 @@ export async function saveDynamicSeoSettings(
   }
 }
 
-export interface PageSeoFallback {
+interface PageSeoFallback {
   title: string;
   description: string;
   path: string;

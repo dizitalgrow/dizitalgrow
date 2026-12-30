@@ -1,56 +1,31 @@
-export interface PercentageCalculationResult {
-  answer: number | string;
-  explanation: string;
+import { formatNumber } from "./format.ts";
+
+/** answer is null when the sum has no answer (dividing by zero). */
+interface PercentageResult {
+  answer: string | null;
   summary: string;
+  formula: string;
 }
 
-export function calculatePercentageOf(
-  percent: number,
-  baseValue: number
-): PercentageCalculationResult {
-  const safePercent = isNaN(percent) ? 0 : percent;
-  const safeBase = isNaN(baseValue) ? 0 : baseValue;
-  const val = (safePercent / 100) * safeBase;
-  const rounded = Number(val.toFixed(2));
+export function calculatePercentageOf(percent: number, base: number): PercentageResult {
+  const answer = formatNumber((percent / 100) * base);
+  return { answer, summary: `${formatNumber(percent)}% of ${formatNumber(base)} is ${answer}`, formula: `${percent} ÷ 100 × ${base}` };
+}
 
+export function calculateWhatPercentIs(part: number, whole: number): PercentageResult {
+  if (whole === 0) return { answer: null, summary: "The total can't be 0.", formula: "part ÷ total × 100" };
+  const answer = `${formatNumber((part / whole) * 100)}%`;
+  return { answer, summary: `${formatNumber(part)} is ${answer} of ${formatNumber(whole)}`, formula: `${part} ÷ ${whole} × 100` };
+}
+
+export function calculatePercentageChange(from: number, to: number): PercentageResult {
+  if (from === 0) return { answer: null, summary: "A change from 0 has no percentage.", formula: "(new − old) ÷ old × 100" };
+  const change = ((to - from) / Math.abs(from)) * 100;
+  const size = `${formatNumber(Math.abs(change))}%`;
+  const direction = change > 0 ? "increase" : "decrease";
   return {
-    answer: rounded,
-    explanation: `(${safePercent} ÷ 100) × ${safeBase} = ${val.toFixed(2)}`,
-    summary: `${safePercent}% of ${safeBase.toLocaleString("en-IN")} is ${rounded.toLocaleString("en-IN")}`,
+    answer: `${change > 0 ? "+" : change < 0 ? "−" : ""}${size}`,
+    summary: change === 0 ? "No change." : `From ${formatNumber(from)} to ${formatNumber(to)} is a ${size} ${direction}.`,
+    formula: `(${to} − ${from}) ÷ ${Math.abs(from)} × 100`,
   };
 }
-
-export function calculateWhatPercentIs(
-  part: number,
-  whole: number
-): PercentageCalculationResult {
-  const safePart = isNaN(part) ? 0 : part;
-  const safeWhole = isNaN(whole) ? 0 : whole;
-  const val = safeWhole !== 0 ? (safePart / safeWhole) * 100 : 0;
-  const formattedPercent = `${val.toFixed(2)}%`;
-
-  return {
-    answer: formattedPercent,
-    explanation: `(${safePart} ÷ ${safeWhole}) × 100 = ${formattedPercent}`,
-    summary: `${safePart.toLocaleString("en-IN")} is ${formattedPercent} of ${safeWhole.toLocaleString("en-IN")}`,
-  };
-}
-
-export function calculatePercentageChange(
-  fromValue: number,
-  toValue: number
-): PercentageCalculationResult {
-  const safeFrom = isNaN(fromValue) ? 0 : fromValue;
-  const safeTo = isNaN(toValue) ? 0 : toValue;
-  const diff = safeTo - safeFrom;
-  const percentChange = safeFrom !== 0 ? (diff / Math.abs(safeFrom)) * 100 : 0;
-  const isIncrease = percentChange >= 0;
-  const formattedPercent = `${isIncrease ? "+" : ""}${percentChange.toFixed(2)}%`;
-
-  return {
-    answer: formattedPercent,
-    explanation: `((${safeTo} - ${safeFrom}) ÷ ${Math.abs(safeFrom)}) × 100 = ${percentChange.toFixed(2)}%`,
-    summary: `From ${safeFrom.toLocaleString("en-IN")} to ${safeTo.toLocaleString("en-IN")} represents a ${Math.abs(percentChange).toFixed(2)}% ${isIncrease ? "increase" : "decrease"}.`,
-  };
-}
-

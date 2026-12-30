@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDynamicPageSeo } from "@/lib/seo/dynamic-seo";
 import { TOOLS_DATA } from "@/constants/tools-data";
-import { ToolRenderer } from "@/features/tools/components/ToolRenderer";
+import { ToolRenderer } from "@/features/tools/ToolRenderer";
 import { TOOL_PAGES } from "@/content/tools/pages";
 import { ToolPage } from "@/content/tools/ToolPage";
 import { JsonLd } from "@/components/seo/JsonLd";

@@ -52,3 +52,6 @@ screenshots_local/
 .claude/skills/taste-copywriting/
 .taste-skill/
 skills-lock.json
+
+# SEO settings saved by the local admin
+/data/

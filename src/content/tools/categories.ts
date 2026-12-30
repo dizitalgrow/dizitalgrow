@@ -1,6 +1,6 @@
 // Names and one-line summaries for the tool groups on /tools, and for the cards that link to each tool.
 
-export interface ToolCategoryContent {
+interface ToolCategoryContent {
   name: string;
   /** One line for the tools directory. */
   short: string;

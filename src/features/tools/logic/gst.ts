@@ -1,45 +1,20 @@
-export interface GstCalculationResult {
-  netAmount: number;
-  totalGst: number;
-  grossAmount: number;
-  cgstAmount: number;
-  sgstAmount: number;
-  igstAmount: number;
-}
+import { roundPaise } from "./format.ts";
 
-export function calculateGst(
-  amount: number,
-  calculationType: "exclusive" | "inclusive",
-  gstRate: number
-): GstCalculationResult {
-  const safeAmount = Math.max(0, isNaN(amount) ? 0 : amount);
-  const safeRate = Math.max(0, isNaN(gstRate) ? 0 : gstRate);
+/** Works to the paisa. "exclusive" adds GST to the amount, "inclusive" takes it out. */
+export function calculateGst(amount: number, calculationType: "exclusive" | "inclusive", gstRate: number) {
+  const safeAmount = Number.isFinite(amount) ? Math.max(0, amount) : 0;
+  const safeRate = Number.isFinite(gstRate) ? Math.max(0, gstRate) : 0;
 
-  let netAmount = 0;
-  let totalGst = 0;
-  let grossAmount = 0;
-
-  if (calculationType === "exclusive") {
-    netAmount = safeAmount;
-    totalGst = Math.round(safeAmount * (safeRate / 100));
-    grossAmount = netAmount + totalGst;
-  } else {
-    grossAmount = safeAmount;
-    netAmount = Math.round(safeAmount / (1 + safeRate / 100));
-    totalGst = grossAmount - netAmount;
-  }
-
-  const cgstAmount = Math.round(totalGst / 2);
-  const sgstAmount = totalGst - cgstAmount;
-  const igstAmount = totalGst;
+  const netAmount = calculationType === "exclusive" ? safeAmount : roundPaise(safeAmount / (1 + safeRate / 100));
+  const totalGst = calculationType === "exclusive" ? roundPaise((safeAmount * safeRate) / 100) : roundPaise(safeAmount - netAmount);
+  const cgstAmount = roundPaise(totalGst / 2);
 
   return {
     netAmount,
     totalGst,
-    grossAmount,
+    grossAmount: roundPaise(netAmount + totalGst),
     cgstAmount,
-    sgstAmount,
-    igstAmount,
+    sgstAmount: roundPaise(totalGst - cgstAmount),
+    igstAmount: totalGst,
   };
 }
-

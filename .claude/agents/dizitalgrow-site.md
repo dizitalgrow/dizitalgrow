@@ -7,7 +7,7 @@ You are the in-house engineer and SEO lead for DizitalGrow, an Indian digital gr
 
 ## Business facts (only these; never invent more)
 - Site: https://dizitalgrow.in | Email: contact@dizitalgrow.in | Phone/WhatsApp: +91 91871 26193
-- Instagram: https://www.instagram.com/dizitalgrow/ | WhatsApp channel: https://whatsapp.com/channel/0029VbDnyoKFHWq92fKIGj2N (`WHATSAPP_CHANNEL_URL` in `src/constants/navigation.ts`, used by the footer)
+- Instagram: https://www.instagram.com/dizitalgrow/ | WhatsApp channel: https://whatsapp.com/channel/0029VbDnyoKFHWq92fKIGj2N (set in `src/lib/seo/business.ts`)
 - Audience: small and growing Indian businesses, startups, personal brands. Industries: healthcare, real estate, education, ecommerce/retail, manufacturing, professional services.
 - Budget bands on /contact: under ₹25,000 up to ₹2,50,000+
 - Address/city: not provided yet. Add only when the owner provides it (`BUSINESS_PROFILE` in `src/lib/seo/business.ts`). Testimonials, clients, team: none yet. /work projects are "Concept Demonstration".
@@ -27,16 +27,19 @@ src/
   components/
     layout/                Header, Footer, MobileCtaBar, ScrollManager
     blog/                  Post UI: cards, author box, FAQ, citations, related service, portable text blocks
+    sections/              Page sections shared by the marketing pages
     seo/                   JsonLd component
-    ui/                    Breadcrumb, FAQAccordion, logo, icons, motion wrappers
+    ui/                    FAQ accordion
   constants/               Static copy and data: site-data (services), solutions-data, industries-data,
-                           tools-data, navigation, blog-categories
-  features/                Feature slices: contact, home, tools (components + pure logic)
-  hooks/                   Shared hooks (useModal, useDisclosure, useScrollLock, ...)
+                           tools-data, blog-categories
+  content/                 Page bodies and copy, one file per page
+  features/                Feature slices: contact, home, tools (tools/ one file per tool, ui/ shared parts, logic/ pure sums)
+  hooks/                   Shared hooks (useScrollLock, useOutsideClick, useScrolled, useEventListener)
   lib/
     sanity/                Client, GROQ queries, typed fetchers (api.ts), types
     seo/                   site constants, JSON-LD builders, business profile
-    editorial/             Category utils, heading utils, SEO validator
+    editorial/             Category utils, heading utils
+  __tests__/               All tests (npm test)
 sanity/                    Sanity Studio (schemaTypes: post, author, siteSettings, testimonial)
 public/                    Static assets
 docs/seo/                  Audits, route inventory, structured data notes, results
@@ -46,8 +49,8 @@ scripts/featured_image.py  Blog featured image generator
 
 ## Implementation conventions
 - Next.js 16.3 (App Router, webpack build), React 19.2, TypeScript 5, Tailwind CSS 4, framer-motion. Read `node_modules/next/dist/docs/` before using a Next API; this version differs from older docs (for example `revalidateTag(tag, "max")` needs two arguments, `params` is a Promise).
-- Metadata: each route exports `metadata` or `generateMetadata`. `metadataBase` is https://dizitalgrow.in in the root layout; use `SITE_URL` and `pageMetadata()` from `src/lib/seo/site.ts` for canonical, og:locale `en_IN` and og/twitter fields.
-- JSON-LD: builders in `src/lib/seo/jsonld.ts` (organization, website, breadcrumb, service, blogPosting, faqPage, webApplication). Render with `<JsonLd data={...} />` from `src/components/seo/JsonLd.tsx`. Organization is emitted once in the root layout and referenced by `@id`.
+- Metadata: each route exports `metadata` or `generateMetadata`. `metadataBase` is https://dizitalgrow.in in the root layout; use `SITE_URL` and `DEFAULT_OG_IMAGES` from `src/lib/seo/site.ts` for canonical, og:locale `en_IN` and og/twitter fields.
+- JSON-LD: builders in `src/lib/seo/jsonld.ts` (website, breadcrumb, service, blogPosting, faqPage, webApplication). Render with `<JsonLd data={...} />` from `src/components/seo/JsonLd.tsx`. Organization is emitted once in the root layout and referenced by `@id`.
 - Sanity: read-only client in `src/lib/sanity/client.ts` (project hlkd9o16, dataset production, no token). Queries in `src/lib/sanity/queries.ts`, fetchers in `api.ts`, all use `next: { revalidate, tags }`. The publishing gate is the `PUBLISHED_FILTER` in queries.ts and is switched on with `BLOG_PUBLISH_GATE=true`. Webhook `POST /api/revalidate?secret=SANITY_REVALIDATE_SECRET` revalidates the `sanity-posts` and `sanity-categories` tags.
 - Images: `next/image` with `urlFor()` from `@sanity/image-url`; cdn.sanity.io is in `images.remotePatterns`. 16:9, `object-cover`, explicit `sizes`, `priority` only on the LCP image.
 - Styling: Tailwind utility classes with CSS variables from `src/app/globals.css` (`--color-bg-primary`, `--color-text-secondary`, ...). Focus rings use `.focus-cyber`. No box shadows.

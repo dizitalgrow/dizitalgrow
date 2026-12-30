@@ -13,7 +13,7 @@ interface InternalLinksPillarsProps {
 }
 
 // Map categories to relevant service pillars, solution hubs, and tools
-export function getContextualInternalLinks(category = "", tags: string[] = []): InternalLinkItem[] {
+function getContextualInternalLinks(category = "", tags: string[] = []): InternalLinkItem[] {
   const cat = category.toLowerCase();
   const tagList = tags.map((t) => t.toLowerCase());
 

@@ -21,7 +21,7 @@ interface PortableTextRendererProps {
   value?: PortableTextBlock[];
 }
 
-export const portableTextComponents: PortableTextComponents = {
+const portableTextComponents: PortableTextComponents = {
   block: {
     normal: ({ children }) => <p>{children}</p>,
     h2: ({ value, children }) => {

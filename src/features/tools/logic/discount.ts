@@ -1,4 +1,4 @@
-export interface DiscountCalculationResult {
+interface DiscountCalculationResult {
   primarySavings: number;
   discountedPrice: number;
   couponSavings: number;

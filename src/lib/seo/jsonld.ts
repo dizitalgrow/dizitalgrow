@@ -5,14 +5,13 @@
  * other nodes reference it with { "@id": ORGANIZATION_ID } instead of repeating it.
  * Never add Review / AggregateRating without real, verifiable data.
  */
-import { BUSINESS_PROFILE } from "./business";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "./site";
 
 export type JsonLdNode = Record<string, unknown>;
 
-export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
-export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const LOGO_URL = `${SITE_URL}/android-chrome-512x512.png`;
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const LOGO_URL = `${SITE_URL}/android-chrome-512x512.png`;
 
 const orgRef = { "@id": ORGANIZATION_ID };
 
@@ -29,40 +28,6 @@ function compact<T extends JsonLdNode>(node: T): T {
   ) as T;
 }
 
-export function organizationJsonLd(): JsonLdNode {
-  const b = BUSINESS_PROFILE;
-  const address = b.address
-    ? compact({ "@type": "PostalAddress", ...b.address } as JsonLdNode)
-    : undefined;
-
-  return withContext(
-    compact({
-      "@type": "ProfessionalService",
-      "@id": ORGANIZATION_ID,
-      name: b.name,
-      url: SITE_URL,
-      logo: { "@type": "ImageObject", url: LOGO_URL },
-      image: LOGO_URL,
-      email: b.email,
-      telephone: b.telephone,
-      description:
-        "Websites, web and mobile apps, Meta Ads, Google Ads, SEO and server-side conversion tracking for growing Indian businesses.",
-      areaServed: { "@type": "Country", name: "India" },
-      address,
-      openingHours: b.openingHours,
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "sales",
-        email: b.email,
-        telephone: b.telephone,
-        areaServed: "IN",
-        availableLanguage: ["en", "hi"],
-      },
-      sameAs: [b.instagramUrl, b.whatsappChannelUrl, b.googleBusinessProfileUrl].filter(Boolean),
-    })
-  );
-}
-
 export function websiteJsonLd(): JsonLdNode {
   return withContext({
     "@type": "WebSite",
@@ -74,7 +39,7 @@ export function websiteJsonLd(): JsonLdNode {
   });
 }
 
-export interface BreadcrumbItem {
+interface BreadcrumbItem {
   name: string;
   /** Site path or absolute URL. The last item may omit it (current page). */
   path?: string;
@@ -116,7 +81,7 @@ export function serviceJsonLd(input: {
   );
 }
 
-export interface FaqEntry {
+interface FaqEntry {
   question: string;
   answer: string;
 }
@@ -181,7 +146,7 @@ export function webApplicationJsonLd(input: {
   );
 }
 
-export interface BlogPostingAuthor {
+interface BlogPostingAuthor {
   name: string;
   /** Present only when a real author document exists. */
   isPerson: boolean;

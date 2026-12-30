@@ -78,7 +78,7 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
     ],
     lead: "Turn your story, wins and next step into an About section people actually read.",
     steps: [
-      "Answer three prompts",
+      "Answer five short prompts",
       "Review the draft",
       "Copy it to LinkedIn"
     ],
@@ -191,8 +191,8 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
     lead: "Plan each project as a story: the problem, your approach and the result.",
     steps: [
       "Fill in each section",
-      "Reorder if needed",
-      "Export the outline"
+      "Check the outline",
+      "Copy it as Markdown"
     ],
     detail: [
       {
@@ -367,7 +367,7 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
     steps: [
       "Add both parties' details",
       "Add line items and tax",
-      "Download or print as PDF"
+      "Print it or save as PDF"
     ],
     detail: [
       {
@@ -425,7 +425,7 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
     steps: [
       "List phases and items",
       "Set validity and payment terms",
-      "Download as PDF"
+      "Print it or save as PDF"
     ],
     detail: [
       {
@@ -483,7 +483,7 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
     steps: [
       "Enter keyword and brand",
       "Pick a suggestion",
-      "Check the pixel bar is green"
+      "Check that it fits"
     ],
     detail: [
       {
@@ -831,7 +831,7 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
     lead: "Keep paragraph spacing in your captions so they don't turn into one wall of text.",
     steps: [
       "Paste your caption",
-      "Click format",
+      "Check the character count",
       "Copy and paste into Instagram"
     ],
     detail: [
@@ -886,7 +886,7 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
     lead: "Write a full description with summary, chapters and links that helps search and sends viewers to your site.",
     steps: [
       "Add summary and chapters",
-      "Add links and tags",
+      "Add links and hashtags",
       "Copy into YouTube"
     ],
     detail: [
@@ -940,9 +940,9 @@ export const TOOL_PAGES: Record<string, ToolPageContent> = {
     ],
     lead: "Get a balanced 7-day plan: teaching posts, proof, behind-the-scenes and offers.",
     steps: [
-      "Enter niche and goal",
-      "Generate the week",
-      "Copy or export"
+      "Say what you sell and who buys it",
+      "Pick a platform and goal",
+      "Copy the week"
     ],
     detail: [
       {

@@ -5,7 +5,7 @@ import { canonicalCategoryName, normalizeCategories } from "@/lib/editorial/cate
  * sanity/schemaTypes/post.ts. The site matches categories case-insensitively,
  * so legacy case variants in Sanity still land on the right category page.
  */
-export const BLOG_CATEGORIES = [
+const BLOG_CATEGORIES = [
   "Web Development",
   "Mobile & Web Apps",
   "Meta Ads and Conversions API Tracking",
@@ -14,8 +14,6 @@ export const BLOG_CATEGORIES = [
   "AI Tools and Automation for Business",
   "AI & Digital Marketing",
 ] as const;
-
-export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
 
 /** Merge case variants of categories, using the fixed list's spelling. */
 export function normalizeBlogCategories(categories: unknown[]): string[] {
@@ -27,14 +25,14 @@ export function blogCategoryName(category?: string): string | undefined {
   return canonicalCategoryName(category, BLOG_CATEGORIES);
 }
 
-export interface RelatedServiceLink {
+interface RelatedServiceLink {
   label: string;
   href: string;
   description: string;
 }
 
 /** Category -> service pages for the "Related service" block on posts. */
-export const CATEGORY_SERVICE_LINKS: Record<string, RelatedServiceLink[]> = {
+const CATEGORY_SERVICE_LINKS: Record<string, RelatedServiceLink[]> = {
   "web development": [
     {
       label: "Website Development",
@@ -130,22 +128,4 @@ export const SERVICE_READING: Record<string, string[]> = {
   "google-ads": [C.google],
   "seo-visibility": [C.seo],
   "conversion-tracking": [C.google, C.meta],
-};
-
-export const SOLUTION_READING: Record<string, string[]> = {
-  "saas-development": [C.apps, C.ai],
-  "landing-pages": [C.google, C.meta],
-  "ecommerce-websites": [C.web, C.meta],
-};
-export const SOLUTION_READING_DEFAULT = [C.web, C.seo];
-
-export const INDUSTRY_READING_DEFAULT = [C.seo, C.web, C.growth];
-
-/** Tool category -> reading. Career tools get none (they link to career tools and /blog instead). */
-export const TOOL_CATEGORY_READING: Record<string, string[]> = {
-  "marketing-seo": [C.seo, C.google],
-  "creators-social-media": [C.meta, C.growth],
-  "business-freelancers": [C.web, C.ai],
-  "everyday-calculators": [C.growth, C.web],
-  "career-students": [],
 };

@@ -12,7 +12,7 @@ import { ServiceMenu } from "@/features/home/components/ServiceMenu";
 import { ToolLoop } from "@/features/home/components/ToolLoop";
 import { TrackingDemo } from "@/features/home/components/TrackingDemo";
 
-export const faqs: FaqItem[] = [
+const faqs: FaqItem[] = [
   {
     "question": "How much does a website cost?",
     "answer": "It depends on the pages and features. Most projects fit one of the ranges on our contact form, from under ₹25,000 to above ₹2,50,000. You get a fixed written quote before any work starts."

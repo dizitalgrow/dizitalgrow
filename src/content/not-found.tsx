@@ -25,6 +25,7 @@ export default function NotFoundBody() {
             </Link>
           </div>
         </div>
+        <h2 className="sr-only">Popular pages</h2>
         <div className="links">
           <Link className="card" href="/services">
             <h3>

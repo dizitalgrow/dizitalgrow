@@ -4,7 +4,6 @@ import "./globals.css";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { ScrollManager } from "@/components/layout/ScrollManager";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
-import { Providers } from "@/components/providers";
 import { DynamicJsonLd } from "@/components/seo/DynamicJsonLd";
 import { getDynamicSeoSettings } from "@/lib/seo/dynamic-seo";
 import { SITE_LOCALE, SITE_NAME, SITE_URL, DEFAULT_OG_IMAGES } from "@/lib/seo/site";
@@ -102,11 +101,9 @@ export default function RootLayout({
           Skip to content
         </a>
         <DynamicJsonLd />
-        <Providers>
-          <GoogleAnalytics />
-          <ScrollManager />
-          <SiteChrome>{children}</SiteChrome>
-        </Providers>
+        <GoogleAnalytics />
+        <ScrollManager />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

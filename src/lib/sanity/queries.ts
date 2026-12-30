@@ -9,20 +9,20 @@
  * (listing, post pages, sitemap, related posts). Off by default until the
  * existing posts are backfilled in Sanity; see docs/seo/blog-pipeline.md.
  */
-export const PUBLISH_GATE_ENABLED = process.env.BLOG_PUBLISH_GATE === "true";
+const PUBLISH_GATE_ENABLED = process.env.BLOG_PUBLISH_GATE === "true";
 
 const GATE_CONDITION = PUBLISH_GATE_ENABLED
   ? ` && editorialStatus == "published" && defined(publishedAt)`
   : "";
 
 /** Base filter for every visible post. */
-export const POST_FILTER = `_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))${GATE_CONDITION}`;
+const POST_FILTER = `_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))${GATE_CONDITION}`;
 
 /** Sort key: publishedAt, falling back to creation time for posts without a date. */
 const POST_ORDER = `order(coalesce(publishedAt, _createdAt) desc)`;
 
 // Author projection fields
-export const AUTHOR_FIELDS = `
+const AUTHOR_FIELDS = `
   _id,
   _type,
   name,
@@ -43,7 +43,7 @@ export const AUTHOR_FIELDS = `
 `;
 
 // Common fields projected for blog listing and cards
-export const POST_CARD_FIELDS = `
+const POST_CARD_FIELDS = `
   _id,
   _type,
   title,
@@ -74,7 +74,7 @@ export const POST_CARD_FIELDS = `
 `;
 
 // Detailed fields projected for single article page
-export const POST_DETAIL_FIELDS = `
+const POST_DETAIL_FIELDS = `
   ${POST_CARD_FIELDS},
   body,
   seoTitle,
@@ -138,14 +138,6 @@ export const POSTS_BY_CATEGORY_QUERY = `
   }
 `;
 
-// Posts filtered by author slug or author string
-export const POSTS_BY_AUTHOR_QUERY = `
-  *[${POST_FILTER} && (authorRef->slug.current == $authorSlug || lower(author) == lower($authorName))] 
-  | ${POST_ORDER} [$offset...$limit] {
-    ${POST_CARD_FIELDS}
-  }
-`;
-
 // Related posts by category & tags (excluding current post)
 export const RELATED_POSTS_QUERY = `
   *[${POST_FILTER} && slug.current != $currentSlug && (lower(category) == lower($category) || count((tags[])[@ in $tags]) > 0)]
@@ -167,96 +159,6 @@ export const SITEMAP_POSTS_QUERY = `
     publishedAt,
     updatedAt,
     _updatedAt
-  }
-`;
-
-// Get author profile by slug
-export const AUTHOR_BY_SLUG_QUERY = `
-  *[_type == "author" && slug.current == $slug][0] {
-    ${AUTHOR_FIELDS}
-  }
-`;
-
-// Get all authors
-export const ALL_AUTHORS_QUERY = `
-  *[_type == "author" && defined(slug.current)] {
-    ${AUTHOR_FIELDS}
-  }
-`;
-
-// Global site settings singleton query
-export const SITE_SETTINGS_QUERY = `
-  *[_type == "siteSettings"][0] {
-    _id,
-    _type,
-    showTopStrip,
-    topStripAnnouncement,
-    topStripEmail,
-    topStripButtonLabel,
-    topStripButtonUrl,
-    navbarLogo { asset, alt },
-    navbarLogoAlt,
-    textLogo,
-    navLinks[] {
-      label,
-      url,
-      openInNewTab,
-      children[] {
-        label,
-        url,
-        description,
-        openInNewTab
-      }
-    },
-    primaryCtaLabel,
-    primaryCtaUrl,
-    secondaryCtaLabel,
-    secondaryCtaUrl,
-    footerLogo { asset, alt },
-    footerDescription,
-    footerContactEmail,
-    whatsappChannelUrl,
-    whatsappNumber,
-    footerColumns[] {
-      heading,
-      links[] {
-        label,
-        url,
-        openInNewTab
-      }
-    },
-    footerCtaHeading,
-    footerCtaButtonLabel,
-    footerCtaButtonUrl,
-    socialLinks[] {
-      platform,
-      url,
-      label
-    },
-    copyrightText,
-    legalLinks[] {
-      label,
-      url,
-      openInNewTab
-    },
-    defaultSeoTitle,
-    defaultMetaDescription,
-    defaultSocialImage { asset, alt }
-  }
-`;
-
-// Approved, real testimonials only (renders nothing when empty)
-export const TESTIMONIALS_QUERY = `
-  *[_type == "testimonial" && approved == true && defined(quote) && defined(clientName)] | order(coalesce(order, 999) asc, _createdAt desc) {
-    _id,
-    quote,
-    clientName,
-    clientRole,
-    company,
-    city,
-    service,
-    result,
-    photo { asset, alt }
   }
 `;
 

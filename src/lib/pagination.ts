@@ -1,4 +1,4 @@
-export type PageItem = number | "gap";
+type PageItem = number | "gap";
 
 /** Reads a page number from the URL. Anything that is not a whole number above 0 means page 1. */
 export function parsePage(value: string | string[] | undefined): number {
